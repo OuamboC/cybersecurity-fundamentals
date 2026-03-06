@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security Architecture</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root {
+    --bg: #ffffff; --surface: #f8f9fc; --surface2: #f1f4f8;
+    --border: #e2e8f0; --border-hover: #cbd5e1;
+    --text: #0f172a; --text-muted: #475569; --text-dim: #94a3b8;
+    --blue: #3b82f6; --green: #10b981; --red: #ef4444;
+    --amber: #f59e0b; --purple: #8b5cf6; --teal: #14b8a6;
+    --orange: #f97316; --pink: #ec4899;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); font-family:'Inter',sans-serif; color:var(--text); min-height:100vh; padding:40px 24px; font-size:14px; line-height:1.6; }
+  .wrapper { max-width:1000px; margin:0 auto; }
+
+  /* Page header */
+  .page-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:36px; padding-bottom:24px; border-bottom:1px solid var(--border); }
+  .breadcrumb { font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim); letter-spacing:0.05em; margin-bottom:8px; }
+  .breadcrumb span { color:var(--blue); }
+  .page-title { font-size:1.4rem; font-weight:700; color:var(--text); letter-spacing:-0.02em; }
+  .page-meta { font-size:0.78rem; color:var(--text-muted); margin-top:4px; }
+  .header-pill { font-family:'JetBrains Mono',monospace; font-size:0.7rem; padding:4px 12px; background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3); color:var(--blue); border-radius:4px; white-space:nowrap; margin-top:4px; }
+
+  /* Section headers */
+  .section { margin-bottom:32px; }
+  .section-header { display:flex; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+  .section-title { font-size:0.88rem; font-weight:600; color:var(--text); }
+  .section-meta { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--text-dim); margin-left:auto; }
+
+  /* Intro card */
+  .intro-card {
+    background:var(--surface); border:1px solid var(--border);
+    border-left:3px solid var(--blue); border-radius:8px;
+    padding:18px 20px; margin-bottom:32px;
+    font-size:0.82rem; color:var(--text-muted); line-height:1.75;
+  }
+  .intro-card strong { color:var(--text); font-weight:600; }
+
+  /* Principles table */
+  .principles { display:flex; flex-direction:column; gap:10px; }
+  .principle {
+    display:grid; grid-template-columns:220px 1fr auto;
+    align-items:center; gap:16px;
+    background:var(--surface); border:1px solid var(--border);
+    border-left:3px solid var(--c, var(--blue));
+    border-radius:8px; padding:14px 18px;
+    transition:box-shadow 0.2s;
+  }
+  .principle:hover { box-shadow:0 4px 16px rgba(0,0,0,0.08); }
+  .principle-name { font-size:0.82rem; font-weight:600; color:var(--text); }
+  .principle-desc { font-size:0.76rem; color:var(--text-muted); line-height:1.6; }
+  .principle-badge {
+    font-family:'JetBrains Mono',monospace; font-size:0.6rem;
+    padding:3px 10px; border-radius:3px; white-space:nowrap;
+    background:rgba(0,0,0,0.04); border:1px solid var(--border);
+    color:var(--c, var(--blue));
+  }
+
+  /* Onion / Defence in Depth */
+  .onion-wrap { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .onion { display:flex; flex-direction:column; gap:0; }
+  .onion-layer {
+    padding:12px 16px;
+    border:1px solid var(--border);
+    border-bottom:none;
+    background:var(--surface);
+    display:flex; align-items:center; gap:12px;
+    transition:background 0.2s;
+  }
+  .onion-layer:first-child { border-radius:8px 8px 0 0; }
+  .onion-layer:last-child { border-bottom:1px solid var(--border); border-radius:0 0 8px 8px; }
+  .onion-layer:hover { background:var(--surface2); }
+  .layer-num { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--text-dim); min-width:20px; }
+  .layer-name { font-size:0.78rem; font-weight:500; color:var(--text); flex:1; }
+  .layer-dot { width:8px; height:8px; border-radius:50%; background:var(--c, var(--blue)); flex-shrink:0; }
+
+  /* CIS Controls grid */
+  .cis-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .cis-card {
+    background:var(--surface); border:1px solid var(--border);
+    border-top:2px solid var(--c, var(--blue));
+    border-radius:8px; padding:12px 14px;
+    transition:box-shadow 0.2s;
+  }
+  .cis-card:hover { box-shadow:0 4px 16px rgba(0,0,0,0.08); }
+  .cis-num { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--text-dim); margin-bottom:4px; }
+  .cis-name { font-size:0.76rem; font-weight:600; color:var(--text); }
+
+  /* IG badges row */
+  .ig-row { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .ig-card {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:8px; padding:16px 18px;
+    border-top:2px solid var(--c, var(--blue));
+  }
+  .ig-label { font-family:'JetBrains Mono',monospace; font-size:0.72rem; font-weight:500; color:var(--c, var(--blue)); margin-bottom:6px; }
+  .ig-title { font-size:0.82rem; font-weight:600; color:var(--text); margin-bottom:4px; }
+  .ig-desc { font-size:0.74rem; color:var(--text-muted); line-height:1.55; }
+
+  /* Architecture zones */
+  .zones { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .zone {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:8px; padding:14px 16px;
+    border-left:3px solid var(--c, var(--blue));
+  }
+  .zone-title { font-size:0.78rem; font-weight:600; color:var(--text); margin-bottom:4px; display:flex; align-items:center; gap:6px; }
+  .zone-title::before { content:''; width:8px; height:8px; border-radius:2px; background:var(--c, var(--blue)); flex-shrink:0; }
+  .zone-desc { font-size:0.74rem; color:var(--text-muted); line-height:1.55; }
+
+  /* RACI table */
+  .raci-table { width:100%; border-collapse:collapse; font-size:0.76rem; }
+  .raci-table th { background:var(--surface2); font-weight:600; color:var(--text); padding:10px 14px; text-align:left; border:1px solid var(--border); font-family:'JetBrains Mono',monospace; font-size:0.65rem; letter-spacing:0.05em; }
+  .raci-table td { padding:10px 14px; border:1px solid var(--border); color:var(--text-muted); background:var(--surface); }
+  .raci-table tr:hover td { background:var(--surface2); }
+  .raci-badge { font-family:'JetBrains Mono',monospace; font-size:0.65rem; padding:2px 8px; border-radius:3px; font-weight:500; display:inline-block; }
+  .raci-R { background:rgba(59,130,246,0.1); color:var(--blue); border:1px solid rgba(59,130,246,0.25); }
+  .raci-A { background:rgba(239,68,68,0.08); color:var(--red); border:1px solid rgba(239,68,68,0.2); }
+  .raci-C { background:rgba(245,158,11,0.1); color:var(--amber); border:1px solid rgba(245,158,11,0.25); }
+  .raci-I { background:rgba(148,163,184,0.12); color:var(--text-dim); border:1px solid var(--border); }
+
+  /* Tags */
+  .tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
+  .tag { font-family:'JetBrains Mono',monospace; font-size:0.6rem; padding:2px 7px; border-radius:3px; background:var(--surface2); border:1px solid var(--border); color:var(--text-dim); }
+
+  /* Attack scenario flow */
+  .scenario {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:8px; padding:18px 20px;
+  }
+  .scenario-steps { display:flex; flex-direction:column; gap:0; margin-top:12px; }
+  .scenario-step {
+    display:grid; grid-template-columns:120px 1fr;
+    gap:16px; padding:12px 0;
+    border-bottom:1px solid var(--border);
+    align-items:start;
+  }
+  .scenario-step:last-child { border-bottom:none; }
+  .step-phase { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--red); font-weight:500; padding-top:2px; }
+  .step-controls { font-size:0.76rem; color:var(--text-muted); line-height:1.6; }
+  .step-controls strong { color:var(--green); font-weight:500; }
+
+  /* Two col layout */
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+
+  /* Card generic */
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
+  .card-title { font-size:0.82rem; font-weight:600; color:var(--text); margin-bottom:6px; display:flex; align-items:center; gap:6px; }
+  .card-dot { width:8px; height:8px; border-radius:50%; background:var(--c, var(--blue)); }
+  .card-desc { font-size:0.75rem; color:var(--text-muted); line-height:1.65; }
+
+  @media(max-width:640px) {
+    .onion-wrap, .two-col, .zones, .ig-row { grid-template-columns:1fr; }
+    .cis-grid { grid-template-columns:1fr 1fr; }
+    .principle { grid-template-columns:1fr; }
+    .page-header { flex-direction:column; gap:12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <div class="breadcrumb">Study Notes / Offensive &amp; Defensive Security / <span>Security Architecture</span></div>
+      <div class="page-title">Security Architecture & Best Practices</div>
+      <div class="page-meta">Principles, frameworks, controls, and architecture patterns</div>
+    </div>
+    <div class="header-pill">Study Notes</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="intro-card">
+    <strong>What is Security Architecture?</strong> — The structured blueprint describing how security controls, processes, people, and technologies fit together to protect an organisation's assets. Like an architect designing a building, a security architect designs systems and controls so that security is <strong>built in</strong>, not bolted on. Without it, controls become fragmented, leave gaps, and fail to align with business goals.
+  </div>
+
+  <!-- Core Principles -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Core Principles of Security Architecture</div>
+      <div class="section-meta">8 PRINCIPLES</div>
+    </div>
+    <div class="principles">
+      <div class="principle" style="--c:#3b82f6">
+        <div class="principle-name">Least Privilege</div>
+        <div class="principle-desc">Users, applications, and services have only the minimum permissions they need. Limits blast radius if an account or process is compromised.</div>
+        <div class="principle-badge">ACCESS CONTROL</div>
+      </div>
+      <div class="principle" style="--c:#8b5cf6">
+        <div class="principle-name">Defence in Depth</div>
+        <div class="principle-desc">Multiple independent layers of controls — network, host, application, data, identity. If one layer fails, others contain the breach.</div>
+        <div class="principle-badge">LAYERED SECURITY</div>
+      </div>
+      <div class="principle" style="--c:#f59e0b">
+        <div class="principle-name">Separation of Duties</div>
+        <div class="principle-desc">Avoid concentrating too many powerful roles in a single person or system. Prevents insider abuse or catastrophic mistakes.</div>
+        <div class="principle-badge">GOVERNANCE</div>
+      </div>
+      <div class="principle" style="--c:#10b981">
+        <div class="principle-name">Secure by Design</div>
+        <div class="principle-desc">Build security in from the start, not as an afterthought. Easier to maintain, fewer costly retrofits, fewer gaps.</div>
+        <div class="principle-badge">SDLC</div>
+      </div>
+      <div class="principle" style="--c:#14b8a6">
+        <div class="principle-name">Zero Trust</div>
+        <div class="principle-desc">"Never trust, always verify." Even inside the network perimeter, continuously verify identity, device status, and context before granting access.</div>
+        <div class="principle-badge">IDENTITY</div>
+      </div>
+      <div class="principle" style="--c:#f97316">
+        <div class="principle-name">Fail-Safe / Redundancy</div>
+        <div class="principle-desc">If one control fails, others still protect. Real world systems fail — fallback controls ensure resilience when primary controls are bypassed.</div>
+        <div class="principle-badge">RESILIENCE</div>
+      </div>
+      <div class="principle" style="--c:#ec4899">
+        <div class="principle-name">Scalability & Maintainability</div>
+        <div class="principle-desc">Architecture must adapt as the organisation grows or changes. Security must evolve alongside technology — rigid designs become liabilities.</div>
+        <div class="principle-badge">LONGEVITY</div>
+      </div>
+      <div class="principle" style="--c:#ef4444">
+        <div class="principle-name">Continuous Monitoring</div>
+        <div class="principle-desc">Watch systems, detect anomalies, and respond. Detection and response are just as important as prevention — you cannot defend what you cannot see.</div>
+        <div class="principle-badge">DETECTION</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Defence in Depth -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Defence in Depth — Onion Model</div>
+      <div class="section-meta">7 LAYERS · OUTER → INNER</div>
+    </div>
+    <div class="onion-wrap">
+      <div class="onion">
+        <div class="onion-layer" style="--c:#ef4444"><span class="layer-num">01</span><span class="layer-name">Perimeter / Network Security</span><span class="layer-dot" style="--c:#ef4444"></span></div>
+        <div class="onion-layer" style="--c:#f97316"><span class="layer-num">02</span><span class="layer-name">Network Segmentation / Firewalls / Zones</span><span class="layer-dot" style="--c:#f97316"></span></div>
+        <div class="onion-layer" style="--c:#f59e0b"><span class="layer-num">03</span><span class="layer-name">Host / Endpoint Protection</span><span class="layer-dot" style="--c:#f59e0b"></span></div>
+        <div class="onion-layer" style="--c:#10b981"><span class="layer-num">04</span><span class="layer-name">Application / Process Controls</span><span class="layer-dot" style="--c:#10b981"></span></div>
+        <div class="onion-layer" style="--c:#14b8a6"><span class="layer-num">05</span><span class="layer-name">Data-Level Security (Encryption, Masking)</span><span class="layer-dot" style="--c:#14b8a6"></span></div>
+        <div class="onion-layer" style="--c:#8b5cf6"><span class="layer-num">06</span><span class="layer-name">Identity & Access Controls</span><span class="layer-dot" style="--c:#8b5cf6"></span></div>
+        <div class="onion-layer" style="--c:#3b82f6"><span class="layer-num">07</span><span class="layer-name">Monitoring, Detection & Response</span><span class="layer-dot" style="--c:#3b82f6"></span></div>
+      </div>
+      <div class="scenario">
+        <div class="card-title" style="font-size:0.82rem; font-weight:600; margin-bottom:0;">🔴 Ransomware Attack Chain — Defence in Depth Applied</div>
+        <div class="scenario-steps">
+          <div class="scenario-step">
+            <div class="step-phase">Initial Access</div>
+            <div class="step-controls"><strong>Controls:</strong> Network segmentation, MFA, identity protection, secure configurations</div>
+          </div>
+          <div class="scenario-step">
+            <div class="step-phase">Persistence / Evasion</div>
+            <div class="step-controls"><strong>Controls:</strong> Endpoint protection, integrity monitoring, logging</div>
+          </div>
+          <div class="scenario-step">
+            <div class="step-phase">Lateral Movement</div>
+            <div class="step-controls"><strong>Controls:</strong> Network micro-segmentation, identity constraints</div>
+          </div>
+          <div class="scenario-step">
+            <div class="step-phase">Exfiltration</div>
+            <div class="step-controls"><strong>Controls:</strong> Monitoring, anomaly detection, backups, recovery</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CIS Controls -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">CIS Critical Security Controls (v8.1)</div>
+      <div class="section-meta">9 CONTROLS</div>
+    </div>
+    <div class="cis-grid">
+      <div class="cis-card" style="--c:#3b82f6"><div class="cis-num">CIS-01</div><div class="cis-name">Inventory & Control of Enterprise Assets</div></div>
+      <div class="cis-card" style="--c:#8b5cf6"><div class="cis-num">CIS-02</div><div class="cis-name">Inventory & Control of Software Assets</div></div>
+      <div class="cis-card" style="--c:#10b981"><div class="cis-num">CIS-03</div><div class="cis-name">Data Protection</div></div>
+      <div class="cis-card" style="--c:#f59e0b"><div class="cis-num">CIS-04</div><div class="cis-name">Secure Configuration of Assets & Software</div></div>
+      <div class="cis-card" style="--c:#f97316"><div class="cis-num">CIS-05</div><div class="cis-name">Account Management</div></div>
+      <div class="cis-card" style="--c:#14b8a6"><div class="cis-num">CIS-06</div><div class="cis-name">Access Control Management</div></div>
+      <div class="cis-card" style="--c:#ef4444"><div class="cis-num">CIS-07</div><div class="cis-name">Continuous Vulnerability Management</div></div>
+      <div class="cis-card" style="--c:#ec4899"><div class="cis-num">CIS-08</div><div class="cis-name">Audit Log Management</div></div>
+      <div class="cis-card" style="--c:#6366f1"><div class="cis-num">CIS-09</div><div class="cis-name">Email & Web Browser Protections</div></div>
+    </div>
+    <!-- IGs -->
+    <div class="ig-row" style="margin-top:12px;">
+      <div class="ig-card" style="--c:#10b981">
+        <div class="ig-label">IG1 · FOUNDATIONAL</div>
+        <div class="ig-title">Basic Cyber Hygiene</div>
+        <div class="ig-desc">Asset inventory, basic configuration, patching. Minimum defence for all organisations.</div>
+      </div>
+      <div class="ig-card" style="--c:#3b82f6">
+        <div class="ig-label">IG2 · INTERMEDIATE</div>
+        <div class="ig-title">Builds on IG1</div>
+        <div class="ig-desc">Adds logging, network segmentation, identity management for organisations managing more risk.</div>
+      </div>
+      <div class="ig-card" style="--c:#8b5cf6">
+        <div class="ig-label">IG3 · ADVANCED</div>
+        <div class="ig-title">Highest Maturity</div>
+        <div class="ig-desc">Behaviour analytics, threat hunting. For high-risk or critical operations.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Network Architecture Zones -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Sample Security Architecture — Network Zones</div>
+      <div class="section-meta">4 ZONES</div>
+    </div>
+    <div class="zones">
+      <div class="zone" style="--c:#ef4444">
+        <div class="zone-title">Perimeter / DMZ Zone</div>
+        <div class="zone-desc">Hosts external-facing services (e.g. web servers). First line of defence. Exposed to the public internet.</div>
+      </div>
+      <div class="zone" style="--c:#f59e0b">
+        <div class="zone-title">Internal (Trusted) Zone</div>
+        <div class="zone-desc">Hosts internal applications and databases. Protected from direct external access by the DMZ layer.</div>
+      </div>
+      <div class="zone" style="--c:#8b5cf6">
+        <div class="zone-title">Restricted / High-Sensitivity Zone</div>
+        <div class="zone-desc">Holds highly sensitive data (PII, financial). Strictest access controls and monitoring.</div>
+      </div>
+      <div class="zone" style="--c:#14b8a6">
+        <div class="zone-title">Remote / Cloud / User Zone</div>
+        <div class="zone-desc">Remote workers, SaaS, partner access. Governed by Zero Trust / ZTNA rather than assumed trust.</div>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:12px;">
+      <div class="card">
+        <div class="card-title"><span class="card-dot" style="--c:#3b82f6"></span>Identity & Access Controls</div>
+        <div class="card-desc">IAM for centralised user/role management. MFA enforced everywhere. RBAC for granular permissions. Zero Trust verifies device integrity, session context, and risk scoring.</div>
+        <div class="tags"><span class="tag">IAM</span><span class="tag">MFA</span><span class="tag">RBAC</span><span class="tag">ZTNA</span></div>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="card-dot" style="--c:#10b981"></span>Data Protection</div>
+        <div class="card-desc">Encryption at rest and in transit (TLS, VPNs). Tokenisation and masking for sensitive data. Data classification to determine protection levels. Backups and integrity checking.</div>
+        <div class="tags"><span class="tag">TLS</span><span class="tag">encryption</span><span class="tag">tokenisation</span><span class="tag">backups</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RACI Model -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">RACI Model — Implementing MFA</div>
+      <div class="section-meta">R · A · C · I</div>
+    </div>
+    <table class="raci-table">
+      <thead>
+        <tr>
+          <th>TASK</th>
+          <th>SECURITY TEAM</th>
+          <th>IT OPS</th>
+          <th>HR</th>
+          <th>CISO</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Choose MFA vendor</td>
+          <td><span class="raci-badge raci-R">R</span></td>
+          <td><span class="raci-badge raci-C">C</span></td>
+          <td><span class="raci-badge raci-I">I</span></td>
+          <td><span class="raci-badge raci-A">A</span></td>
+        </tr>
+        <tr>
+          <td>Configure MFA</td>
+          <td><span class="raci-badge raci-R">R</span></td>
+          <td><span class="raci-badge raci-A">A</span></td>
+          <td><span class="raci-badge raci-I">I</span></td>
+          <td><span class="raci-badge raci-I">I</span></td>
+        </tr>
+        <tr>
+          <td>Train staff</td>
+          <td><span class="raci-badge raci-C">C</span></td>
+          <td><span class="raci-badge raci-R">R</span></td>
+          <td><span class="raci-badge raci-A">A</span></td>
+          <td><span class="raci-badge raci-I">I</span></td>
+        </tr>
+        <tr>
+          <td>Monitor adoption</td>
+          <td><span class="raci-badge raci-R">R</span></td>
+          <td><span class="raci-badge raci-C">C</span></td>
+          <td><span class="raci-badge raci-I">I</span></td>
+          <td><span class="raci-badge raci-A">A</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+      <span style="font-size:0.72rem; color:var(--text-muted);"><span class="raci-badge raci-R" style="font-size:0.6rem;">R</span> Responsible — does the work</span>
+      <span style="font-size:0.72rem; color:var(--text-muted);"><span class="raci-badge raci-A" style="font-size:0.6rem;">A</span> Accountable — owns the result</span>
+      <span style="font-size:0.72rem; color:var(--text-muted);"><span class="raci-badge raci-C" style="font-size:0.6rem;">C</span> Consulted — provides input</span>
+      <span style="font-size:0.72rem; color:var(--text-muted);"><span class="raci-badge raci-I" style="font-size:0.6rem;">I</span> Informed — kept updated</span>
+    </div>
+  </div>
+
+  <!-- Best Practices -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Best Practices & Emerging Trends</div>
+      <div class="section-meta">10 PRACTICES</div>
+    </div>
+    <div class="two-col">
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="card"><div class="card-title"><span class="card-dot" style="--c:#3b82f6"></span>Risk-Driven Approach</div><div class="card-desc">Always ask "what am I protecting, and from what?" Start with IG1-level controls and build upwards.</div></div>
+        <div class="card"><div class="card-title"><span class="card-dot" style="--c:#10b981"></span>Use Standards</div><div class="card-desc">CIS, NIST, ISO, vendor guides. Don't reinvent the wheel — leverage community knowledge.</div></div>
+        <div class="card"><div class="card-title"><span class="card-dot" style="--c:#f59e0b"></span>Automate Security</div><div class="card-desc">Infrastructure-as-Code (IaC), version control, security reviews built into the SDLC (shift left).</div></div>
+        <div class="card"><div class="card-title"><span class="card-dot" style="--c:#8b5cf6"></span>Keep It Simple</div><div class="card-desc">Simpler architectures are easier to audit and maintain. Documentation and diagrams are essential.</div></div>
+        <div class="card"><div class="card-title"><span class="card-dot" style="--c:#ef4444"></span>Test Your Defences</div><div class="card-desc">Regular penetration testing and red teaming. Train people — many breaches begin with human error.</div></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:8px;">
+        <div class="card"><div class="card-title"><span class="card-dot" style="--c:#14b8a6"></span>Zero Trust Architecture (ZTA)</div><div class="card-desc">Becoming mainstream. Assumes no implicit trust inside or outside the perimeter.</div></div>
+        <div class="card"><div class="card-title"><span class="card-dot" style="--c:#ec4899"></span>Secrets Management</div><div class="card-desc">Storing keys, tokens, and credentials securely. Often overlooked but critical — leaked secrets are a top breach vector.</div></div>
+        <div class="card"><div class="card-title"><span class="card-dot" style="--c:#f97316"></span>Cloud-Native Security</div><div class="card-desc">Serverless, microservices, and API security patterns. Security must be designed for cloud-native environments.</div></div>
+        <div class="card"><div class="card-title"><span class="card-dot" style="--c:#6366f1"></span>Security Observability</div><div class="card-desc">More than logging — metrics, traces, and monitoring provide full telemetry for threat detection and response.</div></div>
+        <div class="card"><div class="card-title"><span class="card-dot" style="--c:#3b82f6"></span>Regular Testing</div><div class="card-desc">Penetration testing, red teaming, and security reviews catch what static controls miss.</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

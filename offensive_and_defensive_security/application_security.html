@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Application Security</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root {
+    --bg: #ffffff; --surface: #f8f9fc; --surface2: #f1f4f8;
+    --border: #e2e8f0; --border-hover: #cbd5e1;
+    --text: #0f172a; --text-muted: #475569; --text-dim: #94a3b8;
+    --blue: #3b82f6; --green: #10b981; --red: #ef4444;
+    --amber: #f59e0b; --purple: #8b5cf6; --teal: #14b8a6;
+    --orange: #f97316; --pink: #ec4899;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); font-family:'Inter',sans-serif; color:var(--text); min-height:100vh; padding:40px 24px; font-size:14px; line-height:1.6; }
+  .wrapper { max-width:1000px; margin:0 auto; }
+
+  .page-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:36px; padding-bottom:24px; border-bottom:1px solid var(--border); }
+  .breadcrumb { font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim); letter-spacing:0.05em; margin-bottom:8px; }
+  .breadcrumb span { color:var(--blue); }
+  .page-title { font-size:1.4rem; font-weight:700; color:var(--text); letter-spacing:-0.02em; }
+  .page-meta { font-size:0.78rem; color:var(--text-muted); margin-top:4px; }
+  .header-pill { font-family:'JetBrains Mono',monospace; font-size:0.7rem; padding:4px 12px; background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3); color:var(--blue); border-radius:4px; white-space:nowrap; margin-top:4px; }
+
+  .section { margin-bottom:32px; }
+  .section-header { display:flex; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+  .section-title { font-size:0.88rem; font-weight:600; color:var(--text); }
+  .section-meta { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--text-dim); margin-left:auto; }
+
+  .intro-card { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--blue); border-radius:8px; padding:18px 20px; margin-bottom:32px; font-size:0.82rem; color:var(--text-muted); line-height:1.75; }
+  .intro-card strong { color:var(--text); font-weight:600; }
+
+  /* Two / Three col grids */
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+
+  /* Generic card */
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px 18px; border-top:2px solid var(--c, var(--blue)); transition:box-shadow 0.2s; }
+  .card:hover { box-shadow:0 4px 16px rgba(0,0,0,0.08); }
+  .card-header { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .card-dot { width:8px; height:8px; border-radius:50%; background:var(--c, var(--blue)); flex-shrink:0; }
+  .card-title { font-size:0.82rem; font-weight:600; color:var(--text); }
+  .card-desc { font-size:0.75rem; color:var(--text-muted); line-height:1.65; }
+  .tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
+  .tag { font-family:'JetBrains Mono',monospace; font-size:0.6rem; padding:2px 7px; border-radius:3px; background:var(--surface2); border:1px solid var(--border); color:var(--text-dim); }
+
+  /* Trends row */
+  .trend-list { display:flex; flex-direction:column; gap:8px; }
+  .trend { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--c, var(--blue)); border-radius:8px; padding:12px 16px; display:grid; grid-template-columns:160px 1fr; gap:14px; align-items:start; }
+  .trend-label { font-family:'JetBrains Mono',monospace; font-size:0.68rem; font-weight:500; color:var(--c, var(--blue)); padding-top:2px; }
+  .trend-desc { font-size:0.76rem; color:var(--text-muted); line-height:1.6; }
+
+  /* Testing types */
+  .testing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .test-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px 18px; border-top:2px solid var(--c, var(--blue)); }
+  .test-acronym { font-family:'JetBrains Mono',monospace; font-size:1.1rem; font-weight:700; color:var(--c, var(--blue)); margin-bottom:4px; }
+  .test-full { font-size:0.72rem; color:var(--text-dim); font-family:'JetBrains Mono',monospace; margin-bottom:8px; }
+  .test-desc { font-size:0.75rem; color:var(--text-muted); line-height:1.6; }
+  .test-badge { display:inline-block; margin-top:8px; font-family:'JetBrains Mono',monospace; font-size:0.6rem; padding:2px 8px; border-radius:3px; background:rgba(0,0,0,0.04); border:1px solid var(--border); color:var(--text-dim); }
+
+  /* OWASP table */
+  .owasp-table { width:100%; border-collapse:collapse; font-size:0.76rem; }
+  .owasp-table th { background:var(--surface2); font-weight:600; color:var(--text); padding:10px 14px; text-align:left; border:1px solid var(--border); font-family:'JetBrains Mono',monospace; font-size:0.65rem; letter-spacing:0.04em; }
+  .owasp-table td { padding:10px 14px; border:1px solid var(--border); color:var(--text-muted); background:var(--surface); vertical-align:top; line-height:1.55; }
+  .owasp-table tr:hover td { background:var(--surface2); }
+  .owasp-id { font-family:'JetBrains Mono',monospace; font-size:0.65rem; font-weight:500; color:var(--red); white-space:nowrap; }
+  .owasp-name { font-weight:600; color:var(--text); font-size:0.76rem; }
+
+  /* Threat model 4 questions */
+  .four-q { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .q-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px 18px; display:flex; gap:14px; align-items:flex-start; }
+  .q-num { font-family:'JetBrains Mono',monospace; font-size:1.4rem; font-weight:700; color:var(--c, var(--blue)); opacity:0.2; line-height:1; flex-shrink:0; min-width:28px; }
+  .q-content {}
+  .q-title { font-size:0.82rem; font-weight:600; color:var(--text); margin-bottom:4px; }
+  .q-desc { font-size:0.74rem; color:var(--text-muted); line-height:1.6; }
+
+  /* STRIDE */
+  .stride-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .stride-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:12px 14px; border-left:3px solid var(--c, var(--blue)); }
+  .stride-letter { font-family:'JetBrains Mono',monospace; font-size:1rem; font-weight:700; color:var(--c, var(--blue)); margin-bottom:2px; }
+  .stride-name { font-size:0.75rem; font-weight:600; color:var(--text); margin-bottom:3px; }
+  .stride-desc { font-size:0.72rem; color:var(--text-muted); line-height:1.5; }
+
+  /* Code review */
+  .review-cols { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .review-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px 18px; }
+  .review-title { font-size:0.82rem; font-weight:600; color:var(--text); margin-bottom:8px; display:flex; align-items:center; gap:6px; }
+  .review-list { display:flex; flex-direction:column; gap:5px; }
+  .review-item { font-size:0.75rem; color:var(--text-muted); display:flex; gap:8px; align-items:flex-start; line-height:1.5; }
+  .review-item::before { content:'▸'; color:var(--text-dim); flex-shrink:0; margin-top:1px; }
+
+  /* Pipeline flow */
+  .pipeline { display:flex; align-items:center; gap:0; overflow-x:auto; padding-bottom:4px; }
+  .pipe-step { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:10px 14px; flex-shrink:0; text-align:center; min-width:110px; }
+  .pipe-step.active { border-top:2px solid var(--c, var(--blue)); }
+  .pipe-icon { font-size:1rem; margin-bottom:3px; }
+  .pipe-label { font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--text-dim); }
+  .pipe-name { font-size:0.74rem; font-weight:600; color:var(--text); }
+  .pipe-arrow { color:var(--border-hover); font-size:1rem; padding:0 4px; flex-shrink:0; }
+
+  /* Severity note */
+  .note { background:rgba(245,158,11,0.07); border:1px solid rgba(245,158,11,0.2); border-radius:6px; padding:10px 14px; font-size:0.76rem; color:var(--text-muted); display:flex; gap:8px; align-items:flex-start; margin-top:10px; }
+  .note-icon { flex-shrink:0; }
+
+  @media(max-width:640px) {
+    .two-col, .three-col, .testing-grid, .four-q, .stride-grid, .review-cols { grid-template-columns:1fr; }
+    .trend { grid-template-columns:1fr; }
+    .page-header { flex-direction:column; gap:12px; }
+    .pipeline { flex-direction:column; }
+    .pipe-arrow { transform:rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="page-header">
+    <div>
+      <div class="breadcrumb">Study Notes / Offensive &amp; Defensive Security / <span>Application Security</span></div>
+      <div class="page-title">Application Security (AppSec)</div>
+      <div class="page-meta">AppSec concepts, OWASP Top 10, threat modelling, and code review</div>
+    </div>
+    <div class="header-pill">Study Notes</div>
+  </div>
+
+  <div class="intro-card">
+    <strong>What is AppSec?</strong> — Practices, tools, and processes used to protect software applications from threats and attacks <strong>over the entire life of the app</strong> — from design through deployment to maintenance. A single flaw can cause data breaches, stolen accounts, operational disruption, or legal liability. Security must live in every layer: design, code, deployment, and runtime.
+  </div>
+
+  <!-- Why AppSec is growing -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Why AppSec is Increasingly Critical (2025)</div>
+      <div class="section-meta">5 TRENDS</div>
+    </div>
+    <div class="trend-list">
+      <div class="trend" style="--c:#3b82f6">
+        <div class="trend-label">Complex Architecture</div>
+        <div class="trend-desc">Microservices, APIs, cloud services, third-party components, and AI/ML expand the attack surface that adversaries can target.</div>
+      </div>
+      <div class="trend" style="--c:#8b5cf6">
+        <div class="trend-label">Embedded AI / Gen AI</div>
+        <div class="trend-desc">Apps incorporating large language models add new risks around how data flows in and out — and how AI outputs can be manipulated.</div>
+      </div>
+      <div class="trend" style="--c:#f97316">
+        <div class="trend-label">Supply Chain Risk</div>
+        <div class="trend-desc">Open source libraries, third-party modules, and external APIs mean vulnerabilities in dependencies can jeopardise the whole application.</div>
+      </div>
+      <div class="trend" style="--c:#10b981">
+        <div class="trend-label">Regulation & Transparency</div>
+        <div class="trend-desc">Governments require software producers to publish a Software Bill of Materials (SBOM) to expose hidden components and known vulnerabilities.</div>
+      </div>
+      <div class="trend" style="--c:#f59e0b">
+        <div class="trend-label">Volume of Alerts</div>
+        <div class="trend-desc">Security tools generate many alerts but only a small fraction are critical. Benchmark: 95% of AppSec alerts are not critical — focus is essential.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Concepts -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Core Concepts & Methods</div>
+      <div class="section-meta">5 CONCEPTS</div>
+    </div>
+    <div class="two-col">
+      <div class="card" style="--c:#3b82f6">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">Shift-Left & DevSecOps</div></div>
+        <div class="card-desc"><strong style="color:var(--text)">Shift-left</strong> means doing security earlier — in design and coding, not after. <strong style="color:var(--text)">DevSecOps</strong> integrates Dev, Sec, and Ops so security is built into tools, workflows, and automation rather than added at the end.</div>
+        <div class="tags"><span class="tag">early security</span><span class="tag">CI/CD integration</span><span class="tag">automation</span></div>
+      </div>
+      <div class="card" style="--c:#8b5cf6">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">Runtime Protection & Monitoring</div></div>
+        <div class="card-desc">After deployment, apps are monitored for unusual behaviour. Tools can block attacks in real time or raise alerts. Essential because new threats can emerge once software is live.</div>
+        <div class="tags"><span class="tag">real-time blocking</span><span class="tag">anomaly detection</span><span class="tag">alerting</span></div>
+      </div>
+      <div class="card" style="--c:#10b981">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">Threat Modelling</div></div>
+        <div class="card-desc">Before coding, teams map how data flows, who has access, and what could go wrong. Identifies the highest-risk parts of the system and informs mitigations before a single line of code is written.</div>
+        <div class="tags"><span class="tag">STRIDE</span><span class="tag">data flow diagrams</span><span class="tag">pre-code</span></div>
+      </div>
+      <div class="card" style="--c:#f59e0b">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">Least Privilege & Secure Defaults</div></div>
+        <div class="card-desc"><strong style="color:var(--text)">Least privilege:</strong> each component, user, or service gets only the access absolutely needed. <strong style="color:var(--text)">Secure defaults:</strong> unless explicitly configured, features and access should be safe — not open.</div>
+        <div class="tags"><span class="tag">least privilege</span><span class="tag">secure by default</span><span class="tag">access control</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Security Testing -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Types of Security Testing</div>
+      <div class="section-meta">SAST · DAST · IAST</div>
+    </div>
+    <div class="testing-grid">
+      <div class="test-card" style="--c:#3b82f6">
+        <div class="test-acronym">SAST</div>
+        <div class="test-full">Static Application Security Testing</div>
+        <div class="test-desc">Inspects source code without running the application. Finds vulnerabilities early in development — before the app is ever deployed.</div>
+        <div class="test-badge">CODE · NOT RUNNING</div>
+      </div>
+      <div class="test-card" style="--c:#ef4444">
+        <div class="test-acronym">DAST</div>
+        <div class="test-full">Dynamic Application Security Testing</div>
+        <div class="test-desc">Tests the running application by simulating real attacks. Finds issues that only appear at runtime — like authentication flaws or injection points.</div>
+        <div class="test-badge">RUNNING APP · LIVE</div>
+      </div>
+      <div class="test-card" style="--c:#8b5cf6">
+        <div class="test-acronym">IAST</div>
+        <div class="test-full">Interactive Application Security Testing</div>
+        <div class="test-desc">Combines static and dynamic approaches. Instruments the app from inside while it runs to get deeper, more accurate results than either alone.</div>
+        <div class="test-badge">STATIC + DYNAMIC</div>
+      </div>
+    </div>
+    <div class="note">
+      <span class="note-icon">⚠</span>
+      <span>These tools help find weaknesses like <strong style="color:var(--text)">SQL injection</strong>, <strong style="color:var(--text)">cross-site scripting (XSS)</strong>, and <strong style="color:var(--text)">broken authentication</strong> — categories that map directly to the OWASP Top 10.</span>
+    </div>
+  </div>
+
+  <!-- DevSecOps Pipeline -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Security in the Development Pipeline</div>
+      <div class="section-meta">SHIFT-LEFT FLOW</div>
+    </div>
+    <div class="pipeline">
+      <div class="pipe-step active" style="--c:#8b5cf6"><div class="pipe-icon">🗺️</div><div class="pipe-label">DESIGN</div><div class="pipe-name">Threat Model</div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step active" style="--c:#3b82f6"><div class="pipe-icon">💻</div><div class="pipe-label">CODE</div><div class="pipe-name">SAST / Review</div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step active" style="--c:#f59e0b"><div class="pipe-icon">🔨</div><div class="pipe-label">BUILD</div><div class="pipe-name">Dependency Scan</div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step active" style="--c:#10b981"><div class="pipe-icon">🧪</div><div class="pipe-label">TEST</div><div class="pipe-name">DAST / IAST</div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step active" style="--c:#f97316"><div class="pipe-icon">🚀</div><div class="pipe-label">DEPLOY</div><div class="pipe-name">Config Check</div></div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step active" style="--c:#ef4444"><div class="pipe-icon">📡</div><div class="pipe-label">RUNTIME</div><div class="pipe-name">Monitor / Alert</div></div>
+    </div>
+  </div>
+
+  <!-- OWASP Top 10 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">OWASP Top 10 (2021)</div>
+      <div class="section-meta">10 RISKS</div>
+    </div>
+    <table class="owasp-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>RISK NAME</th>
+          <th>WHAT IT IS</th>
+          <th>WHY IT'S DANGEROUS</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="owasp-id">A01</span></td><td><span class="owasp-name">Broken Access Control</span></td><td>Users accessing things they shouldn't</td><td>Changing a URL or API call to see someone else's data</td></tr>
+        <tr><td><span class="owasp-id">A02</span></td><td><span class="owasp-name">Cryptographic Failures</span></td><td>Mistakes in encryption or not using it</td><td>Passwords and credit card data exposed or stolen</td></tr>
+        <tr><td><span class="owasp-id">A03</span></td><td><span class="owasp-name">Injection</span></td><td>Untrusted input treated as code or commands</td><td>SQL injection via a text box executes database commands</td></tr>
+        <tr><td><span class="owasp-id">A04</span></td><td><span class="owasp-name">Insecure Design</span></td><td>Overall design has weaknesses before code is written</td><td>Threats not considered early — architecture is flawed from the start</td></tr>
+        <tr><td><span class="owasp-id">A05</span></td><td><span class="owasp-name">Security Misconfiguration</span></td><td>Settings left insecure, debug on, defaults unchanged</td><td>Admin console left open in production environment</td></tr>
+        <tr><td><span class="owasp-id">A06</span></td><td><span class="owasp-name">Vulnerable / Outdated Components</span></td><td>Software modules with known security flaws</td><td>Third-party libraries with known bugs used without checking</td></tr>
+        <tr><td><span class="owasp-id">A07</span></td><td><span class="owasp-name">Identification & Authentication Failures</span></td><td>Weaknesses in confirming who a user is</td><td>Weak passwords, session hijacking, broken password reset</td></tr>
+        <tr><td><span class="owasp-id">A08</span></td><td><span class="owasp-name">Software & Data Integrity Failures</span></td><td>Trusting code or data without verifying it</td><td>Auto-updates from sources that could be tampered with</td></tr>
+        <tr><td><span class="owasp-id">A09</span></td><td><span class="owasp-name">Security Logging & Monitoring Failures</span></td><td>Not tracking or alerting when bad things happen</td><td>Intrusions go unnoticed if logs or alarms are missing</td></tr>
+        <tr><td><span class="owasp-id">A10</span></td><td><span class="owasp-name">Server-Side Request Forgery (SSRF)</span></td><td>Server tricked into making unintended requests</td><td>Attacker causes server to fetch internal data or services</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Threat Modelling -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Threat Modelling — Four Questions Framework</div>
+      <div class="section-meta">ITERATIVE PROCESS</div>
+    </div>
+    <div class="four-q">
+      <div class="q-card" style="--c:#3b82f6"><div class="q-num">01</div><div class="q-content"><div class="q-title">What are we working on?</div><div class="q-desc">Define the scope — which part of the app or system is being analysed. Map data flows, components, and boundaries.</div></div></div>
+      <div class="q-card" style="--c:#ef4444"><div class="q-num">02</div><div class="q-content"><div class="q-title">What can go wrong?</div><div class="q-desc">Brainstorm threats using structured methods (e.g. STRIDE, attack trees). List everything that could be exploited.</div></div></div>
+      <div class="q-card" style="--c:#10b981"><div class="q-num">03</div><div class="q-content"><div class="q-title">What will we do about it?</div><div class="q-desc">Pick mitigations and controls. Accept some risk where appropriate. Plan monitoring for residual risks.</div></div></div>
+      <div class="q-card" style="--c:#f59e0b"><div class="q-num">04</div><div class="q-content"><div class="q-title">Did we do a good job?</div><div class="q-desc">Validate that mitigations actually reduce risk. Revisit the threat model as the system evolves.</div></div></div>
+    </div>
+
+    <!-- STRIDE -->
+    <div style="margin-top:14px;">
+      <div style="font-size:0.78rem; font-weight:600; color:var(--text-muted); margin-bottom:10px; font-family:'JetBrains Mono',monospace; letter-spacing:0.05em;">STRIDE — Threat Categories Mnemonic</div>
+      <div class="stride-grid">
+        <div class="stride-card" style="--c:#ef4444"><div class="stride-letter">S</div><div class="stride-name">Spoofing</div><div class="stride-desc">Pretending to be someone or something else to gain unauthorised access.</div></div>
+        <div class="stride-card" style="--c:#f97316"><div class="stride-letter">T</div><div class="stride-name">Tampering</div><div class="stride-desc">Maliciously modifying data or code in transit or at rest.</div></div>
+        <div class="stride-card" style="--c:#f59e0b"><div class="stride-letter">R</div><div class="stride-name">Repudiation</div><div class="stride-desc">Denying actions were taken — absence of audit trails enables this.</div></div>
+        <div class="stride-card" style="--c:#8b5cf6"><div class="stride-letter">I</div><div class="stride-name">Information Disclosure</div><div class="stride-desc">Exposing data to someone not authorised to see it.</div></div>
+        <div class="stride-card" style="--c:#3b82f6"><div class="stride-letter">D</div><div class="stride-name">Denial of Service</div><div class="stride-desc">Making a system unavailable to legitimate users.</div></div>
+        <div class="stride-card" style="--c:#10b981"><div class="stride-letter">E</div><div class="stride-name">Elevation of Privilege</div><div class="stride-desc">Gaining higher permissions than intended — e.g. user becoming admin.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Code Review -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Code Review</div>
+      <div class="section-meta">MIT · GOOGLE STANDARD</div>
+    </div>
+    <div class="review-cols">
+      <div class="review-card">
+        <div class="review-title">🔍 What to Look For</div>
+        <div class="review-list">
+          <div class="review-item">Bugs or potential errors — off-by-one mistakes, misuse of variables</div>
+          <div class="review-item">Clarity issues — poor naming, inconsistent formatting, overly complex logic</div>
+          <div class="review-item">Design flaws — exposing internal data structures, misusing OOP principles</div>
+          <div class="review-item">Security issues — unchecked inputs, insecure defaults, hardcoded credentials</div>
+          <div class="review-item">Positive highlights — elegant solutions and good design should also be noted</div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-title">✅ MIT Three Goals</div>
+        <div class="review-list">
+          <div class="review-item"><strong style="color:var(--text)">Safe from bugs</strong> — code should not introduce vulnerabilities or logic errors</div>
+          <div class="review-item"><strong style="color:var(--text)">Easy to understand</strong> — readable by others, well named, well structured</div>
+          <div class="review-item"><strong style="color:var(--text)">Ready for change</strong> — modular, not brittle — changes in one area don't break others</div>
+        </div>
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid var(--border);">
+          <div class="review-title" style="margin-bottom:6px;">📋 MIT Caesar Process</div>
+          <div class="review-list">
+            <div class="review-item">Submit code → distribute to peer reviewers → comments and votes → author revises → final submission</div>
+            <div class="review-item">Google enforces "review before commit" — no code merges without approval</div>
+            <div class="review-item">Respectful communication is non-negotiable — constructive, not dismissive</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

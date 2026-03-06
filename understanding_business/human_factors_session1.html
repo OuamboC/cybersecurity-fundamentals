@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Factors — Session 1</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root {
+    --bg:#ffffff;--surface:#f8f9fc;--surface2:#f1f4f8;--border:#e2e8f0;
+    --text:#0f172a;--text-muted:#475569;--text-dim:#94a3b8;
+    --blue:#3b82f6;--green:#10b981;--red:#ef4444;--amber:#f59e0b;
+    --purple:#8b5cf6;--teal:#14b8a6;--orange:#f97316;--indigo:#6366f1;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);min-height:100vh;padding:40px 24px;font-size:14px;line-height:1.6;}
+  .wrapper{max-width:1000px;margin:0 auto;}
+
+  .page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--border);}
+  .breadcrumb{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--text-dim);letter-spacing:0.05em;margin-bottom:8px;}
+  .breadcrumb span{color:var(--red);}
+  .page-title{font-size:1.4rem;font-weight:700;color:var(--text);letter-spacing:-0.02em;}
+  .page-meta{font-size:0.78rem;color:var(--text-muted);margin-top:4px;}
+  .header-pill{font-family:'JetBrains Mono',monospace;font-size:0.7rem;padding:4px 12px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:var(--red);border-radius:4px;white-space:nowrap;margin-top:4px;}
+
+  .section{margin-bottom:32px;}
+  .section-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+  .section-title{font-size:0.88rem;font-weight:600;color:var(--text);}
+  .section-num{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);padding:2px 7px;background:var(--surface2);border:1px solid var(--border);border-radius:3px;}
+  .section-meta{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);margin-left:auto;}
+
+  .intro{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:8px;padding:16px 20px;margin-bottom:32px;font-size:0.81rem;color:var(--text-muted);line-height:1.75;}
+  .intro strong{color:var(--text);}
+
+  /* Human factors grid — 9 tiles */
+  .hf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+  .hf-tile{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--c,var(--red));border-radius:8px;padding:11px 14px;font-size:0.75rem;font-weight:600;color:var(--text);text-align:center;}
+  .hf-tile small{display:block;font-weight:400;color:var(--text-muted);font-size:0.68rem;margin-top:3px;line-height:1.4;}
+
+  /* Crime taxonomy table */
+  .crime-table{width:100%;border-collapse:collapse;font-size:0.74rem;}
+  .crime-table th{background:var(--surface2);color:var(--text-muted);font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;padding:8px 12px;text-align:left;border-bottom:2px solid var(--border);}
+  .crime-table td{padding:7px 12px;border-bottom:1px solid var(--border);color:var(--text-muted);line-height:1.5;vertical-align:top;}
+  .crime-table tr:last-child td{border-bottom:none;}
+  .crime-table td:first-child{font-weight:600;color:var(--text);white-space:nowrap;width:180px;}
+
+  /* Motivations table */
+  .mot-table{width:100%;border-collapse:collapse;font-size:0.74rem;}
+  .mot-table th{background:var(--surface2);color:var(--text-muted);font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;padding:8px 12px;text-align:left;border-bottom:2px solid var(--border);}
+  .mot-table td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text-muted);line-height:1.5;vertical-align:top;}
+  .mot-table tr:last-child td{border-bottom:none;}
+  .mot-table td:first-child{font-weight:600;color:var(--text);width:200px;}
+  .mot-table tr:nth-child(even){background:var(--surface);}
+
+  /* Landscape */
+  .landscape-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .land-card{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--c,var(--red));border-radius:8px;padding:14px 16px;}
+  .land-title{font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:6px;}
+  .land-desc{font-size:0.73rem;color:var(--text-muted);line-height:1.6;}
+  .land-desc ul{margin-top:5px;padding-left:14px;display:flex;flex-direction:column;gap:3px;}
+  .land-desc li{font-size:0.72rem;}
+
+  /* SE definition */
+  .def-box{background:rgba(239,68,68,0.04);border:1px solid rgba(239,68,68,0.2);border-left:3px solid var(--red);border-radius:8px;padding:16px 20px;margin-bottom:10px;}
+  .def-box .quote{font-style:italic;font-size:0.8rem;color:var(--text-muted);margin-bottom:8px;line-height:1.7;}
+  .def-box .attr{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--red);}
+  .trait-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .pill{font-size:0.7rem;padding:3px 10px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);color:var(--red);border-radius:12px;}
+
+  /* SE attack types */
+  .atk-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .atk-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--c,var(--red));border-radius:8px;padding:12px 14px;}
+  .atk-title{font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+  .atk-desc{font-size:0.72rem;color:var(--text-muted);line-height:1.55;}
+  .atk-examples{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;}
+  .atk-ex{font-family:'JetBrains Mono',monospace;font-size:0.6rem;padding:2px 7px;background:rgba(0,0,0,0.04);border:1px solid var(--border);border-radius:3px;color:var(--text-dim);}
+
+  /* Kill chain */
+  .kc-wrap{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px;overflow-x:auto;}
+  .kc-track{display:flex;align-items:stretch;gap:0;min-width:700px;}
+  .kc-phase{display:flex;flex-direction:column;flex:1;align-items:center;position:relative;}
+  .kc-phase:not(:last-child)::after{content:'→';position:absolute;right:-10px;top:30px;color:var(--text-dim);font-size:0.9rem;z-index:1;}
+  .kc-box{width:100%;border-radius:6px;padding:10px 8px;text-align:center;font-size:0.72rem;font-weight:600;margin-bottom:6px;line-height:1.4;}
+  .kc-box.upper{background:rgba(20,184,166,0.12);border:1px solid rgba(20,184,166,0.3);color:var(--teal);}
+  .kc-box.lower{background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.3);color:var(--indigo);}
+  .kc-label{font-size:0.68rem;color:var(--text-dim);text-align:center;padding:0 4px;line-height:1.4;}
+  .kc-phase-label{font-family:'JetBrains Mono',monospace;font-size:0.6rem;margin-top:6px;padding:2px 7px;border-radius:3px;font-weight:600;}
+  .kc-phase-label.pre{background:rgba(245,158,11,0.1);color:var(--amber);border:1px solid rgba(245,158,11,0.3);}
+  .kc-phase-label.comp{background:rgba(239,68,68,0.1);color:var(--red);border:1px solid rgba(239,68,68,0.3);}
+  .kc-phase-label.post{background:rgba(139,92,246,0.1);color:var(--purple);border:1px solid rgba(139,92,246,0.3);}
+
+  /* Targeted SE chain — steps */
+  .se-steps{display:flex;flex-direction:column;gap:0;}
+  .se-step{display:grid;grid-template-columns:28px 100px 1fr;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);align-items:start;}
+  .se-step:last-child{border-bottom:none;}
+  .se-step-num{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--red);font-weight:700;margin-top:2px;}
+  .se-step-phase{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--text-dim);background:rgba(0,0,0,0.04);border:1px solid var(--border);border-radius:3px;padding:2px 6px;align-self:start;margin-top:2px;line-height:1.4;text-align:center;}
+  .se-step-content{font-size:0.74rem;color:var(--text-muted);line-height:1.6;}
+  .se-step-content strong{color:var(--text);}
+
+  /* Phishing variants */
+  .phish-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .phish-card{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--c,var(--amber));border-radius:8px;padding:12px 13px;}
+  .phish-title{font-size:0.77rem;font-weight:700;color:var(--text);margin-bottom:4px;}
+  .phish-desc{font-size:0.71rem;color:var(--text-muted);line-height:1.55;}
+
+  /* Summary */
+  .sum-list{display:flex;flex-direction:column;gap:8px;}
+  .sum-item{display:grid;grid-template-columns:8px 1fr;gap:12px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--c,var(--red));border-radius:8px;padding:11px 14px;}
+  .sum-dot{width:8px;height:8px;border-radius:50%;background:var(--c,var(--red));margin-top:5px;flex-shrink:0;}
+  .sum-text{font-size:0.74rem;color:var(--text-muted);line-height:1.6;}
+  .sum-text strong{color:var(--text);}
+
+  .principle{background:rgba(239,68,68,0.04);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:14px 18px;font-size:0.8rem;color:var(--text-muted);line-height:1.7;margin-top:12px;}
+  .principle strong{color:var(--text);}
+
+  @media(max-width:640px){
+    .hf-grid,.landscape-grid,.atk-grid,.phish-grid{grid-template-columns:1fr;}
+    .se-step{grid-template-columns:28px 1fr;}
+    .page-header{flex-direction:column;gap:12px;}
+    .kc-track{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="page-header">
+    <div>
+      <div class="breadcrumb">Study Notes / Understanding Business / <span>Human Factors — Session 1</span></div>
+      <div class="page-title">Human Factors — Session 1</div>
+      <div class="page-meta">Cyber crime landscape, hacking motivations, social engineering, the kill chain, phishing variants, and the PLUM application exercise</div>
+    </div>
+    <div class="header-pill">Study Notes</div>
+  </div>
+
+  <div class="intro">
+    <strong>Core premise:</strong> The human element is the most exploited attack surface in cybersecurity. Social engineering does not rely on technical vulnerabilities — it exploits psychology, trust, and human behaviour. Understanding how and why these attacks work is essential for building effective defences.
+  </div>
+
+  <!-- SECTION 1: Human Factors Framework -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <div class="section-title">The Human Factors Framework — 9 Dimensions</div>
+      <div class="section-meta">OVERVIEW</div>
+    </div>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">Human factors in cybersecurity span a wide range of organisational and behavioural domains. Each dimension represents a distinct source of human-originated risk or a lever for human-centred defence.</p>
+    <div class="hf-grid">
+      <div class="hf-tile" style="--c:#14b8a6">Awareness & Training<small>Building knowledge and secure habits across the workforce</small></div>
+      <div class="hf-tile" style="--c:#3b82f6">Risk Management<small>Human decisions that affect organisational risk posture</small></div>
+      <div class="hf-tile" style="--c:#8b5cf6">Processes and Policies<small>Human compliance with and design of security procedures</small></div>
+      <div class="hf-tile" style="--c:#f59e0b">Errors & Competence<small>Mistakes, skill gaps, and accidental security failures</small></div>
+      <div class="hf-tile" style="--c:#6366f1">Ethics<small>Professional conduct and moral decision-making in security</small></div>
+      <div class="hf-tile" style="--c:#10b981">Laws and Regulation<small>Legal obligations governing human actions with data and systems</small></div>
+      <div class="hf-tile" style="--c:#ef4444">Insider Threat<small>Malicious or negligent actions by trusted internal actors</small></div>
+      <div class="hf-tile" style="--c:#ec4899">Behaviour<small>Individual and group security behaviours and habits</small></div>
+      <div class="hf-tile" style="--c:#f97316">Social Engineering<small>Manipulation of people to circumvent security controls</small></div>
+    </div>
+    <div style="background:rgba(245,158,11,0.04);border:1px solid rgba(245,158,11,0.2);border-radius:6px;padding:10px 14px;font-size:0.73rem;color:var(--text-muted);line-height:1.6;margin-top:10px;">
+      <strong style="color:var(--text);">Note:</strong> Organisational Culture underpins all of the above — culture determines how individuals across all 9 dimensions actually behave, regardless of what policies and controls are in place. This is why the human factors framework connects directly to the Culture module.
+    </div>
+  </div>
+
+  <!-- SECTION 2: Background to Cyber Crime -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <div class="section-title">Background to Cyber Crime — Illegal Activity and Technology</div>
+      <div class="section-meta">TAXONOMY</div>
+    </div>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">Cyber crime covers a broad spectrum — from minor copyright infringement through to state-sponsored cyberwar. Understanding the full range prevents tunnel vision on only the most dramatic or technical threats.</p>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+      <table class="crime-table">
+        <thead><tr><th>Category</th><th>Examples</th></tr></thead>
+        <tbody>
+          <tr><td>Intellectual property</td><td>File sharing, downloading films or music without licence, copying software, breach of copyright</td></tr>
+          <tr><td>System intrusion</td><td>Hacking, phone hacking, surveillance</td></tr>
+          <tr><td>Disruption & Damage</td><td>Disruption of services, cyberwar, cyberterror, DoS/DDoS</td></tr>
+          <tr><td>Harassment & Abuse</td><td>Cyber bullying, cyberstalking, harassment, hate crimes</td></tr>
+          <tr><td>Financial Crime</td><td>Fraud, scams, identity theft, corruption, advance-fee fraud</td></tr>
+          <tr><td>Intelligence Gathering</td><td>Espionage, surveillance, phone hacking</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 3: Hacking Motivations -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <div class="section-title">Main Hacking Motivations and Associated Behaviours</div>
+      <div class="section-meta">6 MOTIVATIONS</div>
+    </div>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">Understanding attacker motivation is essential for risk assessment and for designing proportionate defences. Motivation shapes target selection, attack method, persistence, and the likelihood of detection — defenders who understand motivation can better anticipate behaviour.</p>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;">
+      <table class="mot-table">
+        <thead><tr><th>Motivation</th><th>Associated Behaviours and Attack Types</th></tr></thead>
+        <tbody>
+          <tr><td>Skills & Fun</td><td>White hat activities, personal development, ethical hacking, CTF challenges</td></tr>
+          <tr><td>Financial Gain</td><td>Fraud, scams, ransomware, theft, account takeover, business email compromise</td></tr>
+          <tr><td>To Cause Harm</td><td>Cyber stalking, bullying, hate crimes, harassment, disruption, DoS, corruption, virus, worm, trojan horse</td></tr>
+          <tr><td>The "Innocent"</td><td>Downloading films and music without authorisation, errors, copying software, becoming victims of social engineering</td></tr>
+          <tr><td>A "Cause"</td><td>Cyberwar, cyberterror, hacktivism (e.g. politically or ideologically motivated attacks)</td></tr>
+          <tr><td>Information</td><td>Espionage, identity theft, surveillance, phone hacking, competitive intelligence</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 4: Cyber Landscape -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <div class="section-title">The Cyber Landscape — Shifts in Motivation and Attack Patterns</div>
+      <div class="section-meta">CONTEXT</div>
+    </div>
+    <div class="landscape-grid">
+      <div class="land-card" style="--c:#f59e0b">
+        <div class="land-title">Shift in Attacker Motivation Over Time</div>
+        <div class="land-desc">The attacker profile has evolved significantly:
+          <ul>
+            <li><strong>Early era:</strong> Fame-seeking — attacks designed to demonstrate skill and gain notoriety, leading to growing sophistication</li>
+            <li><strong>Transition:</strong> Thrill-seeking shifted toward financial gain as monetisation routes emerged</li>
+            <li><strong>Current era:</strong> High-skill attackers coexist with low-skill operators using easy-to-deploy toolkits — democratising attack capability</li>
+          </ul>
+        </div>
+      </div>
+      <div class="land-card" style="--c:#ef4444">
+        <div class="land-title">Two Main Categories of Attack</div>
+        <div class="land-desc">All cyber attacks broadly fall into one of two categories:
+          <ul>
+            <li><strong>Generic / opportunistic:</strong> Malware or campaigns targeting the general public indiscriminately — the attacker seeks volume, not specific targets. Low cost, high scale.</li>
+            <li><strong>Targeted:</strong> Directed at a specific individual, organisation, sector, or nation. Higher cost, higher reward. Involves bespoke reconnaissance and attack design.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5: Social Engineering Definition -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <div class="section-title">Social Engineering — Definition and Characteristics</div>
+      <div class="section-meta">DEFINITION</div>
+    </div>
+    <div class="def-box">
+      <div class="quote">"Uses influence and persuasion to deceive people by convincing them that the social engineer is someone they are not."</div>
+      <div class="attr">— Kevin Mitnick, former hacker and security consultant</div>
+    </div>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-bottom:10px;">
+      <div style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:8px;">Core Characteristics</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="font-size:0.74rem;color:var(--text-muted);line-height:1.6;padding-left:12px;border-left:2px solid var(--red);">Tricks people into doing something that works against their own security interests — not through technical exploitation, but through psychological manipulation.</div>
+        <div style="font-size:0.74rem;color:var(--text-muted);line-height:1.6;padding-left:12px;border-left:2px solid var(--amber);">The term originates from the 1930s, used to describe influencing entire populations. The security sector adopted it in the 1980s to describe non-technical attacks on individuals.</div>
+        <div style="font-size:0.74rem;color:var(--text-muted);line-height:1.6;padding-left:12px;border-left:2px solid var(--purple);">A skilled social engineer, given sufficient time, patience, the right personality, and persistent effort, can extract virtually any information from a sufficiently targeted individual.</div>
+      </div>
+    </div>
+    <div style="font-size:0.76rem;font-weight:600;color:var(--text);margin-bottom:6px;">Human Traits Exploited by Social Engineers</div>
+    <div class="trait-pills">
+      <span class="pill">Desire to be helpful</span>
+      <span class="pill">Following instructions from authority</span>
+      <span class="pill">Gullibility</span>
+      <span class="pill">Ignorance of security procedures</span>
+      <span class="pill">Desire to be liked</span>
+      <span class="pill">Fear of conflict</span>
+      <span class="pill">Curiosity</span>
+      <span class="pill">Trust in familiar contexts</span>
+    </div>
+  </div>
+
+  <!-- SECTION 6: SE Attack Types -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <div class="section-title">Social Engineering Attack Methods</div>
+      <div class="section-meta">COMPUTER-BASED · HUMAN-BASED</div>
+    </div>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">Every SE attack begins with reconnaissance — gathering both technical intelligence (system info, email addresses, org structure) and non-technical intelligence (social media, OSINT, physical observation). The attack then takes one of two broad forms.</p>
+    <div class="atk-grid">
+      <div class="atk-card" style="--c:#3b82f6">
+        <div class="atk-title">Computer-Based Attacks</div>
+        <div class="atk-desc">Delivered through digital channels. Lower personal risk for the attacker; can be deployed at scale.</div>
+        <div class="atk-examples">
+          <span class="atk-ex">Phishing</span><span class="atk-ex">Spear Phishing</span><span class="atk-ex">Advance-fee fraud</span><span class="atk-ex">Malware delivery</span>
+        </div>
+      </div>
+      <div class="atk-card" style="--c:#ef4444">
+        <div class="atk-title">Human-Based Attacks</div>
+        <div class="atk-desc">Direct interpersonal manipulation — in person, by phone, or through relationship building. Higher skill requirement; often part of targeted attack chains.</div>
+        <div class="atk-examples">
+          <span class="atk-ex">Impersonation</span><span class="atk-ex">Persuasion</span><span class="atk-ex">Fraud</span><span class="atk-ex">Bribery</span><span class="atk-ex">Shoulder surfing</span><span class="atk-ex">Dumpster diving</span>
+        </div>
+      </div>
+      <div class="atk-card" style="--c:#8b5cf6">
+        <div class="atk-title">Pretexting</div>
+        <div class="atk-desc">Creating a fabricated scenario (pretext) to gain the target's trust and extract information or access. The attacker plays a role — IT support, auditor, supplier — that the target has no reason to question.</div>
+        <div class="atk-examples">
+          <span class="atk-ex">Phone phishing (Vishing)</span><span class="atk-ex">IT helpdesk impersonation</span><span class="atk-ex">Vendor fraud</span>
+        </div>
+      </div>
+      <div class="atk-card" style="--c:#f97316">
+        <div class="atk-title">Physical Techniques</div>
+        <div class="atk-desc">Exploiting physical environments and human habits to gather information or gain unauthorised access. Often underestimated as a technical risk.</div>
+        <div class="atk-examples">
+          <span class="atk-ex">Tailgating</span><span class="atk-ex">Baiting</span><span class="atk-ex">Quid pro quo</span><span class="atk-ex">Shoulder surfing</span><span class="atk-ex">Dumpster diving</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7: Kill Chain -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <div class="section-title">Phases of the Kill Chain — Cost and Risk Increase Along the Chain</div>
+      <div class="section-meta">6 PHASES</div>
+    </div>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:14px;line-height:1.7;">The Cyber Kill Chain (originally developed by Lockheed Martin) models the stages of a targeted cyber attack. Critically, the cost and difficulty of defending against an attack increases at each phase — making early disruption (pre-compromise) far more effective and less costly than post-compromise response.</p>
+    <div class="kc-wrap">
+      <div class="kc-track">
+        <div class="kc-phase">
+          <div class="kc-box upper">Reconnaissance</div>
+          <div class="kc-label">Attacker conducts research on the target</div>
+          <span class="kc-phase-label pre">PRE-COMPROMISE</span>
+        </div>
+        <div style="width:16px;flex-shrink:0;"></div>
+        <div class="kc-phase">
+          <div class="kc-box lower">Weaponisation</div>
+          <div class="kc-label">Create the attack payload or piece of malware</div>
+          <span class="kc-phase-label pre">PRE-COMPROMISE</span>
+        </div>
+        <div style="width:16px;flex-shrink:0;"></div>
+        <div class="kc-phase">
+          <div class="kc-box upper">Delivery</div>
+          <div class="kc-label">Transmission of the payload to the target</div>
+          <span class="kc-phase-label comp">COMPROMISE</span>
+        </div>
+        <div style="width:16px;flex-shrink:0;"></div>
+        <div class="kc-phase">
+          <div class="kc-box lower">Exploitation</div>
+          <div class="kc-label">Malware exploits vulnerabilities in the system</div>
+          <span class="kc-phase-label comp">COMPROMISE</span>
+        </div>
+        <div style="width:16px;flex-shrink:0;"></div>
+        <div class="kc-phase">
+          <div class="kc-box upper">Installation</div>
+          <div class="kc-label">Malware installs and operates on the target system</div>
+          <span class="kc-phase-label post">POST-COMPROMISE</span>
+        </div>
+        <div style="width:16px;flex-shrink:0;"></div>
+        <div class="kc-phase">
+          <div class="kc-box lower">Command & Control</div>
+          <div class="kc-label">Attacker gains remote control of the compromised system</div>
+          <span class="kc-phase-label post">POST-COMPROMISE</span>
+        </div>
+        <div style="width:16px;flex-shrink:0;"></div>
+        <div class="kc-phase">
+          <div class="kc-box upper" style="background:rgba(239,68,68,0.12);border-color:rgba(239,68,68,0.3);color:var(--red);">Action on Objectives</div>
+          <div class="kc-label">Attacker achieves their goal — exfiltration, destruction, ransom</div>
+          <span class="kc-phase-label post">POST-COMPROMISE</span>
+        </div>
+      </div>
+    </div>
+    <div style="background:rgba(245,158,11,0.04);border:1px solid rgba(245,158,11,0.2);border-radius:6px;padding:10px 14px;font-size:0.73rem;color:var(--text-muted);line-height:1.6;margin-top:10px;">
+      <strong style="color:var(--text);">Key principle:</strong> The earlier in the kill chain a defender can detect and disrupt an attack, the lower the cost and impact. Post-compromise response is far more expensive — financially, reputationally, and operationally — than pre-compromise prevention.
+    </div>
+  </div>
+
+  <!-- SECTION 8: Targeted SE Attack Chain -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <div class="section-title">Targeted Social Engineering Attack Chain</div>
+      <div class="section-meta">5 STAGES</div>
+    </div>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">A targeted SE attack follows the same broad structure as the kill chain, but the "weaponisation" and "delivery" phases rely on human psychology rather than technical exploits. The attacker's patience and ability to build a convincing pretext are the primary attack assets.</p>
+    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;">
+      <div class="se-steps">
+        <div class="se-step">
+          <div class="se-step-num">1</div>
+          <div class="se-step-phase">Analysis</div>
+          <div class="se-step-content"><strong>Select a target and identify weaknesses</strong> — both personal vulnerabilities (psychology, habits, relationships) and system vulnerabilities (processes, procedures, roles, access permissions).</div>
+        </div>
+        <div class="se-step">
+          <div class="se-step-num">2</div>
+          <div class="se-step-phase">Recon</div>
+          <div class="se-step-content"><strong>Gather background intelligence</strong> — OSINT from social media, LinkedIn, company websites, leaked data, and physical observation. Exploits traits including: following instructions, ignorance of procedures, gullibility, desire to be liked, helpfulness.</div>
+        </div>
+        <div class="se-step">
+          <div class="se-step-num">3</div>
+          <div class="se-step-phase">Weaponisation</div>
+          <div class="se-step-content"><strong>Develop the attack vector</strong> — design a convincing scenario (pretext) that exploits identified weaknesses. May use phishing or other technology, or may be entirely human-based. Scenarios include: pretexting, phone phishing (vishing), baiting, quid pro quo, tailgating.</div>
+        </div>
+        <div class="se-step">
+          <div class="se-step-num">4</div>
+          <div class="se-step-phase">Delivery / Exploitation</div>
+          <div class="se-step-content"><strong>Execute the attack</strong> — deploy across delivery, exploitation, and installation phases of the kill chain. Targeted SE attacks may unfold over days, weeks, or months. Multiple actions may be required before the objective is reached.</div>
+        </div>
+        <div class="se-step">
+          <div class="se-step-num">5</div>
+          <div class="se-step-phase">Action on Objectives</div>
+          <div class="se-step-content"><strong>Data exfiltration or objective completion</strong> — extract credentials, financial information, sensitive data, or gain persistent access. In human-based attacks this may look like a routine business interaction to the victim.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 9: Phishing -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <div class="section-title">Phishing — Types and Delivery Mechanisms</div>
+      <div class="section-meta">4 VARIANTS</div>
+    </div>
+    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">Phishing is the most common computer-based social engineering attack. While email remains the dominant delivery channel, the attack surface has expanded significantly — phishing now exploits every major digital communication channel.</p>
+    <div class="phish-grid">
+      <div class="phish-card" style="--c:#3b82f6">
+        <div class="phish-title">Phishing</div>
+        <div class="phish-desc">Mass email campaign targeting large numbers of recipients. Uses malicious links or attachments to download malware or harvest credentials. Low personalisation; relies on volume.</div>
+      </div>
+      <div class="phish-card" style="--c:#ef4444">
+        <div class="phish-title">Spear Phishing</div>
+        <div class="phish-desc">Targeted phishing directed at a specific individual or organisation. Uses personal details gathered via reconnaissance to make the message highly convincing. Higher success rate than generic phishing.</div>
+      </div>
+      <div class="phish-card" style="--c:#f97316">
+        <div class="phish-title">Vishing</div>
+        <div class="phish-desc">Voice-based phishing conducted over the phone. Attacker impersonates a trusted entity — bank, IT support, HMRC — and uses live conversation to pressure the target into disclosing information or taking action.</div>
+      </div>
+      <div class="phish-card" style="--c:#8b5cf6">
+        <div class="phish-title">Smishing</div>
+        <div class="phish-desc">SMS-based phishing. Delivers malicious links via text message, often posing as a delivery company, bank, or government service. Exploits the higher trust many users extend to SMS vs email.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 10: PLUM App Ex -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <div class="section-title">PLUM Application Exercise — Getting Information</div>
+      <div class="section-meta">APP. EX.</div>
+    </div>
+    <div style="background:rgba(59,130,246,0.04);border:1px solid rgba(59,130,246,0.2);border-left:3px solid var(--blue);border-radius:8px;padding:14px 18px;margin-bottom:10px;">
+      <p style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:6px;">Scenario</p>
+      <p style="font-size:0.75rem;color:var(--text-muted);line-height:1.65;">PLUM's Group Information Security Manager is developing a new training activity to help staff recognise social engineering. You have been asked to develop realistic example scenarios for the following situations — illustrating how a social engineer might approach each:</p>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:8px;padding:12px 16px;">
+        <div style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:4px;">Scenario 1</div>
+        <div style="font-size:0.74rem;color:var(--text-muted);">How would you find out someone's mother's maiden name? Consider OSINT sources — social media, genealogy sites, public records, and conversational pretexts.</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:8px;padding:12px 16px;">
+        <div style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:4px;">Scenario 2</div>
+        <div style="font-size:0.74rem;color:var(--text-muted);">How would you persuade someone with extensive security training to reveal their password? Consider authority impersonation, urgency creation, and IT helpdesk pretexts.</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--purple);border-radius:8px;padding:12px 16px;">
+        <div style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:4px;">Scenario 3</div>
+        <div style="font-size:0.74rem;color:var(--text-muted);">Invent a scenario that allows you to trigger a password reset for someone else's account. What pretext would you construct? What information would you need first?</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:8px;padding:12px 16px;">
+        <div style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:4px;">Scenario 4</div>
+        <div style="font-size:0.74rem;color:var(--text-muted);">Could you obtain a bank account number, CVV code, or PIN from a target? Which combination of impersonation, urgency, and channel (phone/email/in-person) would be most effective?</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 11: Summary -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">11</span>
+      <div class="section-title">Summary</div>
+      <div class="section-meta">KEY TAKEAWAYS</div>
+    </div>
+    <div class="sum-list">
+      <div class="sum-item" style="--c:#ef4444">
+        <div class="sum-dot"></div>
+        <div class="sum-text"><strong>Social Engineering exploits human vulnerabilities</strong> — not technical ones. It is predominantly a psychological attack, and no technical control can fully protect against a sufficiently motivated and skilled social engineer.</div>
+      </div>
+      <div class="sum-item" style="--c:#8b5cf6">
+        <div class="sum-dot" style="background:var(--purple)"></div>
+        <div class="sum-text"><strong>Targeted attacks follow the kill chain pattern</strong> — reconnaissance, weaponisation, delivery, exploitation, action on objectives. Understanding each phase reveals where defensive interventions are most effective.</div>
+      </div>
+      <div class="sum-item" style="--c:#f59e0b">
+        <div class="sum-dot" style="background:var(--amber)"></div>
+        <div class="sum-text"><strong>Given sufficient time and resources, most information can be obtained</strong> — especially when social media provides a rich, publicly accessible intelligence source. OSINT capability has dramatically lowered the cost of reconnaissance.</div>
+      </div>
+      <div class="sum-item" style="--c:#3b82f6">
+        <div class="sum-dot" style="background:var(--blue)"></div>
+        <div class="sum-text"><strong>Social media is a social engineer's best friend</strong> — names, relationships, organisations, locations, habits, and personal details are often freely available and provide the foundation for compelling pretexts.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="principle">
+    <strong>Session 1 — Unifying Principle:</strong> Technology secures systems; people remain the most exploitable attack surface. Social engineering succeeds because it works with human nature rather than against it. The best defence is not scepticism alone — it is a combination of awareness, training, clear verification procedures, and a culture where questioning unusual requests is not only acceptable but expected.
+  </div>
+
+</div>
+</body>
+</html>

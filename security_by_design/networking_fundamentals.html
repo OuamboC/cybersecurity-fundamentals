@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Networking Fundamentals</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root {
+    --bg: #ffffff; --surface: #f8f9fc; --surface2: #f1f4f8;
+    --border: #e2e8f0; --border-hover: #cbd5e1;
+    --text: #0f172a; --text-muted: #475569; --text-dim: #94a3b8;
+    --blue: #3b82f6; --green: #10b981; --red: #ef4444;
+    --amber: #f59e0b; --purple: #8b5cf6; --teal: #14b8a6;
+    --orange: #f97316; --pink: #ec4899;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); font-family:'Inter',sans-serif; color:var(--text); min-height:100vh; padding:40px 24px; font-size:14px; line-height:1.6; }
+  .wrapper { max-width:1000px; margin:0 auto; }
+
+  .page-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:36px; padding-bottom:24px; border-bottom:1px solid var(--border); }
+  .breadcrumb { font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim); letter-spacing:0.05em; margin-bottom:8px; }
+  .breadcrumb span { color:var(--blue); }
+  .page-title { font-size:1.4rem; font-weight:700; color:var(--text); letter-spacing:-0.02em; }
+  .page-meta { font-size:0.78rem; color:var(--text-muted); margin-top:4px; }
+  .header-pill { font-family:'JetBrains Mono',monospace; font-size:0.7rem; padding:4px 12px; background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3); color:var(--blue); border-radius:4px; white-space:nowrap; margin-top:4px; }
+
+  .section { margin-bottom:32px; }
+  .section-header { display:flex; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+  .section-title { font-size:0.88rem; font-weight:600; color:var(--text); }
+  .section-meta { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--text-dim); margin-left:auto; }
+
+  .intro-card { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--blue); border-radius:8px; padding:18px 20px; margin-bottom:32px; font-size:0.82rem; color:var(--text-muted); line-height:1.75; }
+  .intro-card strong { color:var(--text); font-weight:600; }
+
+  /* Generic table */
+  .data-table { width:100%; border-collapse:collapse; font-size:0.76rem; }
+  .data-table th { background:var(--surface2); font-weight:600; color:var(--text); padding:10px 14px; text-align:left; border:1px solid var(--border); font-family:'JetBrains Mono',monospace; font-size:0.65rem; letter-spacing:0.04em; }
+  .data-table td { padding:10px 14px; border:1px solid var(--border); color:var(--text-muted); background:var(--surface); vertical-align:top; line-height:1.55; }
+  .data-table tr:hover td { background:var(--surface2); }
+  .data-table td strong { color:var(--text); font-weight:600; }
+  .mono { font-family:'JetBrains Mono',monospace; font-size:0.72rem; }
+
+  /* Grids */
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px; }
+
+  /* Cards */
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px 18px; border-top:2px solid var(--c, var(--blue)); transition:box-shadow 0.2s; }
+  .card:hover { box-shadow:0 4px 16px rgba(0,0,0,0.08); }
+  .card-header { display:flex; align-items:center; gap:8px; margin-bottom:8px; }
+  .card-dot { width:8px; height:8px; border-radius:50%; background:var(--c, var(--blue)); flex-shrink:0; }
+  .card-title { font-size:0.82rem; font-weight:600; color:var(--text); }
+  .card-desc { font-size:0.75rem; color:var(--text-muted); line-height:1.65; }
+  .tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:8px; }
+  .tag { font-family:'JetBrains Mono',monospace; font-size:0.6rem; padding:2px 7px; border-radius:3px; background:var(--surface2); border:1px solid var(--border); color:var(--text-dim); }
+
+  /* Timeline */
+  .timeline { display:flex; flex-direction:column; gap:0; }
+  .tl-item { display:grid; grid-template-columns:100px 1fr; gap:16px; padding:14px 0; border-bottom:1px solid var(--border); align-items:start; }
+  .tl-item:last-child { border-bottom:none; }
+  .tl-year { font-family:'JetBrains Mono',monospace; font-size:0.72rem; font-weight:500; color:var(--blue); padding-top:2px; }
+  .tl-content {}
+  .tl-title { font-size:0.78rem; font-weight:600; color:var(--text); margin-bottom:2px; }
+  .tl-desc { font-size:0.73rem; color:var(--text-muted); line-height:1.5; }
+
+  /* Packet switching steps */
+  .packet-steps { display:flex; align-items:center; gap:0; }
+  .packet-step { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:10px 14px; flex:1; text-align:center; border-top:2px solid var(--c, var(--blue)); }
+  .packet-step .step-icon { font-size:1rem; margin-bottom:4px; }
+  .packet-step .step-label { font-family:'JetBrains Mono',monospace; font-size:0.6rem; color:var(--text-dim); margin-bottom:2px; }
+  .packet-step .step-name { font-size:0.74rem; font-weight:600; color:var(--text); }
+  .packet-arrow { color:var(--border-hover); font-size:1rem; padding:0 6px; flex-shrink:0; }
+
+  /* OSI / TCP layers */
+  .model-wrap { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .model { display:flex; flex-direction:column; gap:0; }
+  .model-title { font-family:'JetBrains Mono',monospace; font-size:0.72rem; font-weight:500; color:var(--text-dim); margin-bottom:8px; letter-spacing:0.06em; }
+  .model-layer { padding:10px 14px; border:1px solid var(--border); border-bottom:none; display:flex; align-items:center; gap:10px; background:var(--surface); transition:background 0.15s; }
+  .model-layer:first-of-type { border-radius:8px 8px 0 0; }
+  .model-layer:last-of-type { border-bottom:1px solid var(--border); border-radius:0 0 8px 8px; }
+  .model-layer:hover { background:var(--surface2); }
+  .layer-num { font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--text-dim); min-width:18px; }
+  .layer-name { font-size:0.76rem; font-weight:500; color:var(--text); flex:1; }
+  .layer-tag { font-family:'JetBrains Mono',monospace; font-size:0.58rem; padding:1px 6px; border-radius:3px; background:rgba(0,0,0,0.04); border:1px solid var(--border); color:var(--text-dim); white-space:nowrap; }
+
+  /* MAC vs IP comparison */
+  .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .compare-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px 18px; border-top:2px solid var(--c, var(--blue)); }
+  .compare-title { font-size:0.84rem; font-weight:700; color:var(--c, var(--blue)); font-family:'JetBrains Mono',monospace; margin-bottom:10px; }
+  .compare-row { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--border); font-size:0.74rem; }
+  .compare-row:last-child { border-bottom:none; }
+  .compare-label { color:var(--text-dim); font-family:'JetBrains Mono',monospace; font-size:0.68rem; }
+  .compare-value { color:var(--text-muted); text-align:right; max-width:55%; }
+
+  /* URL breakdown */
+  .url-bar { background:var(--surface2); border:1px solid var(--border); border-radius:8px; padding:14px 18px; font-family:'JetBrains Mono',monospace; font-size:0.85rem; display:flex; flex-wrap:wrap; gap:0; margin-bottom:12px; align-items:center; }
+  .url-part { padding:3px 6px; border-radius:4px; }
+  .url-protocol { background:rgba(59,130,246,0.1); color:var(--blue); border:1px solid rgba(59,130,246,0.25); }
+  .url-subdomain { background:rgba(16,185,129,0.1); color:#10b981; border:1px solid rgba(16,185,129,0.25); }
+  .url-sld { background:rgba(245,158,11,0.1); color:var(--amber); border:1px solid rgba(245,158,11,0.25); }
+  .url-tld { background:rgba(239,68,68,0.08); color:var(--red); border:1px solid rgba(239,68,68,0.2); }
+  .url-path { background:rgba(139,92,246,0.1); color:var(--purple); border:1px solid rgba(139,92,246,0.25); }
+  .url-sep { color:var(--text-dim); }
+  .url-legend { display:flex; flex-wrap:wrap; gap:8px; }
+  .url-leg-item { display:flex; align-items:center; gap:5px; font-size:0.72rem; color:var(--text-muted); }
+  .url-leg-dot { width:10px; height:10px; border-radius:2px; flex-shrink:0; }
+
+  /* Commands table */
+  .cmd-badge { font-family:'JetBrains Mono',monospace; font-size:0.68rem; padding:2px 8px; border-radius:3px; background:rgba(15,23,42,0.06); border:1px solid var(--border); color:var(--text); display:inline-block; }
+
+  /* Network types */
+  .net-types { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+
+  @media(max-width:640px) {
+    .two-col, .three-col, .compare-grid, .model-wrap, .net-types { grid-template-columns:1fr; }
+    .packet-steps { flex-direction:column; }
+    .packet-arrow { transform:rotate(90deg); }
+    .page-header { flex-direction:column; gap:12px; }
+    .tl-item { grid-template-columns:70px 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="page-header">
+    <div>
+      <div class="breadcrumb">Study Notes / Security by Design / <span>Networking Fundamentals</span></div>
+      <div class="page-title">Networking Fundamentals</div>
+      <div class="page-meta">Terminology, protocols, addressing, models, and tools</div>
+    </div>
+    <div class="header-pill">Study Notes</div>
+  </div>
+
+  <div class="intro-card">
+    <strong>What is a Computer Network?</strong> — A collection of 2 or more interconnected devices that can share data and resources. The main goal is simple: <strong>to allow devices to communicate</strong>. Every communication needs a source, a destination, and a transmission medium. Devices follow standardised rules called <strong>protocols</strong> — just as humans need a common language to communicate.
+  </div>
+
+  <!-- Key Terminology -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Key Terminology</div>
+      <div class="section-meta">10 TERMS</div>
+    </div>
+    <table class="data-table">
+      <thead><tr><th>TERM</th><th>DEFINITION</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Network</strong></td><td>A group of connected computers and devices that can communicate and share data.</td></tr>
+        <tr><td><strong>Node</strong></td><td>Any device that can send, receive, or forward data — includes hosts, routers, switches, firewalls, access points.</td></tr>
+        <tr><td><strong>Host</strong></td><td>Devices that communicate on the network — computers, servers, smartphones, printers, IoT devices.</td></tr>
+        <tr><td><strong>Endpoint</strong></td><td>Where data starts or finishes on a network — laptops, servers, or applications.</td></tr>
+        <tr><td><strong>Protocol</strong></td><td>Standardised sets of rules governing how data is transmitted and received across a network.</td></tr>
+        <tr><td><strong>NIC</strong></td><td>Network Interface Card — the component that provides the interface through which a node connects to the network.</td></tr>
+        <tr><td><strong>Transmission Media</strong></td><td>The physical or wireless medium data travels through. Wired: Ethernet, fibre. Wireless: Wi-Fi, Bluetooth, infrared.</td></tr>
+        <tr><td><strong>Networking Devices</strong></td><td>Devices that manage and support networking — routers, switches, hubs, wireless access points.</td></tr>
+        <tr><td><strong>Service Provider Networks</strong></td><td>Networks offered by external providers — internet providers, mobile carriers — that organisations lease access to.</td></tr>
+        <tr><td><strong>Packet Switching</strong></td><td>Data is broken into small packets, sent separately across the network, and reassembled at the destination.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Packet Switching -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Packet Switching</div>
+      <div class="section-meta">BASIS OF THE INTERNET</div>
+    </div>
+    <div class="packet-steps">
+      <div class="packet-step" style="--c:#3b82f6"><div class="step-icon">📦</div><div class="step-label">STEP 1</div><div class="step-name">Break into Packets</div></div>
+      <div class="packet-arrow">→</div>
+      <div class="packet-step" style="--c:#8b5cf6"><div class="step-icon">🌐</div><div class="step-label">STEP 2</div><div class="step-name">Send Across Network</div></div>
+      <div class="packet-arrow">→</div>
+      <div class="packet-step" style="--c:#10b981"><div class="step-icon">🔧</div><div class="step-label">STEP 3</div><div class="step-name">Reassemble at Destination</div></div>
+    </div>
+    <div style="margin-top:10px; background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:10px 14px; font-size:0.75rem; color:var(--text-muted);">
+      ARPANET (1960s) introduced packet switching — the precursor to the internet. <strong style="color:var(--text)">TCP/IP</strong> defines how packets are broken, addressed, transmitted, and reassembled. It remains the foundation of the modern internet today.
+    </div>
+  </div>
+
+  <!-- Timeline -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">History of Networking</div>
+      <div class="section-meta">1960s – 1990s</div>
+    </div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-year">1960s</div><div class="tl-content"><div class="tl-title">ARPANET & Packet Switching</div><div class="tl-desc">First true packet-switched network. Initially connected four US universities. Precursor to the internet.</div></div></div>
+      <div class="tl-item"><div class="tl-year">1960s–90s</div><div class="tl-content"><div class="tl-title">Proprietary Protocols</div><div class="tl-desc">IBM SNA, DECnet, AppleTalk, Novell IPX/SPX — networks using closed standards that could not communicate with each other.</div></div></div>
+      <div class="tl-item"><div class="tl-year">1970s</div><div class="tl-content"><div class="tl-title">TCP/IP Proposed</div><div class="tl-desc">US Department of Defense proposed TCP/IP for ARPANET. Laid the foundation for modern internet communication.</div></div></div>
+      <div class="tl-item"><div class="tl-year">1980s</div><div class="tl-content"><div class="tl-title">OSI Model Created</div><div class="tl-desc">ISO created the Open Systems Interconnection (OSI) model — a theoretical framework to standardise how networks should work.</div></div></div>
+      <div class="tl-item"><div class="tl-year">1980s</div><div class="tl-content"><div class="tl-title">Ethernet Becomes Standard</div><div class="tl-desc">Originated at Xerox PARC. Became the de facto standard for Local Area Networks (LANs).</div></div></div>
+      <div class="tl-item"><div class="tl-year">1990s</div><div class="tl-content"><div class="tl-title">TCP/IP & Ethernet Dominate</div><div class="tl-desc">Protocol wars end. Standardisation improves interoperability. IPv6 developed to address IPv4 address exhaustion.</div></div></div>
+    </div>
+  </div>
+
+  <!-- Network Types -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Network Types</div>
+      <div class="section-meta">LAN · MAN · WAN</div>
+    </div>
+    <div class="net-types">
+      <div class="card" style="--c:#3b82f6">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">LAN — Local Area Network</div></div>
+        <div class="card-desc">Covers a small area — home, school, or office. Fast communication with low latency. Devices identified by MAC addresses within the network.</div>
+        <div class="tags"><span class="tag">home</span><span class="tag">office</span><span class="tag">low latency</span></div>
+      </div>
+      <div class="card" style="--c:#8b5cf6">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">MAN — Metropolitan Area Network</div></div>
+        <div class="card-desc">Covers a city or campus. Larger reach than a LAN — connects multiple LANs within a region, e.g. a university campus or technology park.</div>
+        <div class="tags"><span class="tag">campus</span><span class="tag">city-wide</span><span class="tag">connects LANs</span></div>
+      </div>
+      <div class="card" style="--c:#10b981">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">WAN — Wide Area Network</div></div>
+        <div class="card-desc">Covers large geographic areas — cities, countries, continents. Enables long-distance communication. The internet is a network of thousands of interconnected WANs.</div>
+        <div class="tags"><span class="tag">global</span><span class="tag">internet</span><span class="tag">links networks</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Internet as network of networks -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">The Modern Internet</div>
+      <div class="section-meta">NETWORK OF NETWORKS</div>
+    </div>
+    <div class="intro-card" style="margin-bottom:0; border-left-color:var(--teal)">
+      <strong>The internet is a network of networks.</strong> It is made up of thousands of separate networks — most of them WANs — connected using <strong>routers</strong>. Routers pass data between networks until it reaches its destination. This is why IP addresses are essential: MAC addresses work inside a local network, but only IP addressing can route data across many different networks at internet scale.
+    </div>
+  </div>
+
+  <!-- MAC vs IP -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">MAC Address vs IP Address</div>
+      <div class="section-meta">ADDRESSING</div>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-card" style="--c:#f59e0b">
+        <div class="compare-title">MAC ADDRESS</div>
+        <div class="compare-row"><span class="compare-label">Type</span><span class="compare-value">Hardware address</span></div>
+        <div class="compare-row"><span class="compare-label">Used</span><span class="compare-value">Inside a local network (LAN)</span></div>
+        <div class="compare-row"><span class="compare-label">Assigned by</span><span class="compare-value">Built into the network card</span></div>
+        <div class="compare-row"><span class="compare-label">Can change?</span><span class="compare-value">Usually does not change</span></div>
+        <div class="compare-row"><span class="compare-label">Example</span><span class="compare-value mono">00:1A:2B:3C:4D:5E</span></div>
+        <div class="compare-row"><span class="compare-label">Analogy</span><span class="compare-value">Your name inside the office building</span></div>
+      </div>
+      <div class="compare-card" style="--c:#3b82f6">
+        <div class="compare-title">IP ADDRESS</div>
+        <div class="compare-row"><span class="compare-label">Type</span><span class="compare-value">Software (logical) address</span></div>
+        <div class="compare-row"><span class="compare-label">Used</span><span class="compare-value">To send data between networks</span></div>
+        <div class="compare-row"><span class="compare-label">Assigned by</span><span class="compare-value">ISP or router (DHCP)</span></div>
+        <div class="compare-row"><span class="compare-label">Can change?</span><span class="compare-value">Yes — can change</span></div>
+        <div class="compare-row"><span class="compare-label">Example (IPv4)</span><span class="compare-value mono">192.168.1.254</span></div>
+        <div class="compare-row"><span class="compare-label">Analogy</span><span class="compare-value">Your postal address for the outside world</span></div>
+      </div>
+    </div>
+    <div class="two-col" style="margin-top:12px;">
+      <div class="card" style="--c:#3b82f6">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">IPv4 vs IPv6</div></div>
+        <div class="card-desc"><strong style="color:var(--text)">IPv4</strong> (1970s): four octets, e.g. <span class="mono">192.168.1.254</span>. Limited supply — running out as devices increase.<br><br><strong style="color:var(--text)">IPv6</strong> (1990s): vastly larger address space to solve exhaustion, e.g. <span class="mono">2001:0db8:85a3::8a2e:0370:7334</span>. Adoption increasing but IPv4 still widely used.</div>
+      </div>
+      <div class="card" style="--c:#10b981">
+        <div class="card-header"><div class="card-dot"></div><div class="card-title">DHCP & Dynamic Addressing</div></div>
+        <div class="card-desc">IP addresses are software-based and can change. A home router assigns device IPs automatically using <strong style="color:var(--text)">DHCP (Dynamic Host Configuration Protocol)</strong>. Your IP may change when you restart your router or reconnect.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- URL Breakdown -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">URLs & DNS</div>
+      <div class="section-meta">HUMAN-READABLE ADDRESSING</div>
+    </div>
+    <div class="url-bar">
+      <span class="url-part url-protocol">https://</span>
+      <span class="url-part url-subdomain">www</span>
+      <span class="url-sep">.</span>
+      <span class="url-part url-sld">bbc</span>
+      <span class="url-part url-tld">.com</span>
+      <span class="url-part url-path">/news</span>
+    </div>
+    <div class="url-legend" style="margin-bottom:12px;">
+      <div class="url-leg-item"><div class="url-leg-dot" style="background:rgba(59,130,246,0.4)"></div><span><strong>https://</strong> — Protocol</span></div>
+      <div class="url-leg-item"><div class="url-leg-dot" style="background:rgba(16,185,129,0.4)"></div><span><strong>www</strong> — Subdomain</span></div>
+      <div class="url-leg-item"><div class="url-leg-dot" style="background:rgba(245,158,11,0.4)"></div><span><strong>bbc</strong> — Second Level Domain (SLD)</span></div>
+      <div class="url-leg-item"><div class="url-leg-dot" style="background:rgba(239,68,68,0.4)"></div><span><strong>.com</strong> — Top Level Domain (TLD)</span></div>
+      <div class="url-leg-item"><div class="url-leg-dot" style="background:rgba(139,92,246,0.4)"></div><span><strong>/news</strong> — Path to resource</span></div>
+    </div>
+    <div style="background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--teal); border-radius:8px; padding:12px 16px; font-size:0.76rem; color:var(--text-muted);">
+      <strong style="color:var(--text)">DNS (Domain Name System)</strong> converts the human-readable domain name into an IP address behind the scenes. Computers use IP addresses — DNS lets humans use names like <span class="mono" style="color:var(--blue)">bbc.com</span> instead of <span class="mono">212.58.237.129</span>.
+    </div>
+  </div>
+
+  <!-- OSI vs TCP/IP -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Networking Models: OSI vs TCP/IP</div>
+      <div class="section-meta">7 LAYERS vs 4 LAYERS</div>
+    </div>
+    <div class="model-wrap">
+      <div>
+        <div class="model-title">OSI MODEL — 7 LAYERS (THEORETICAL)</div>
+        <div class="model">
+          <div class="model-layer" style="border-top:2px solid #ec4899"><span class="layer-num">7</span><span class="layer-name">Application</span><span class="layer-tag">user-facing</span></div>
+          <div class="model-layer"><span class="layer-num">6</span><span class="layer-name">Presentation</span><span class="layer-tag">encoding</span></div>
+          <div class="model-layer"><span class="layer-num">5</span><span class="layer-name">Session</span><span class="layer-tag">connections</span></div>
+          <div class="model-layer"><span class="layer-num">4</span><span class="layer-name">Transport</span><span class="layer-tag">TCP / UDP</span></div>
+          <div class="model-layer"><span class="layer-num">3</span><span class="layer-name">Network</span><span class="layer-tag">IP routing</span></div>
+          <div class="model-layer"><span class="layer-num">2</span><span class="layer-name">Data Link</span><span class="layer-tag">MAC address</span></div>
+          <div class="model-layer" style="border-bottom:2px solid #ef4444"><span class="layer-num">1</span><span class="layer-name">Physical</span><span class="layer-tag">cables / signals</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="model-title">TCP/IP MODEL — 4 LAYERS (PRACTICAL)</div>
+        <div class="model">
+          <div class="model-layer" style="border-top:2px solid #3b82f6"><span class="layer-num">4</span><span class="layer-name">Application</span><span class="layer-tag">HTTP, DNS, SMTP</span></div>
+          <div class="model-layer"><span class="layer-num">3</span><span class="layer-name">Transport</span><span class="layer-tag">TCP / UDP</span></div>
+          <div class="model-layer"><span class="layer-num">2</span><span class="layer-name">Internet</span><span class="layer-tag">IP addressing</span></div>
+          <div class="model-layer" style="border-bottom:2px solid #10b981"><span class="layer-num">1</span><span class="layer-name">Network Access</span><span class="layer-tag">Ethernet / Wi-Fi</span></div>
+        </div>
+        <div style="margin-top:10px; background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:10px 14px; font-size:0.74rem; color:var(--text-muted);">
+          <strong style="color:var(--text)">OSI</strong> — teaching and reference tool. Helps understand what happens at each stage.<br>
+          <strong style="color:var(--text)">TCP/IP</strong> — the real-world model actually used on the internet today.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Networking Commands -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Networking Tools & Commands</div>
+      <div class="section-meta">WINDOWS & LINUX</div>
+    </div>
+    <table class="data-table">
+      <thead>
+        <tr><th>COMMAND</th><th>PURPOSE</th><th>WINDOWS</th><th>LINUX</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="cmd-badge">ping</span></td>
+          <td>Checks if a device can be reached on a network</td>
+          <td><span class="cmd-badge">ping</span></td>
+          <td><span class="cmd-badge">ping</span></td>
+        </tr>
+        <tr>
+          <td><span class="cmd-badge">traceroute</span></td>
+          <td>Shows the path data takes to reach a destination</td>
+          <td><span class="cmd-badge">tracert</span></td>
+          <td><span class="cmd-badge">traceroute</span></td>
+        </tr>
+        <tr>
+          <td><span class="cmd-badge">ipconfig</span></td>
+          <td>Displays your device's IP address and network config</td>
+          <td><span class="cmd-badge">ipconfig</span></td>
+          <td><span class="cmd-badge">ifconfig</span></td>
+        </tr>
+        <tr>
+          <td><span class="cmd-badge">netstat</span></td>
+          <td>Shows active network connections on your device</td>
+          <td><span class="cmd-badge">netstat</span></td>
+          <td><span class="cmd-badge">netstat</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

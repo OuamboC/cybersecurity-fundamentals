@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Human Factors & Social Engineering</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root {
+    --bg: #ffffff; --surface: #f8f9fc; --surface2: #f1f4f8;
+    --border: #e2e8f0; --border-hover: #cbd5e1;
+    --text: #0f172a; --text-muted: #475569; --text-dim: #94a3b8;
+    --blue: #3b82f6; --green: #10b981; --red: #ef4444;
+    --amber: #f59e0b; --purple: #8b5cf6; --teal: #14b8a6;
+    --orange: #f97316; --pink: #ec4899;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); font-family:'Inter',sans-serif; color:var(--text); min-height:100vh; padding:40px 24px; font-size:14px; line-height:1.6; }
+  .wrapper { max-width:1000px; margin:0 auto; }
+
+  .page-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:36px; padding-bottom:24px; border-bottom:1px solid var(--border); }
+  .breadcrumb { font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim); letter-spacing:0.05em; margin-bottom:8px; }
+  .breadcrumb span { color:var(--blue); }
+  .page-title { font-size:1.4rem; font-weight:700; color:var(--text); letter-spacing:-0.02em; }
+  .page-meta { font-size:0.78rem; color:var(--text-muted); margin-top:4px; }
+  .header-pill { font-family:'JetBrains Mono',monospace; font-size:0.7rem; padding:4px 12px; background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3); color:var(--blue); border-radius:4px; white-space:nowrap; margin-top:4px; }
+
+  .section { margin-bottom:32px; }
+  .section-header { display:flex; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+  .section-title { font-size:0.88rem; font-weight:600; color:var(--text); }
+  .section-meta { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--text-dim); margin-left:auto; }
+
+  .intro-card { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--red); border-radius:8px; padding:18px 20px; margin-bottom:32px; font-size:0.82rem; color:var(--text-muted); line-height:1.75; }
+  .intro-card strong { color:var(--text); font-weight:600; }
+
+  /* Trait rows */
+  .trait-list { display:flex; flex-direction:column; gap:8px; }
+  .trait { display:grid; grid-template-columns:180px 1fr; align-items:start; gap:16px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--c, var(--red)); border-radius:8px; padding:14px 18px; transition:box-shadow 0.2s; }
+  .trait:hover { box-shadow:0 4px 16px rgba(0,0,0,0.08); }
+  .trait-name { font-size:0.82rem; font-weight:600; color:var(--text); padding-top:2px; }
+  .trait-points { display:flex; flex-direction:column; gap:3px; }
+  .trait-point { font-size:0.76rem; color:var(--text-muted); line-height:1.55; display:flex; gap:8px; }
+  .trait-point::before { content:'·'; color:var(--text-dim); flex-shrink:0; }
+
+  /* Attack cycle */
+  .cycle { display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+  .cycle-step { padding:16px 14px; background:var(--surface); border-right:1px solid var(--border); text-align:center; position:relative; }
+  .cycle-step:last-child { border-right:none; }
+  .cycle-step::after { content:'→'; position:absolute; right:-10px; top:50%; transform:translateY(-50%); color:var(--text-dim); font-size:0.8rem; z-index:1; }
+  .cycle-step:last-child::after { display:none; }
+  .step-top { height:3px; margin-bottom:12px; background:var(--c, var(--red)); }
+  .step-num { font-family:'JetBrains Mono',monospace; font-size:0.6rem; color:var(--text-dim); margin-bottom:5px; }
+  .step-icon { font-size:1.3rem; margin-bottom:6px; }
+  .step-name { font-size:0.76rem; font-weight:600; color:var(--text); margin-bottom:4px; }
+  .step-desc { font-size:0.7rem; color:var(--text-muted); line-height:1.5; }
+
+  /* Attack types table */
+  .attack-table { width:100%; border-collapse:collapse; font-size:0.76rem; }
+  .attack-table th { background:var(--surface2); font-weight:600; color:var(--text); padding:10px 14px; text-align:left; border:1px solid var(--border); font-family:'JetBrains Mono',monospace; font-size:0.65rem; letter-spacing:0.04em; }
+  .attack-table td { padding:10px 14px; border:1px solid var(--border); color:var(--text-muted); background:var(--surface); vertical-align:top; line-height:1.55; }
+  .attack-table tr:hover td { background:var(--surface2); }
+  .attack-name { font-weight:600; color:var(--text); font-size:0.76rem; }
+  .atag { font-family:'JetBrains Mono',monospace; font-size:0.58rem; padding:1px 6px; border-radius:3px; border:1px solid var(--border); background:rgba(0,0,0,0.03); color:var(--text-dim); }
+
+  /* Defend: Spot + Prevent */
+  .defend-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .defend-card { background:var(--surface); border:1px solid var(--border); border-top:2px solid var(--c, var(--green)); border-radius:8px; padding:18px; }
+  .defend-title { font-size:0.84rem; font-weight:600; color:var(--text); margin-bottom:10px; display:flex; align-items:center; gap:6px; }
+  .defend-list { display:flex; flex-direction:column; gap:5px; }
+  .defend-item { font-size:0.75rem; color:var(--text-muted); display:flex; gap:8px; line-height:1.5; }
+  .defend-item::before { content:'▸'; color:var(--text-dim); flex-shrink:0; margin-top:1px; }
+
+  /* Pandemic case study */
+  .pandemic-header { background:rgba(239,68,68,0.05); border:1px solid rgba(239,68,68,0.2); border-radius:8px; padding:14px 18px; margin-bottom:12px; font-size:0.8rem; color:var(--text-muted); line-height:1.7; }
+  .pandemic-header strong { color:var(--text); }
+  .pandemic-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .pandemic-item { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--c, var(--red)); border-radius:8px; padding:13px 16px; }
+  .pandemic-num { font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--text-dim); margin-bottom:4px; }
+  .pandemic-title { font-size:0.78rem; font-weight:600; color:var(--text); margin-bottom:4px; }
+  .pandemic-desc { font-size:0.73rem; color:var(--text-muted); line-height:1.55; }
+
+  /* Why pandemic */
+  .why-list { display:flex; flex-direction:column; gap:7px; }
+  .why-item { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--amber); border-radius:6px; padding:11px 16px; font-size:0.76rem; color:var(--text-muted); line-height:1.55; display:flex; gap:10px; }
+  .why-item strong { color:var(--text); font-weight:600; min-width:100px; flex-shrink:0; }
+
+  .note { background:rgba(59,130,246,0.05); border:1px solid rgba(59,130,246,0.2); border-radius:6px; padding:10px 14px; font-size:0.76rem; color:var(--text-muted); margin-top:10px; }
+  .note strong { color:var(--text); }
+
+  @media(max-width:640px) {
+    .trait, .defend-grid, .pandemic-grid { grid-template-columns:1fr; }
+    .cycle { grid-template-columns:1fr 1fr; }
+    .cycle-step::after { display:none; }
+    .page-header { flex-direction:column; gap:12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="page-header">
+    <div>
+      <div class="breadcrumb">Study Notes / Understanding Business / <span>Human Factors</span></div>
+      <div class="page-title">Human Factors & Social Engineering</div>
+      <div class="page-meta">Attack traits, types, mechanisms, defences, and pandemic case study</div>
+    </div>
+    <div class="header-pill">Study Notes</div>
+  </div>
+
+  <div class="intro-card">
+    <strong>What is Social Engineering?</strong> — A manipulation technique that exploits <strong>human error</strong> rather than technical vulnerabilities. Aims to gain private information, access, or valuables through human hacking scams, luring users into exposing data, spreading malware infections, or gaining access to restricted systems. Attack vectors include online interactions, in-person interactions, and other forms of communication.
+  </div>
+
+  <!-- Traits -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Traits of Social Engineering Attacks</div>
+      <div class="section-meta">4 TRAITS</div>
+    </div>
+    <div class="trait-list">
+      <div class="trait" style="--c:#ef4444">
+        <div class="trait-name">Persuasion & Confidence</div>
+        <div class="trait-points">
+          <div class="trait-point">Attackers use persuasive tactics to manipulate victims into taking a desired action.</div>
+          <div class="trait-point">Projecting confidence is key — it builds the victim's trust before exploitation begins.</div>
+        </div>
+      </div>
+      <div class="trait" style="--c:#f97316">
+        <div class="trait-name">Heightened Emotions</div>
+        <div class="trait-points">
+          <div class="trait-point">Emotional manipulation creates a sense of urgency, fear, or excitement.</div>
+          <div class="trait-point">Victims are significantly more likely to make poor decisions when under emotional stress.</div>
+        </div>
+      </div>
+      <div class="trait" style="--c:#f59e0b">
+        <div class="trait-name">Urgency</div>
+        <div class="trait-points">
+          <div class="trait-point">Attackers manufacture time pressure to rush decisions and prevent careful thinking.</div>
+          <div class="trait-point">When rushed, victims may not have time to verify the legitimacy of a request.</div>
+        </div>
+      </div>
+      <div class="trait" style="--c:#8b5cf6">
+        <div class="trait-name">Trust</div>
+        <div class="trait-points">
+          <div class="trait-point">Attackers invest time in building credibility and a trusted relationship with the victim before exploiting it.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attack Cycle -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Attack Cycle</div>
+      <div class="section-meta">4 STAGES</div>
+    </div>
+    <div class="cycle">
+      <div class="cycle-step">
+        <div class="step-top" style="--c:#3b82f6; background:#3b82f6;"></div>
+        <div class="step-num">STAGE 01</div>
+        <div class="step-icon">🔍</div>
+        <div class="step-name">Preparation</div>
+        <div class="step-desc">Gathering background information about the target — organisation, individuals, systems.</div>
+      </div>
+      <div class="cycle-step">
+        <div class="step-top" style="background:#f59e0b;"></div>
+        <div class="step-num">STAGE 02</div>
+        <div class="step-icon">🤝</div>
+        <div class="step-name">Infiltration</div>
+        <div class="step-desc">Establishing a relationship or point of contact with the target.</div>
+      </div>
+      <div class="cycle-step">
+        <div class="step-top" style="background:#ef4444;"></div>
+        <div class="step-num">STAGE 03</div>
+        <div class="step-icon">🎣</div>
+        <div class="step-name">Exploitation</div>
+        <div class="step-desc">Leveraging the trust built to extract information, access, or action from the victim.</div>
+      </div>
+      <div class="cycle-step">
+        <div class="step-top" style="background:#94a3b8;"></div>
+        <div class="step-num">STAGE 04</div>
+        <div class="step-icon">🚪</div>
+        <div class="step-name">Disengagement</div>
+        <div class="step-desc">Attacker exits the relationship once the desired action is taken, often leaving no trace.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Attack Types -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Types of Social Engineering Attacks</div>
+      <div class="section-meta">9 TYPES</div>
+    </div>
+    <table class="attack-table">
+      <thead>
+        <tr><th>ATTACK TYPE</th><th>VECTOR</th><th>DESCRIPTION</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="attack-name">Phishing</span></td><td><span class="atag">DIGITAL</span></td><td>Pretending to be a trusted institution to persuade users into exposing personal data — via email, SMS, or fake websites.</td></tr>
+        <tr><td><span class="attack-name">Baiting</span></td><td><span class="atag">DIGITAL / PHYSICAL</span></td><td>Abusing natural curiosity to coax users into exposing themselves — e.g. leaving an infected USB drive in a car park.</td></tr>
+        <tr><td><span class="attack-name">Physical Breach</span></td><td><span class="atag">PHYSICAL</span></td><td>Attackers appearing in-person to gain access to an unauthorised area by posing as staff, contractors, or visitors.</td></tr>
+        <tr><td><span class="attack-name">Pretexting</span></td><td><span class="atag">DIGITAL / PHONE</span></td><td>Using a fabricated deceptive identity — e.g. fake IT support or government official — to establish trust and extract information.</td></tr>
+        <tr><td><span class="attack-name">Tailgating</span></td><td><span class="atag">PHYSICAL</span></td><td>Trailing an authorised staff member through a secure door into a restricted-access area without credentials.</td></tr>
+        <tr><td><span class="attack-name">Quid Pro Quo</span></td><td><span class="atag">DIGITAL / PHONE</span></td><td>Offering something of value (e.g. a gift or service) in exchange for credentials or sensitive personal information.</td></tr>
+        <tr><td><span class="attack-name">DNS Spoofing / Cache Poisoning</span></td><td><span class="atag">TECHNICAL</span></td><td>Manipulating DNS records to redirect users from legitimate websites to malicious ones without their knowledge.</td></tr>
+        <tr><td><span class="attack-name">Scareware</span></td><td><span class="atag">DIGITAL</span></td><td>Using alarming fake warnings — e.g. "Your computer is infected!" — to frighten users into purchasing or installing malicious software.</td></tr>
+        <tr><td><span class="attack-name">Watering Hole</span></td><td><span class="atag">DIGITAL</span></td><td>Infecting websites frequently visited by a target group with malware, waiting for victims to come to the attacker.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Defences -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Defending Against Social Engineering</div>
+      <div class="section-meta">SPOT · PREVENT</div>
+    </div>
+    <div class="defend-grid">
+      <div class="defend-card" style="--c:#f59e0b">
+        <div class="defend-title">🔍 Spotting Attacks</div>
+        <div class="defend-list">
+          <div class="defend-item">Be self-aware and cautious — slow down before responding to any unexpected request</div>
+          <div class="defend-item">Check whether your emotions are heightened — urgency and fear are red flags</div>
+          <div class="defend-item">Verify the legitimacy of the sender independently before taking action</div>
+          <div class="defend-item">Be sceptical of offers that seem too good to be true</div>
+          <div class="defend-item">Ask critical questions — who is asking, why, and through what channel?</div>
+        </div>
+      </div>
+      <div class="defend-card" style="--c:#10b981">
+        <div class="defend-title">🛡 Preventing Attacks</div>
+        <div class="defend-list">
+          <div class="defend-item">Be proactive about privacy — limit publicly available personal information</div>
+          <div class="defend-item">Use safe communication habits — verify requests via a separate, trusted channel</div>
+          <div class="defend-item">Manage accounts securely — strong unique passwords, MFA enabled</div>
+          <div class="defend-item">Practise safe network use — avoid public Wi-Fi for sensitive tasks</div>
+          <div class="defend-item">Maintain device security and keep all software updated</div>
+          <div class="defend-item">Use reliable, up-to-date internet security software</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pandemic Case Study -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Case Study — Social Engineering During the COVID-19 Pandemic</div>
+      <div class="section-meta">5 ATTACK VECTORS</div>
+    </div>
+    <div class="pandemic-header">
+      By mid-2020, the FBI reported receiving nearly as many cybercrime complaints as in the <strong>whole of 2019</strong> — the pandemic created the perfect conditions for social engineers: widespread fear, disruption to normal working, and millions of people urgently seeking information online.
+    </div>
+    <div class="pandemic-grid">
+      <div class="pandemic-item" style="--c:#ef4444">
+        <div class="pandemic-num">VECTOR 01</div>
+        <div class="pandemic-title">Fake Information & Phishing</div>
+        <div class="pandemic-desc">Thousands of fake websites and phishing emails offered false cures, face masks, and pandemic updates — spreading malware or stealing personal information.</div>
+      </div>
+      <div class="pandemic-item" style="--c:#f97316">
+        <div class="pandemic-num">VECTOR 02</div>
+        <div class="pandemic-title">Remote Work Vulnerabilities</div>
+        <div class="pandemic-desc">Sudden shift to home working exposed weak passwords, absent MFA, unsecured home networks, and employees falling for fake IT support calls (vishing).</div>
+      </div>
+      <div class="pandemic-item" style="--c:#f59e0b">
+        <div class="pandemic-num">VECTOR 03</div>
+        <div class="pandemic-title">Economic Exploitation</div>
+        <div class="pandemic-desc">Ransomware and phishing surged. Scams included fake government aid websites, fraudulent unemployment claims, and malicious SMS messages installing mobile malware.</div>
+      </div>
+      <div class="pandemic-item" style="--c:#8b5cf6">
+        <div class="pandemic-num">VECTOR 04</div>
+        <div class="pandemic-title">Attacks on Healthcare</div>
+        <div class="pandemic-desc">WHO, the US Dept. of Health and Human Services, and hospitals were targeted. Fake donation sites and malicious contact-tracing apps spread malware and undermined pandemic response.</div>
+      </div>
+      <div class="pandemic-item" style="--c:#3b82f6; grid-column:1/-1;">
+        <div class="pandemic-num">VECTOR 05</div>
+        <div class="pandemic-title">Digital Dependency & Reduced IT Support</div>
+        <div class="pandemic-desc">Social distancing eliminated in-person verification. Society shifted entirely to digital communication while IT teams — locked down themselves — struggled to deliver 24/7 support. The combination created a window of maximum vulnerability.</div>
+      </div>
+    </div>
+    <div class="why-list" style="margin-top:12px;">
+      <div style="font-size:0.78rem; font-weight:600; color:var(--text-muted); margin-bottom:6px; font-family:'JetBrains Mono',monospace; letter-spacing:0.05em;">WHY THE PANDEMIC AMPLIFIED RISK</div>
+      <div class="why-item"><strong>Fear as a weapon</strong>Fear was at its height — the most exploitable emotion for social engineers. Attacks were designed specifically for people urgently seeking information.</div>
+      <div class="why-item"><strong>Unready for remote</strong>Many organisations had no MFA, no VPN, and no remote-work security policies — controls that would have stopped basic attacks.</div>
+      <div class="why-item"><strong>Distracted targets</strong>Healthcare and government were consumed by the crisis response, leaving security as a secondary priority and creating gaps attackers exploited.</div>
+      <div class="why-item"><strong>Technology limits</strong>AI assisted defenders, but it is not a substitute for human vigilance and a layered approach to security.</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

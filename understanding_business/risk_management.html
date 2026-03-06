@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Risk Management</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root {
+    --bg: #ffffff; --surface: #f8f9fc; --surface2: #f1f4f8;
+    --border: #e2e8f0; --border-hover: #cbd5e1;
+    --text: #0f172a; --text-muted: #475569; --text-dim: #94a3b8;
+    --blue: #3b82f6; --green: #10b981; --red: #ef4444;
+    --amber: #f59e0b; --purple: #8b5cf6; --teal: #14b8a6;
+    --orange: #f97316; --pink: #ec4899;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); font-family:'Inter',sans-serif; color:var(--text); min-height:100vh; padding:40px 24px; font-size:14px; line-height:1.6; }
+  .wrapper { max-width:1000px; margin:0 auto; }
+
+  .page-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:36px; padding-bottom:24px; border-bottom:1px solid var(--border); }
+  .breadcrumb { font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim); letter-spacing:0.05em; margin-bottom:8px; }
+  .breadcrumb span { color:var(--blue); }
+  .page-title { font-size:1.4rem; font-weight:700; color:var(--text); letter-spacing:-0.02em; }
+  .page-meta { font-size:0.78rem; color:var(--text-muted); margin-top:4px; }
+  .header-pill { font-family:'JetBrains Mono',monospace; font-size:0.7rem; padding:4px 12px; background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3); color:var(--blue); border-radius:4px; white-space:nowrap; margin-top:4px; }
+
+  .section { margin-bottom:32px; }
+  .section-header { display:flex; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border); }
+  .section-title { font-size:0.88rem; font-weight:600; color:var(--text); }
+  .section-meta { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--text-dim); margin-left:auto; }
+
+  .intro-card { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--blue); border-radius:8px; padding:18px 20px; margin-bottom:32px; font-size:0.82rem; color:var(--text-muted); line-height:1.75; }
+  .intro-card strong { color:var(--text); font-weight:600; }
+
+  /* Key components — 4 row list */
+  .component-list { display:flex; flex-direction:column; gap:8px; }
+  .component { display:grid; grid-template-columns:180px 1fr; align-items:center; gap:16px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--c, var(--blue)); border-radius:8px; padding:14px 18px; transition:box-shadow 0.2s; }
+  .component:hover { box-shadow:0 4px 16px rgba(0,0,0,0.08); }
+  .component-name { font-size:0.82rem; font-weight:600; color:var(--text); }
+  .component-desc { font-size:0.76rem; color:var(--text-muted); line-height:1.6; }
+
+  /* Risk assessment cycle */
+  .cycle { display:grid; grid-template-columns:repeat(4,1fr); gap:0; border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+  .cycle-step { padding:18px 16px; background:var(--surface); border-right:1px solid var(--border); text-align:center; position:relative; }
+  .cycle-step:last-child { border-right:none; }
+  .cycle-step::after { content:'→'; position:absolute; right:-10px; top:50%; transform:translateY(-50%); color:var(--text-dim); font-size:0.8rem; z-index:1; }
+  .cycle-step:last-child::after { display:none; }
+  .step-num { font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--text-dim); margin-bottom:6px; }
+  .step-icon { font-size:1.4rem; margin-bottom:8px; }
+  .step-name { font-size:0.76rem; font-weight:600; color:var(--text); margin-bottom:4px; }
+  .step-desc { font-size:0.7rem; color:var(--text-muted); line-height:1.5; }
+  .step-top { height:3px; width:100%; margin-bottom:14px; border-radius:0; background:var(--c, var(--blue)); }
+
+  /* Risk response — 3 strategies */
+  .response-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .response-card { background:var(--surface); border:1px solid var(--border); border-top:2px solid var(--c, var(--blue)); border-radius:8px; padding:18px; transition:box-shadow 0.2s; }
+  .response-card:hover { box-shadow:0 4px 16px rgba(0,0,0,0.08); }
+  .response-title { font-size:0.88rem; font-weight:700; color:var(--c, var(--blue)); font-family:'JetBrains Mono',monospace; margin-bottom:10px; }
+  .response-desc { font-size:0.76rem; color:var(--text-muted); line-height:1.65; }
+
+  /* Governance */
+  .gov-list { display:flex; flex-direction:column; gap:7px; }
+  .gov-item { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--purple); border-radius:6px; padding:11px 16px; font-size:0.76rem; color:var(--text-muted); line-height:1.55; display:flex; gap:10px; }
+  .gov-item strong { color:var(--text); font-weight:600; min-width:90px; flex-shrink:0; }
+
+  /* Challenges */
+  .challenges { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .challenge { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px 16px; border-left:3px solid var(--amber); }
+  .challenge-title { font-size:0.78rem; font-weight:600; color:var(--text); margin-bottom:4px; display:flex; align-items:center; gap:6px; }
+  .challenge-title::before { content:'⚠'; font-size:0.7rem; color:var(--amber); }
+  .challenge-desc { font-size:0.74rem; color:var(--text-muted); line-height:1.55; }
+
+  /* Continuous improvement */
+  .improve-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
+  .improve-card { background:var(--surface); border:1px solid var(--border); border-top:2px solid var(--teal); border-radius:8px; padding:14px; text-align:center; }
+  .improve-icon { font-size:1.2rem; margin-bottom:6px; }
+  .improve-label { font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--text-dim); margin-bottom:4px; }
+  .improve-title { font-size:0.75rem; font-weight:600; color:var(--text); margin-bottom:4px; }
+  .improve-desc { font-size:0.7rem; color:var(--text-muted); line-height:1.5; }
+
+  /* Risk appetite */
+  .appetite-row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .appetite-item { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px 16px; border-top:2px solid var(--c, var(--blue)); }
+  .appetite-q { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--text-dim); margin-bottom:5px; }
+  .appetite-a { font-size:0.76rem; color:var(--text-muted); line-height:1.55; }
+
+  @media(max-width:640px) {
+    .cycle, .response-grid, .improve-grid, .appetite-row, .challenges { grid-template-columns:1fr; }
+    .component { grid-template-columns:1fr; }
+    .cycle-step::after { display:none; }
+    .page-header { flex-direction:column; gap:12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrapper">
+
+  <div class="page-header">
+    <div>
+      <div class="breadcrumb">Study Notes / Understanding Business / <span>Cyber Risk Management</span></div>
+      <div class="page-title">Cyber Risk Management</div>
+      <div class="page-meta">Risk fundamentals, assessment, response strategies, governance, and OCTAVE Allegro</div>
+    </div>
+    <div class="header-pill">Study Notes</div>
+  </div>
+
+  <div class="intro-card">
+    <strong>What is Cyber Risk?</strong> — The possibility of harm resulting from digital threats. Fundamentally concerned with <strong>what could go wrong</strong>, <strong>how likely it is</strong>, and <strong>how badly an organisation might be affected</strong>. Risk management is not a one-off project — it requires continuous review, updating, and learning from incidents.
+  </div>
+
+  <!-- Key Components -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Key Components of Cyber Risk</div>
+      <div class="section-meta">4 COMPONENTS</div>
+    </div>
+    <div class="component-list">
+      <div class="component" style="--c:#ef4444">
+        <div class="component-name">Threats</div>
+        <div class="component-desc">Potential actors or events — cybercriminals, insider misuse, malware — that might exploit weaknesses in an organisation's systems or processes.</div>
+      </div>
+      <div class="component" style="--c:#f97316">
+        <div class="component-name">Vulnerabilities</div>
+        <div class="component-desc">The flaws or gaps in digital systems, processes, or practices that threats could exploit. Can be technical (unpatched software) or human (weak passwords, poor training).</div>
+      </div>
+      <div class="component" style="--c:#3b82f6">
+        <div class="component-name">Assets</div>
+        <div class="component-desc">What the organisation values and needs to protect: data, systems, reputation, and continuity of operations. Assets define what is worth defending.</div>
+      </div>
+      <div class="component" style="--c:#8b5cf6">
+        <div class="component-name">Likelihood & Impact</div>
+        <div class="component-desc">Assessing how probable an incident is, and what its consequences would be — both immediate (financial loss, downtime) and long-term (reputational damage, regulatory fines).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Risk Appetite -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Establishing Risk Appetite</div>
+      <div class="section-meta">3 CONSIDERATIONS</div>
+    </div>
+    <div class="appetite-row">
+      <div class="appetite-item" style="--c:#3b82f6">
+        <div class="appetite-q">ACCEPTABLE vs UNACCEPTABLE</div>
+        <div class="appetite-a">Define which impacts are tolerable and which cross a line — e.g. any breach of customer PII is unacceptable regardless of scale.</div>
+      </div>
+      <div class="appetite-item" style="--c:#f59e0b">
+        <div class="appetite-q">COST vs RISK TRADE-OFF</div>
+        <div class="appetite-a">Weigh the cost of controls against the risk they reduce. Over-controlling is expensive and can slow operations; under-controlling leaves gaps.</div>
+      </div>
+      <div class="appetite-item" style="--c:#10b981">
+        <div class="appetite-q">TOLERABLE LOSS LEVELS</div>
+        <div class="appetite-a">Define how much monetary, reputational, or operational harm the organisation can absorb before it becomes existential.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Risk Assessment Cycle -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Risk Assessment Process</div>
+      <div class="section-meta">4 STEPS</div>
+    </div>
+    <div class="cycle">
+      <div class="cycle-step">
+        <div class="step-top" style="background:#3b82f6"></div>
+        <div class="step-num">01</div>
+        <div class="step-icon">🗂️</div>
+        <div class="step-name">Map Assets & Systems</div>
+        <div class="step-desc">Identify what exists, what it does, and what it connects to.</div>
+      </div>
+      <div class="cycle-step">
+        <div class="step-top" style="background:#ef4444"></div>
+        <div class="step-num">02</div>
+        <div class="step-icon">🔍</div>
+        <div class="step-name">Identify Threats</div>
+        <div class="step-desc">Who or what could exploit each asset? What attack vectors exist?</div>
+      </div>
+      <div class="cycle-step">
+        <div class="step-top" style="background:#8b5cf6"></div>
+        <div class="step-num">03</div>
+        <div class="step-icon">📊</div>
+        <div class="step-name">Prioritise Risks</div>
+        <div class="step-desc">Rank by likelihood and impact. Focus effort where it matters most.</div>
+      </div>
+      <div class="cycle-step">
+        <div class="step-top" style="background:#f59e0b"></div>
+        <div class="step-num">04</div>
+        <div class="step-icon">⚖️</div>
+        <div class="step-name">Estimate Likelihood & Impact</div>
+        <div class="step-desc">Quantify or qualify probability and consequences of each risk.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Response Strategies -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Options for Dealing with Cyber Risk</div>
+      <div class="section-meta">3 STRATEGIES</div>
+    </div>
+    <div class="response-grid">
+      <div class="response-card" style="--c:#3b82f6">
+        <div class="response-title">MITIGATION</div>
+        <div class="response-desc">Put in place business processes, technical controls, or organisational changes to reduce either the likelihood of an incident or its impact if it occurs.</div>
+      </div>
+      <div class="response-card" style="--c:#8b5cf6">
+        <div class="response-title">TRANSFER</div>
+        <div class="response-desc">Offload the financial consequences of risk to a third party — for example, using cyber insurance or contractual liability clauses with service providers.</div>
+      </div>
+      <div class="response-card" style="--c:#10b981">
+        <div class="response-title">ACCEPTANCE</div>
+        <div class="response-desc">Knowingly tolerate the risk when control is too costly, or the risk is small enough compared to the cost of mitigation. Must be a conscious, documented decision.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Governance -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Governance, Roles & Responsibilities</div>
+      <div class="section-meta">4 PRINCIPLES</div>
+    </div>
+    <div class="gov-list">
+      <div class="gov-item"><strong>Accountability</strong>A senior person (e.g. CISO) must be accountable for cyber risk management and closely connected to the board or executive leadership.</div>
+      <div class="gov-item"><strong>Integration</strong>Risk management must be integrated with business strategy and oversight — not treated purely as a technical issue owned by IT.</div>
+      <div class="gov-item"><strong>Defined Roles</strong>All stakeholders — IT, operations, legal, executive, audit — must understand their roles. Ambiguity creates gaps in responsibility.</div>
+      <div class="gov-item"><strong>Communication</strong>Risk posture, incidents, and control effectiveness must be communicated clearly and regularly across the organisation.</div>
+    </div>
+  </div>
+
+  <!-- Challenges -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Why Cyber Risk is Challenging</div>
+      <div class="section-meta">4 CHALLENGES</div>
+    </div>
+    <div class="challenges">
+      <div class="challenge">
+        <div class="challenge-title">Measuring Risk Precisely</div>
+        <div class="challenge-desc">Estimating likelihood and impact is inherently uncertain. Quantitative models can give false precision; qualitative approaches can be inconsistent.</div>
+      </div>
+      <div class="challenge">
+        <div class="challenge-title">Rapidly Changing Environment</div>
+        <div class="challenge-desc">New threats emerge constantly. Assets and technologies evolve. What was secure yesterday may not be secure today.</div>
+      </div>
+      <div class="challenge">
+        <div class="challenge-title">Interdependencies</div>
+        <div class="challenge-desc">Systems, third-parties, supply chains, and human behaviour all interact. A risk in one area can cascade unexpectedly into another.</div>
+      </div>
+      <div class="challenge">
+        <div class="challenge-title">Control Cost vs Business Performance</div>
+        <div class="challenge-desc">Too many controls are expensive and slow down operations. Too few leave dangerous gaps. Finding the right balance is an ongoing judgement call.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Continuous Improvement -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-title">Maintaining & Improving Risk Management</div>
+      <div class="section-meta">4 PRACTICES · CONTINUOUS CYCLE</div>
+    </div>
+    <div class="improve-grid">
+      <div class="improve-card">
+        <div class="improve-icon">🔄</div>
+        <div class="improve-label">PRACTICE 01</div>
+        <div class="improve-title">Regular Review</div>
+        <div class="improve-desc">Periodically reassess the risk landscape — threats, vulnerabilities, and assets all change over time.</div>
+      </div>
+      <div class="improve-card">
+        <div class="improve-icon">🛠️</div>
+        <div class="improve-label">PRACTICE 02</div>
+        <div class="improve-title">Update Controls</div>
+        <div class="improve-desc">Update policies, controls, and processes in response to new threats, technology changes, or business shifts.</div>
+      </div>
+      <div class="improve-card">
+        <div class="improve-icon">📡</div>
+        <div class="improve-label">PRACTICE 03</div>
+        <div class="improve-title">Monitor Effectiveness</div>
+        <div class="improve-desc">Verify controls are working as expected. A control that exists on paper but fails in practice provides no protection.</div>
+      </div>
+      <div class="improve-card">
+        <div class="improve-icon">📚</div>
+        <div class="improve-label">PRACTICE 04</div>
+        <div class="improve-title">Learn from Incidents</div>
+        <div class="improve-desc">Near misses and incidents are data. Use them to adjust strategies and close gaps before a more serious event occurs.</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
