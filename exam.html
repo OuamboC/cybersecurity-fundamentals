@@ -1,0 +1,941 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certification Practice Exam | Cybersecurity Fundamentals</title>
+    <link rel="stylesheet" href="css/quiz-styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="js/supabase-config.js" defer></script>
+    <script src="js/quiz-engine.js" defer></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --border-hover: #cbd5e1;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --pink: #ec4899;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      /* Header */
+      .exam-page-header {
+        background: linear-gradient(135deg, var(--purple), var(--blue));
+        color: white;
+        padding: 30px 24px;
+        text-align: center;
+      }
+      .exam-page-header h1 {
+        font-size: 1.8rem;
+        margin-bottom: 8px;
+      }
+      .exam-page-header p {
+        font-size: 1rem;
+        opacity: 0.9;
+      }
+      .back-link {
+        position: absolute;
+        top: 20px;
+        left: 24px;
+        color: white;
+        text-decoration: none;
+        font-size: 0.9rem;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        opacity: 0.8;
+        transition: opacity 0.2s;
+      }
+      .back-link:hover {
+        opacity: 1;
+      }
+
+      /* Exam Info Panel */
+      .exam-info-panel {
+        max-width: 900px;
+        margin: -30px auto 0;
+        padding: 0 24px;
+        position: relative;
+        z-index: 10;
+      }
+      .info-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 16px;
+      }
+      .info-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      }
+      .info-card-icon {
+        font-size: 2rem;
+        margin-bottom: 8px;
+      }
+      .info-card-value {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .info-card-label {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      /* Start Exam Section */
+      .start-section {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 24px;
+        text-align: center;
+      }
+      .start-section h2 {
+        font-size: 1.3rem;
+        margin-bottom: 16px;
+        color: var(--text);
+      }
+      .start-section p {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        margin-bottom: 24px;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .topic-selector {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        margin-bottom: 30px;
+      }
+      .topic-chip {
+        padding: 10px 18px;
+        background: var(--surface);
+        border: 2px solid var(--border);
+        border-radius: 25px;
+        font-size: 0.85rem;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+      .topic-chip:hover {
+        border-color: var(--purple);
+      }
+      .topic-chip.selected {
+        background: var(--purple);
+        border-color: var(--purple);
+        color: white;
+      }
+      .btn-start-exam {
+        padding: 16px 50px;
+        background: linear-gradient(135deg, var(--purple), var(--blue));
+        border: none;
+        border-radius: 12px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: white;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 4px 16px rgba(139, 92, 246, 0.3);
+      }
+      .btn-start-exam:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+      }
+      .btn-start-exam:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      /* Exam Area */
+      .exam-area {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 20px 24px 60px;
+      }
+
+      /* Past Results */
+      .past-results {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 0 24px;
+      }
+      .past-results h3 {
+        font-size: 1.1rem;
+        margin-bottom: 16px;
+        color: var(--text);
+      }
+      .results-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .result-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+      }
+      .result-date {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+      .result-score {
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      .result-score.passed {
+        color: var(--green);
+      }
+      .result-score.failed {
+        color: var(--red);
+      }
+      .result-badge {
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+      .result-badge.passed {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--green);
+      }
+      .result-badge.failed {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--red);
+      }
+
+      /* Auth Prompt */
+      .auth-prompt {
+        text-align: center;
+        padding: 30px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        margin-bottom: 30px;
+      }
+      .auth-prompt p {
+        margin-bottom: 16px;
+        color: var(--text-muted);
+      }
+      .auth-buttons {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="exam-page-header">
+      <a href="index.html" class="back-link">&larr; Back to Dashboard</a>
+      <h1>&#128218; Certification Practice Exam</h1>
+      <p>Test your cybersecurity fundamentals knowledge</p>
+    </header>
+
+    <!-- Info Panel -->
+    <div class="exam-info-panel">
+      <div class="info-cards">
+        <div class="info-card">
+          <div class="info-card-icon">&#128221;</div>
+          <div class="info-card-value" id="total-questions">30</div>
+          <div class="info-card-label">Questions</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">&#9202;</div>
+          <div class="info-card-value">60 min</div>
+          <div class="info-card-label">Time Limit</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">&#127942;</div>
+          <div class="info-card-value">70%</div>
+          <div class="info-card-label">Pass Mark</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">&#128200;</div>
+          <div class="info-card-value" id="best-score">--</div>
+          <div class="info-card-label">Best Score</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Start Section -->
+    <div class="start-section" id="start-section">
+      <h2>Select Topics to Include</h2>
+      <p>
+        Choose which areas to include in your practice exam. Select all for a
+        comprehensive test.
+      </p>
+
+      <div class="topic-selector">
+        <label class="topic-chip selected" data-topic="all">
+          <input type="checkbox" checked style="display: none" /> All Topics
+        </label>
+        <label class="topic-chip" data-topic="business">
+          <input type="checkbox" style="display: none" /> Understanding Business
+        </label>
+        <label class="topic-chip" data-topic="security-design">
+          <input type="checkbox" style="display: none" /> Security by Design
+        </label>
+        <label class="topic-chip" data-topic="offensive-defensive">
+          <input type="checkbox" style="display: none" /> Offensive & Defensive
+        </label>
+      </div>
+
+      <button class="btn-start-exam" onclick="startExam()">
+        Start Practice Exam
+      </button>
+    </div>
+
+    <!-- Auth Prompt (shown when not logged in) -->
+    <div
+      class="auth-prompt"
+      id="auth-prompt"
+      style="display: none; max-width: 600px; margin: 30px auto"
+    >
+      <p>&#128274; Sign in to save your progress and track your exam history</p>
+      <div class="auth-buttons">
+        <button class="btn-auth" onclick="signInWithGitHub()">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"
+            />
+          </svg>
+          Sign in with GitHub
+        </button>
+        <button class="btn-auth" onclick="signInWithGoogle()">
+          <svg viewBox="0 0 24 24">
+            <path
+              fill="#4285F4"
+              d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
+            />
+            <path
+              fill="#34A853"
+              d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
+            />
+            <path
+              fill="#EA4335"
+              d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
+            />
+          </svg>
+          Sign in with Google
+        </button>
+      </div>
+    </div>
+
+    <!-- Exam Container -->
+    <div class="exam-area" id="exam-container" style="display: none"></div>
+
+    <!-- Past Results -->
+    <div class="past-results" id="past-results" style="display: none">
+      <h3>&#128202; Your Exam History</h3>
+      <div class="results-list" id="results-list"></div>
+    </div>
+
+    <script>
+      // All exam questions from various topics
+      const allExamQuestions = [
+        // Security Architecture
+        {
+          id: "ex-sa-1",
+          topic: "Security Architecture",
+          question: "What is the NCSC definition of security architecture?",
+          options: [
+            "Physical security measures",
+            "The practice of designing computer systems to achieve security goals",
+            "Network firewall configuration",
+            "Antivirus software deployment",
+          ],
+          correct: 1,
+          explanation:
+            "NCSC defines security architecture as the practice of designing computer systems to achieve security goals.",
+        },
+        {
+          id: "ex-sa-2",
+          topic: "Security Architecture",
+          question:
+            'Which security model follows "Never trust, always verify"?',
+          options: [
+            "Castle & Moat",
+            "Defence in Depth",
+            "Zero Trust",
+            "Perimeter Security",
+          ],
+          correct: 2,
+          explanation:
+            "Zero Trust operates on the principle that no device should be trusted by default.",
+        },
+        {
+          id: "ex-sa-3",
+          topic: "Security Architecture",
+          question: "Defence in Depth is compared to which object?",
+          options: ["A castle", "An onion", "A moat", "A wall"],
+          correct: 1,
+          explanation:
+            "Like an onion, Defence in Depth has multiple layers of protection.",
+        },
+        {
+          id: "ex-sa-4",
+          topic: "Security Architecture",
+          question:
+            "What are the four key components of security architecture (PPTD)?",
+          options: [
+            "People, Processes, Technology, Data",
+            "Planning, Prevention, Testing, Detection",
+            "Policies, Procedures, Training, Documentation",
+            "Protection, Prevention, Threats, Defence",
+          ],
+          correct: 0,
+          explanation:
+            "PPTD stands for People, Processes, Technology, and Data.",
+        },
+        {
+          id: "ex-sa-5",
+          topic: "Security Architecture",
+          question: "Preventive security controls are designed to:",
+          options: [
+            "Identify attacks in progress",
+            "Stop attacks before they happen",
+            "Recover from incidents",
+            "Document security events",
+          ],
+          correct: 1,
+          explanation:
+            "Preventive controls (MFA, firewalls, encryption) stop attacks before they happen.",
+        },
+        {
+          id: "ex-sa-6",
+          topic: "Security Architecture",
+          question: "SIEM and IDS are examples of which control type?",
+          options: ["Preventive", "Detective", "Corrective", "Administrative"],
+          correct: 1,
+          explanation:
+            "Detective controls identify and alert on attacks in progress.",
+        },
+
+        // Application Security
+        {
+          id: "ex-as-1",
+          topic: "Application Security",
+          question: "What does SDLC stand for?",
+          options: [
+            "Secure Development Lifecycle Control",
+            "Software Development Life Cycle",
+            "System Design and Logistics Center",
+            "Software Deployment and Launch Criteria",
+          ],
+          correct: 1,
+          explanation: "SDLC stands for Software Development Life Cycle.",
+        },
+        {
+          id: "ex-as-2",
+          topic: "Application Security",
+          question: "In the SSDLC, security activities occur:",
+          options: [
+            "Only at the end",
+            "Only at the beginning",
+            "Throughout all phases",
+            "Only during testing",
+          ],
+          correct: 2,
+          explanation:
+            "In Secure SDLC, security is integrated throughout all phases of development.",
+        },
+        {
+          id: "ex-as-3",
+          topic: "Application Security",
+          question: "OWASP Top 10 is a list of:",
+          options: [
+            "Security certifications",
+            "Most critical web application security risks",
+            "Security tools",
+            "Best programming languages",
+          ],
+          correct: 1,
+          explanation:
+            "OWASP Top 10 lists the most critical web application security risks.",
+        },
+        {
+          id: "ex-as-4",
+          topic: "Application Security",
+          question: "SAST analyzes code:",
+          options: [
+            "While the application is running",
+            "Without executing the application",
+            "Only in production",
+            "Only in user browsers",
+          ],
+          correct: 1,
+          explanation:
+            "Static Application Security Testing (SAST) analyzes source code without execution.",
+        },
+        {
+          id: "ex-as-5",
+          topic: "Application Security",
+          question: "DAST testing is performed:",
+          options: [
+            "On source code",
+            "While the application is running",
+            "Before coding begins",
+            "Only on documentation",
+          ],
+          correct: 1,
+          explanation:
+            "Dynamic Application Security Testing (DAST) tests running applications.",
+        },
+        {
+          id: "ex-as-6",
+          topic: "Application Security",
+          question: "The first question of threat modelling is:",
+          options: [
+            "What can go wrong?",
+            "What are we working on?",
+            "What are we going to do about it?",
+            "Did we do a good job?",
+          ],
+          correct: 1,
+          explanation:
+            'The first question in threat modelling is "What are we working on?"',
+        },
+
+        // Operating Systems
+        {
+          id: "ex-os-1",
+          topic: "Operating Systems",
+          question: 'In Linux, what does "rwx" represent?',
+          options: [
+            "Read, write, execute permissions",
+            "Root, web, x-server",
+            "Remote, wireless, xterm",
+            "Registry, windows, xml",
+          ],
+          correct: 0,
+          explanation:
+            "rwx represents read, write, and execute permissions in Linux.",
+        },
+        {
+          id: "ex-os-2",
+          topic: "Operating Systems",
+          question: "In Windows, what is an SID?",
+          options: [
+            "System ID",
+            "Security Identifier",
+            "Service ID",
+            "Software ID",
+          ],
+          correct: 1,
+          explanation:
+            "SID stands for Security Identifier, uniquely identifying security principals in Windows.",
+        },
+        {
+          id: "ex-os-3",
+          topic: "Operating Systems",
+          question: "RID 500 in Windows typically represents:",
+          options: [
+            "Guest account",
+            "Administrator account",
+            "System account",
+            "Service account",
+          ],
+          correct: 1,
+          explanation:
+            "RID 500 is reserved for the built-in Administrator account.",
+        },
+        {
+          id: "ex-os-4",
+          topic: "Operating Systems",
+          question: "Which file in Linux stores hashed passwords?",
+          options: [
+            "/etc/passwd",
+            "/etc/shadow",
+            "/etc/password",
+            "/etc/security",
+          ],
+          correct: 1,
+          explanation:
+            "/etc/shadow stores hashed passwords, readable only by root.",
+        },
+        {
+          id: "ex-os-5",
+          topic: "Operating Systems",
+          question: "System hardening involves:",
+          options: [
+            "Making the system run faster",
+            "Reducing attack surface and vulnerabilities",
+            "Adding more features",
+            "Increasing storage capacity",
+          ],
+          correct: 1,
+          explanation:
+            "System hardening reduces the attack surface by removing unnecessary services and applying security configurations.",
+        },
+
+        // Business & Risk
+        {
+          id: "ex-br-1",
+          topic: "Business & Risk",
+          question: "The CIA triad stands for:",
+          options: [
+            "Central Intelligence Agency",
+            "Confidentiality, Integrity, Availability",
+            "Control, Integrity, Access",
+            "Compliance, Integration, Authentication",
+          ],
+          correct: 1,
+          explanation:
+            "CIA stands for Confidentiality, Integrity, and Availability - core security principles.",
+        },
+        {
+          id: "ex-br-2",
+          topic: "Business & Risk",
+          question: "Risk is calculated as:",
+          options: [
+            "Threat x Asset",
+            "Threat x Vulnerability",
+            "Cost x Time",
+            "Impact x Control",
+          ],
+          correct: 1,
+          explanation:
+            "Risk is commonly calculated as Threat x Vulnerability (or Impact x Likelihood).",
+        },
+        {
+          id: "ex-br-3",
+          topic: "Business & Risk",
+          question: "What does risk acceptance mean?",
+          options: [
+            "Ignoring all risks",
+            "Acknowledging risk and choosing to live with it",
+            "Transferring risk to another party",
+            "Eliminating all risks",
+          ],
+          correct: 1,
+          explanation:
+            "Risk acceptance means acknowledging a risk exists and deciding the organization can tolerate it.",
+        },
+        {
+          id: "ex-br-4",
+          topic: "Business & Risk",
+          question: "Security awareness training is an example of:",
+          options: [
+            "Technical control",
+            "Physical control",
+            "Administrative control",
+            "Compensating control",
+          ],
+          correct: 2,
+          explanation:
+            "Security awareness training is an administrative/management control.",
+        },
+
+        // Networking
+        {
+          id: "ex-net-1",
+          topic: "Networking",
+          question: "Which layer of the OSI model handles IP addressing?",
+          options: [
+            "Layer 2 - Data Link",
+            "Layer 3 - Network",
+            "Layer 4 - Transport",
+            "Layer 7 - Application",
+          ],
+          correct: 1,
+          explanation: "Layer 3 (Network) handles IP addressing and routing.",
+        },
+        {
+          id: "ex-net-2",
+          topic: "Networking",
+          question: "A firewall primarily operates at which layers?",
+          options: [
+            "Layer 1 and 2",
+            "Layer 3 and 4",
+            "Layer 6 and 7",
+            "Layer 7 only",
+          ],
+          correct: 1,
+          explanation:
+            "Firewalls typically operate at Layer 3 (Network) and Layer 4 (Transport).",
+        },
+        {
+          id: "ex-net-3",
+          topic: "Networking",
+          question: "What is the purpose of a DMZ?",
+          options: [
+            "Store backup data",
+            "Isolate public-facing services from internal network",
+            "Speed up network traffic",
+            "Encrypt all communications",
+          ],
+          correct: 1,
+          explanation:
+            "A DMZ (Demilitarized Zone) isolates public-facing services from the internal network.",
+        },
+        {
+          id: "ex-net-4",
+          topic: "Networking",
+          question: "HTTPS uses which port by default?",
+          options: ["80", "443", "22", "3389"],
+          correct: 1,
+          explanation: "HTTPS uses port 443 by default.",
+        },
+
+        // Penetration Testing
+        {
+          id: "ex-pt-1",
+          topic: "Penetration Testing",
+          question: "In black box testing, the tester has:",
+          options: [
+            "Full system knowledge",
+            "No prior knowledge of the system",
+            "Partial knowledge",
+            "Only documentation",
+          ],
+          correct: 1,
+          explanation:
+            "Black box testing simulates an external attacker with no prior knowledge.",
+        },
+        {
+          id: "ex-pt-2",
+          topic: "Penetration Testing",
+          question: "White box testing provides the tester with:",
+          options: [
+            "No information",
+            "Full access to source code and documentation",
+            "Only network diagrams",
+            "User credentials only",
+          ],
+          correct: 1,
+          explanation:
+            "White box testing gives testers full knowledge including source code and architecture.",
+        },
+        {
+          id: "ex-pt-3",
+          topic: "Penetration Testing",
+          question: "Red teaming focuses on:",
+          options: [
+            "Fixing vulnerabilities",
+            "Simulating real-world attack scenarios",
+            "Writing security policies",
+            "Training developers",
+          ],
+          correct: 1,
+          explanation:
+            "Red teaming simulates realistic adversary attacks to test defences.",
+        },
+
+        // Additional Questions
+        {
+          id: "ex-add-1",
+          topic: "Security Architecture",
+          question: "Network segmentation limits:",
+          options: [
+            "Network speed",
+            "Lateral movement by attackers",
+            "Number of users",
+            "Data storage",
+          ],
+          correct: 1,
+          explanation:
+            "Network segmentation limits lateral movement - if one segment is compromised, others remain protected.",
+        },
+        {
+          id: "ex-add-2",
+          topic: "Application Security",
+          question: "IAST combines features of:",
+          options: [
+            "Firewalls and IDS",
+            "SAST and DAST",
+            "Encryption and hashing",
+            "Authentication and authorization",
+          ],
+          correct: 1,
+          explanation:
+            "Interactive AST combines static and dynamic testing approaches.",
+        },
+        {
+          id: "ex-add-3",
+          topic: "Security Architecture",
+          question: "Corrective controls include:",
+          options: [
+            "Firewalls",
+            "Backups and incident response plans",
+            "Security policies",
+            "Access badges",
+          ],
+          correct: 1,
+          explanation:
+            "Corrective controls respond to and recover from incidents.",
+        },
+      ];
+
+      let selectedTopics = ["all"];
+
+      // Topic selection
+      document.querySelectorAll(".topic-chip").forEach((chip) => {
+        chip.addEventListener("click", function () {
+          const topic = this.dataset.topic;
+          const input = this.querySelector("input");
+
+          if (topic === "all") {
+            // Deselect all others, select all
+            document
+              .querySelectorAll(".topic-chip")
+              .forEach((c) => c.classList.remove("selected"));
+            this.classList.add("selected");
+            selectedTopics = ["all"];
+          } else {
+            // Deselect "all"
+            document
+              .querySelector('[data-topic="all"]')
+              .classList.remove("selected");
+            this.classList.toggle("selected");
+
+            selectedTopics = Array.from(
+              document.querySelectorAll(".topic-chip.selected"),
+            )
+              .map((c) => c.dataset.topic)
+              .filter((t) => t !== "all");
+
+            if (selectedTopics.length === 0) {
+              document
+                .querySelector('[data-topic="all"]')
+                .classList.add("selected");
+              selectedTopics = ["all"];
+            }
+          }
+
+          updateQuestionCount();
+        });
+      });
+
+      function updateQuestionCount() {
+        const questions = getFilteredQuestions();
+        document.getElementById("total-questions").textContent =
+          questions.length;
+      }
+
+      function getFilteredQuestions() {
+        if (selectedTopics.includes("all")) {
+          return [...allExamQuestions];
+        }
+
+        const topicMap = {
+          business: ["Business & Risk"],
+          "security-design": ["Operating Systems", "Networking"],
+          "offensive-defensive": [
+            "Security Architecture",
+            "Application Security",
+            "Penetration Testing",
+          ],
+        };
+
+        const allowedTopics = selectedTopics.flatMap((t) => topicMap[t] || []);
+        return allExamQuestions.filter((q) => allowedTopics.includes(q.topic));
+      }
+
+      function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function startExam() {
+        const questions = shuffleArray(getFilteredQuestions()).slice(0, 30);
+
+        document.getElementById("start-section").style.display = "none";
+        document.getElementById("exam-container").style.display = "block";
+
+        if (typeof createExamUI === "function") {
+          createExamUI("exam-container", questions, 60);
+        } else {
+          // Fallback if quiz-engine.js not loaded
+          document.getElementById("exam-container").innerHTML =
+            '<p style="text-align:center;padding:40px;">Loading exam...</p>';
+          setTimeout(() => startExam(), 500);
+        }
+      }
+
+      // Load past results
+      async function loadPastResults() {
+        const user = await getUser();
+        if (!user) {
+          document.getElementById("auth-prompt").style.display = "block";
+          return;
+        }
+
+        document.getElementById("auth-prompt").style.display = "none";
+
+        const results = await getExamResults(user.id);
+        if (results && results.length > 0) {
+          document.getElementById("past-results").style.display = "block";
+          const list = document.getElementById("results-list");
+
+          // Update best score
+          const bestScore = Math.max(...results.map((r) => r.percentage));
+          document.getElementById("best-score").textContent = bestScore + "%";
+
+          list.innerHTML = results
+            .map(
+              (r) => `
+      <div class="result-item">
+        <span class="result-date">${new Date(r.attempted_at).toLocaleDateString()}</span>
+        <span class="result-score ${r.passed ? "passed" : "failed"}">${r.percentage}%</span>
+        <span class="result-badge ${r.passed ? "passed" : "failed"}">${r.passed ? "Passed" : "Failed"}</span>
+      </div>
+    `,
+            )
+            .join("");
+        }
+      }
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", function () {
+        updateQuestionCount();
+        setTimeout(loadPastResults, 1000);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,837 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Architecture - Session 1</title>
+    <link rel="stylesheet" href="../css/quiz-styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js" defer></script>
+    <script src="../js/quiz-engine.js" defer></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --border-hover: #cbd5e1;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --pink: #ec4899;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      /* Page header */
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--purple);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(139, 92, 246, 0.1);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        color: var(--purple);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
+
+      /* Section headers */
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
+
+      /* Intro/Definition card */
+      .intro-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--purple);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 32px;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro-card strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* Info box */
+      .info-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--purple));
+        border-radius: 6px;
+        padding: 14px 18px;
+        margin-bottom: 16px;
+      }
+      .info-box-title {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--c, var(--purple));
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+      }
+      .info-box p {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+      }
+      .info-box p strong {
+        color: var(--text);
+      }
+
+      /* Cards grid */
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--purple));
+        border-radius: 8px;
+        padding: 16px;
+      }
+      .card-title {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .card-title .icon {
+        font-size: 1rem;
+      }
+      .card-desc {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* Lists */
+      ul.items {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      ul.items li {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--purple));
+        border-radius: 6px;
+        padding: 10px 14px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+      ul.items li strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* Tables */
+      .table-wrapper {
+        overflow-x: auto;
+        margin-top: 12px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.78rem;
+      }
+      th {
+        background: var(--surface2);
+        font-weight: 600;
+        color: var(--text);
+        text-align: left;
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+      }
+      td {
+        padding: 10px 14px;
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+      }
+      tr:nth-child(even) td {
+        background: var(--surface);
+      }
+      td strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* Comparison grid (2-col) */
+      .comparison {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+      @media (max-width: 640px) {
+        .comparison {
+          grid-template-columns: 1fr;
+        }
+      }
+      .compare-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--purple));
+        border-radius: 8px;
+        padding: 16px;
+      }
+      .compare-card h4 {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .compare-card ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .compare-card li {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        padding-left: 16px;
+        position: relative;
+      }
+      .compare-card li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: var(--c, var(--purple));
+        font-weight: bold;
+      }
+
+      /* Nav */
+      .nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+      }
+      .nav a {
+        font-size: 0.78rem;
+        color: var(--purple);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .nav a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Header -->
+      <header class="page-header">
+        <div>
+          <div class="breadcrumb">
+            AREA 03 &rsaquo; <span>Security Architecture</span>
+          </div>
+          <h1 class="page-title">Security Architecture &ndash; Session 1</h1>
+          <p class="page-meta">
+            Definitions, key components, implementation models, and security
+            controls
+          </p>
+        </div>
+        <div class="header-pill">SESSION 1</div>
+      </header>
+
+      <!-- 1. What is Security Architecture -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">1 &bull; What is Security Architecture?</h2>
+          <span class="section-meta">DEFINITIONS</span>
+        </div>
+        <div class="intro-card">
+          <strong>NCSC Definition:</strong> The practice of
+          <strong>designing computer systems to achieve security goals</strong
+          >.<br /><br />
+          <strong>NIST SP 800-37 Rev. 2 &mdash; Security Architect:</strong>
+          Individual, group, or organization responsible for ensuring that the
+          information security requirements necessary to protect the
+          organization&rsquo;s core missions and business processes are
+          adequately addressed in all aspects of enterprise architecture
+          including reference models, segment and solution architectures, and
+          the resulting information systems supporting those missions and
+          business processes.
+        </div>
+        <div class="info-box" style="--c: var(--teal)">
+          <div class="info-box-title">
+            Think of it like building a house&hellip;
+          </div>
+          <p>
+            You wouldn&rsquo;t start building without plans that show where
+            walls, doors, and windows go.
+            <strong>Security architecture is the blueprint</strong> for
+            protecting digital systems &mdash; it shows where security controls
+            go and how they work together.
+          </p>
+        </div>
+        <div class="info-box" style="--c: var(--blue)">
+          <div class="info-box-title">The Security Architect Role</div>
+          <p>
+            A security architect&rsquo;s role can be very varied and differs
+            depending on organization size. They need a good understanding of
+            the <strong>business, stakeholders, and risk appetite</strong>, plus
+            strong <strong>networking and communication skills</strong>. They
+            are usually the
+            <strong>Security Subject Matter Expert (SME)</strong>.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. Key Components -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">2 &bull; Key Components</h2>
+          <span class="section-meta">PPTD</span>
+        </div>
+        <div class="cards">
+          <div class="card" style="--c: var(--blue)">
+            <div class="card-title">
+              <span class="icon">&#128101;</span>People
+            </div>
+            <div class="card-desc">
+              Who has access and what are their roles?
+            </div>
+          </div>
+          <div class="card" style="--c: var(--green)">
+            <div class="card-title">
+              <span class="icon">&#9881;&#65039;</span>Processes
+            </div>
+            <div class="card-desc">What procedures must be followed?</div>
+          </div>
+          <div class="card" style="--c: var(--orange)">
+            <div class="card-title">
+              <span class="icon">&#128295;</span>Technology
+            </div>
+            <div class="card-desc">
+              What security tools and controls are used?
+            </div>
+          </div>
+          <div class="card" style="--c: var(--purple)">
+            <div class="card-title">
+              <span class="icon">&#128451;</span>Data
+            </div>
+            <div class="card-desc">
+              What information needs protection and how?
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Why It Matters -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">
+            3 &bull; Why Security Architecture Matters
+          </h2>
+          <span class="section-meta">VALUE</span>
+        </div>
+        <ul class="items">
+          <li style="--c: var(--green)">
+            <strong>Prevents gaps</strong> in security coverage
+          </li>
+          <li style="--c: var(--blue)">
+            <strong>Ensures everything works together</strong> rather than as
+            isolated pieces
+          </li>
+          <li style="--c: var(--teal)">
+            <strong>Provides a roadmap</strong> for building and maintaining
+            security
+          </li>
+          <li style="--c: var(--orange)">
+            <strong>Helps prioritise</strong> where to spend time and money on
+            security
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. What Security Architects Do -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">4 &bull; What Security Architects Do</h2>
+          <span class="section-meta">RESPONSIBILITIES</span>
+        </div>
+        <ul class="items">
+          <li style="--c: var(--purple)">
+            <strong>Aligning solutions to frameworks/standards</strong>
+          </li>
+          <li style="--c: var(--blue)">
+            <strong>Reviewing architectural diagrams</strong> for
+            vulnerabilities and determining which controls to apply
+          </li>
+          <li style="--c: var(--green)">
+            <strong>Designing security controls</strong>
+          </li>
+          <li style="--c: var(--teal)">
+            <strong>Advising on strategic security decisions</strong> / bigger
+            picture
+          </li>
+          <li style="--c: var(--orange)">
+            <strong>Understanding business needs</strong> in terms of systems in
+            use
+          </li>
+          <li style="--c: var(--pink)"><strong>End-to-end security</strong></li>
+        </ul>
+      </section>
+
+      <!-- 5. Security Models -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">5 &bull; Security Implementation Models</h2>
+          <span class="section-meta">APPROACHES</span>
+        </div>
+        <div class="cards">
+          <div class="card" style="--c: var(--amber)">
+            <div class="card-title">
+              <span class="icon">&#127984;</span>Castle &amp; Moat
+            </div>
+            <div class="card-desc">
+              <strong>&ldquo;Perimeter security&rdquo;</strong> &mdash; uses
+              honeypots, IPS, etc. Some banks still rely on this approach, but
+              it has <strong>limitations</strong> for most modern organizations.
+            </div>
+          </div>
+          <div class="card" style="--c: var(--green)">
+            <div class="card-title">
+              <span class="icon">&#129526;</span>Defence in Depth
+            </div>
+            <div class="card-desc">
+              <strong>Layered security</strong> (coined in military context).
+              Like an onion with multiple layers &mdash; if one layer fails,
+              others still provide protection.
+              <strong>No single point of failure</strong>.
+            </div>
+          </div>
+          <div class="card" style="--c: var(--red)">
+            <div class="card-title">
+              <span class="icon">&#128683;</span>Zero Trust
+            </div>
+            <div class="card-desc">
+              <strong>&ldquo;Never trust, always verify.&rdquo;</strong> Devices
+              should not be trusted by default even if connected to the network.
+              Advocates <strong>mutual authentication</strong> and
+              <strong>least privilege</strong>.
+            </div>
+          </div>
+          <div class="card" style="--c: var(--blue)">
+            <div class="card-title">
+              <span class="icon">&#128274;</span>Network Segmentation
+            </div>
+            <div class="card-desc">
+              Divide networks into smaller, isolated sections. Like
+              <strong>compartments on a ship</strong> &mdash; if one floods,
+              others stay dry. Limits damage and controls traffic flow.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Frameworks & Patterns -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">6 &bull; Frameworks &amp; Patterns</h2>
+          <span class="section-meta">GUIDANCE</span>
+        </div>
+        <ul class="items">
+          <li style="--c: var(--purple)">
+            <strong>Frameworks</strong> &mdash; Essentially principles and
+            guidelines for security
+          </li>
+          <li style="--c: var(--teal)">
+            <strong>Security Patterns</strong> &mdash; Best-practice templates;
+            great open-source community of patterns (e.g., OSA)
+          </li>
+          <li style="--c: var(--orange)">
+            <strong>Translating Standards</strong> &mdash; Importance of
+            applying controls/standards to specific use cases; cover different
+            security controls
+          </li>
+        </ul>
+      </section>
+
+      <!-- 7. Security Controls -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">7 &bull; Security Controls</h2>
+          <span class="section-meta">TYPES &amp; EXAMPLES</span>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Purpose</th>
+                <th>Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Preventive</strong></td>
+                <td>Stop an attack before it happens</td>
+                <td>MFA, firewalls, encryption</td>
+              </tr>
+              <tr>
+                <td><strong>Detective</strong></td>
+                <td>Identify and alert on attacks in progress</td>
+                <td>SIEM, IDS, audit logs</td>
+              </tr>
+              <tr>
+                <td><strong>Corrective</strong></td>
+                <td>Respond to and recover from incidents</td>
+                <td>Backups, patching, incident response plans</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 8. Security Architecture Layers -->
+      <section class="section">
+        <div class="section-header">
+          <h2 class="section-title">8 &bull; Security Architecture Layers</h2>
+          <span class="section-meta">PROTECTION AREAS</span>
+        </div>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Layer</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Network</strong></td>
+                <td>Protect communication and segmentation</td>
+              </tr>
+              <tr>
+                <td><strong>Endpoint</strong></td>
+                <td>Secure user devices and servers</td>
+              </tr>
+              <tr>
+                <td><strong>Identity &amp; Access</strong></td>
+                <td>Control who can access what</td>
+              </tr>
+              <tr>
+                <td><strong>Application</strong></td>
+                <td>Protect software and APIs</td>
+              </tr>
+              <tr>
+                <td><strong>Data</strong></td>
+                <td>
+                  Protect the confidentiality, integrity, and availability of
+                  data
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Navigation -->
+      <nav class="nav">
+        <a href="../index.html">&larr; Back to Index</a>
+        <a href="security_architecture.html"
+          >Security Architecture (Overview) &rarr;</a
+        >
+      </nav>
+
+      <!-- Quiz Sections -->
+      <section class="section" style="margin-top: 40px">
+        <div class="section-header">
+          <h2 class="section-title">&#128221; Practice Questions</h2>
+          <span class="section-meta">TEST YOUR KNOWLEDGE</span>
+        </div>
+
+        <!-- Quiz Container -->
+        <div id="quiz-sec-arch-1"></div>
+      </section>
+    </div>
+
+    <!-- Question Data & Quiz Initialization -->
+    <script>
+      const secArchQuestions = [
+        // Section 1: What is Security Architecture
+        {
+          id: "sa1-q1",
+          question: "According to the NCSC, what is security architecture?",
+          options: [
+            "The physical security of a building",
+            "The practice of designing computer systems to achieve security goals",
+            "A software tool for detecting malware",
+            "A certification for security professionals",
+          ],
+          correct: 1,
+          explanation:
+            'The NCSC defines security architecture as "the practice of designing computer systems to achieve security goals."',
+        },
+        {
+          id: "sa1-q2",
+          question: "What analogy best describes security architecture?",
+          options: [
+            "Like a lock on a door",
+            "Like a blueprint for building a house",
+            "Like an antivirus program",
+            "Like a firewall rule",
+          ],
+          correct: 1,
+          explanation:
+            "Security architecture is like a blueprint for protecting digital systems - it shows where security controls go and how they work together.",
+        },
+        {
+          id: "sa1-q3",
+          question: "A Security Architect is usually considered the:",
+          options: [
+            "Chief Executive Officer",
+            "Junior Security Analyst",
+            "Security Subject Matter Expert (SME)",
+            "Network Administrator",
+          ],
+          correct: 2,
+          explanation:
+            "Security architects are usually the Security Subject Matter Expert (SME) within an organization.",
+        },
+        // Section 2: Key Components
+        {
+          id: "sa1-q4",
+          question:
+            "Which of the following is NOT one of the four key components of security architecture (PPTD)?",
+          options: ["People", "Processes", "Protocols", "Data"],
+          correct: 2,
+          explanation:
+            "The four key components are People, Processes, Technology, and Data (PPTD). Protocols is not one of them.",
+        },
+        {
+          id: "sa1-q5",
+          question:
+            'The "Technology" component in security architecture addresses:',
+          options: [
+            "Who has access and what are their roles",
+            "What procedures must be followed",
+            "What security tools and controls are used",
+            "What information needs protection",
+          ],
+          correct: 2,
+          explanation:
+            "Technology addresses what security tools and controls are used in the organization.",
+        },
+        // Section 3: Why It Matters
+        {
+          id: "sa1-q6",
+          question:
+            "Which is a key benefit of having proper security architecture?",
+          options: [
+            "It eliminates all security risks",
+            "It prevents gaps in security coverage",
+            "It replaces the need for security controls",
+            "It guarantees compliance with all regulations",
+          ],
+          correct: 1,
+          explanation:
+            "Security architecture prevents gaps in security coverage and ensures everything works together.",
+        },
+        // Section 5: Security Models
+        {
+          id: "sa1-q7",
+          question: 'The "Castle & Moat" security model is also known as:',
+          options: [
+            "Zero Trust",
+            "Defence in Depth",
+            "Perimeter security",
+            "Network segmentation",
+          ],
+          correct: 2,
+          explanation:
+            'Castle & Moat is also known as "perimeter security" and focuses on protecting the network boundary.',
+        },
+        {
+          id: "sa1-q8",
+          question:
+            'Which security model operates on the principle "Never trust, always verify"?',
+          options: [
+            "Castle & Moat",
+            "Defence in Depth",
+            "Zero Trust",
+            "Network Segmentation",
+          ],
+          correct: 2,
+          explanation:
+            "Zero Trust operates on the principle that devices should not be trusted by default, even if connected to the network.",
+        },
+        {
+          id: "sa1-q9",
+          question: "Defence in Depth is compared to which object?",
+          options: ["A castle", "An onion", "A moat", "A firewall"],
+          correct: 1,
+          explanation:
+            "Defence in Depth is like an onion with multiple layers - if one layer fails, others still provide protection.",
+        },
+        {
+          id: "sa1-q10",
+          question: "Network segmentation is compared to:",
+          options: [
+            "Compartments on a ship",
+            "Rooms in a house",
+            "Pages in a book",
+            "Layers of an onion",
+          ],
+          correct: 0,
+          explanation:
+            "Network segmentation is like compartments on a ship - if one floods, others stay dry.",
+        },
+        // Section 7: Security Controls
+        {
+          id: "sa1-q11",
+          question:
+            "Which type of security control stops an attack before it happens?",
+          options: ["Detective", "Corrective", "Preventive", "Responsive"],
+          correct: 2,
+          explanation:
+            "Preventive controls stop an attack before it happens (e.g., MFA, firewalls, encryption).",
+        },
+        {
+          id: "sa1-q12",
+          question:
+            "SIEM and IDS are examples of which type of security control?",
+          options: ["Preventive", "Detective", "Corrective", "Compensating"],
+          correct: 1,
+          explanation:
+            "Detective controls identify and alert on attacks in progress. SIEM and IDS are examples.",
+        },
+        {
+          id: "sa1-q13",
+          question:
+            "Backups and incident response plans are examples of which type of security control?",
+          options: ["Preventive", "Detective", "Corrective", "Administrative"],
+          correct: 2,
+          explanation:
+            "Corrective controls respond to and recover from incidents (e.g., backups, patching, incident response plans).",
+        },
+        // Section 8: Security Architecture Layers
+        {
+          id: "sa1-q14",
+          question:
+            "Which security architecture layer focuses on protecting software and APIs?",
+          options: ["Network", "Endpoint", "Application", "Data"],
+          correct: 2,
+          explanation:
+            "The Application layer focuses on protecting software and APIs.",
+        },
+        {
+          id: "sa1-q15",
+          question: "The Identity & Access layer is responsible for:",
+          options: [
+            "Protecting communication and segmentation",
+            "Securing user devices and servers",
+            "Controlling who can access what",
+            "Protecting the CIA of data",
+          ],
+          correct: 2,
+          explanation:
+            "The Identity & Access layer controls who can access what within the organization.",
+        },
+      ];
+
+      // Initialize quiz when DOM is ready
+      document.addEventListener("DOMContentLoaded", function () {
+        createQuizContainer(
+          "quiz-sec-arch-1",
+          secArchQuestions,
+          "security-architecture-session1",
+          "Security Architecture Session 1",
+        );
+      });
+    </script>
+  </body>
+</html>

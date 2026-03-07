@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operating Systems — Session 1</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--blue);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
+
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
+
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
+
+      /* Definition box */
+      .def-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .def-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .def-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .def-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .def-item::before {
+        content: "•";
+        color: var(--blue);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Layer stack visual */
+      .layer-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin-bottom: 14px;
+        max-width: 400px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .layer {
+        padding: 14px 20px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 0.8rem;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+      .layer-user {
+        background: #f97316;
+        color: #fff;
+        border-radius: 8px 8px 0 0;
+      }
+      .layer-app {
+        background: #22c55e;
+        color: #fff;
+      }
+      .layer-os {
+        background: #3b82f6;
+        color: #fff;
+      }
+      .layer-hw {
+        background: #991b1b;
+        color: #fff;
+        border-radius: 0 0 8px 8px;
+      }
+      .layer-arrow {
+        text-align: center;
+        font-size: 1.2rem;
+        color: var(--text-dim);
+        padding: 4px 0;
+      }
+
+      /* Why important grid */
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .why-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 16px 18px;
+      }
+      .why-card-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .why-card-icon {
+        font-size: 1rem;
+      }
+      .why-card-desc {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* OS Types grid */
+      .os-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .os-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 16px 14px;
+        text-align: center;
+      }
+      .os-icon {
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+      }
+      .os-name {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .os-desc {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      /* How it works steps */
+      .how-steps {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .how-step {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 16px 18px;
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+      }
+      .how-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.75rem;
+        min-width: 28px;
+        height: 28px;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .how-content {
+        flex: 1;
+      }
+      .how-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .how-desc {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+
+      /* Architecture diagram */
+      .arch-diagram {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+        margin: 20px 0;
+      }
+      .arch-ring {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        font-weight: 600;
+        font-size: 0.78rem;
+        color: #fff;
+      }
+      .arch-outer {
+        width: 280px;
+        height: 280px;
+        background: linear-gradient(135deg, #f97316, #ea580c);
+        position: relative;
+      }
+      .arch-shell {
+        width: 200px;
+        height: 200px;
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .arch-kernel {
+        width: 120px;
+        height: 120px;
+        background: linear-gradient(135deg, #3b82f6, #2563eb);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+      .arch-hw {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, #64748b, #475569);
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 0.65rem;
+      }
+      .arch-labels {
+        display: flex;
+        gap: 20px;
+        margin-top: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .arch-label {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.72rem;
+        color: var(--text-muted);
+      }
+      .arch-dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+      }
+
+      /* Kernel/Shell info boxes */
+      .info-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .info-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .info-icon {
+        font-size: 1.1rem;
+      }
+      .info-content {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin-bottom: 12px;
+      }
+      .info-points {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .info-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .info-point::before {
+        content: "→";
+        color: var(--blue);
+        font-weight: 700;
+      }
+
+      /* Shell types */
+      .shell-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .shell-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 18px 16px;
+        text-align: center;
+      }
+      .shell-icon {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+      }
+      .shell-name {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .shell-desc {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* Warning box */
+      .warn-box {
+        background: rgba(239, 68, 68, 0.08);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        border-left: 3px solid var(--red);
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin-bottom: 14px;
+      }
+      .warn-title {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--red);
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .warn-content {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* Summary box */
+      .summary-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+      .summary-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .summary-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .summary-item {
+        display: flex;
+        gap: 10px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .summary-item::before {
+        content: "✓";
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      /* Key points */
+      .key-list {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-top: 14px;
+      }
+      .key-item {
+        display: flex;
+        gap: 12px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .key-item:last-child {
+        border-bottom: none;
+      }
+      .key-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        min-width: 24px;
+        height: 24px;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .key-text strong {
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Header -->
+      <header class="page-header">
+        <div>
+          <div class="breadcrumb">
+            SECURITY BY DESIGN <span>→</span> OPERATING SYSTEMS
+          </div>
+          <h1 class="page-title">Operating Systems — Session 1</h1>
+          <p class="page-meta">
+            Introduction to OS: Definition, Types, Architecture, Kernel & Shell
+          </p>
+        </div>
+        <span class="header-pill">FT-PA2-T02-S01</span>
+      </header>
+
+      <!-- Intro -->
+      <div class="intro">
+        <strong>Session Focus:</strong> Understanding what an operating system
+        is, why it's important, the common types of operating systems, and the
+        core components including the <strong>kernel</strong> and
+        <strong>shell</strong>.
+      </div>
+
+      <!-- Section 1: What is an OS? -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <span class="section-title">What is an Operating System?</span>
+          <span class="section-meta">DEFINITION</span>
+        </div>
+        <div class="def-box">
+          <div class="def-title">Operating System Definition</div>
+          <div class="def-list">
+            <div class="def-item">
+              Software that interacts between computer
+              <strong>hardware</strong> and <strong>applications</strong>
+            </div>
+            <div class="def-item">
+              Responsible for managing all the hardware and software on a
+              computer
+            </div>
+            <div class="def-item">
+              Acts as a <strong>bridge</strong> between the user, applications
+              (like a web browser or a game), and the computer's hardware (like
+              the processor, memory, and storage)
+            </div>
+          </div>
+        </div>
+
+        <!-- Layer Stack Visual -->
+        <div class="layer-stack">
+          <div class="layer layer-user">👤 User</div>
+          <div class="layer-arrow">↕</div>
+          <div class="layer layer-app">📱 Application</div>
+          <div class="layer-arrow">↕</div>
+          <div class="layer layer-os">💻 Operating System</div>
+          <div class="layer-arrow">↕</div>
+          <div class="layer layer-hw">⚙️ Hardware</div>
+        </div>
+      </section>
+
+      <!-- Section 2: Why It's Important -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <span class="section-title">Why It's Important</span>
+          <span class="section-meta">4 KEY FUNCTIONS</span>
+        </div>
+        <div class="def-box" style="margin-bottom: 14px">
+          <div class="def-title">Without an OS...</div>
+          <div class="def-list">
+            <div class="def-item">
+              A computer is just a pile of hardware that doesn't know what to do
+            </div>
+          </div>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-card" style="--c: var(--blue)">
+            <div class="why-card-title">
+              <span class="why-card-icon">▶️</span>Run Programs
+            </div>
+            <div class="why-card-desc">
+              It lets you open and use apps like web browsers, word processors,
+              and games.
+            </div>
+          </div>
+          <div class="why-card" style="--c: var(--green)">
+            <div class="why-card-title">
+              <span class="why-card-icon">📁</span>Manage Files
+            </div>
+            <div class="why-card-desc">
+              It helps you create, store, and organise files and folders.
+            </div>
+          </div>
+          <div class="why-card" style="--c: var(--orange)">
+            <div class="why-card-title">
+              <span class="why-card-icon">🖱️</span>Control Hardware
+            </div>
+            <div class="why-card-desc">
+              It tells the keyboard, mouse, screen, and printer how to work.
+            </div>
+          </div>
+          <div class="why-card" style="--c: var(--red)">
+            <div class="why-card-title">
+              <span class="why-card-icon">🔒</span>Handle Security
+            </div>
+            <div class="why-card-desc">
+              It manages user accounts and protects against viruses or
+              unauthorised access.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Common Types of OS -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <span class="section-title">Common Types of Operating Systems</span>
+          <span class="section-meta">4 TYPES</span>
+        </div>
+        <div class="os-grid">
+          <div class="os-card" style="--c: var(--blue)">
+            <div class="os-icon">🪟</div>
+            <div class="os-name">Windows</div>
+            <div class="os-desc">
+              Most popular for personal and business computers
+            </div>
+          </div>
+          <div class="os-card" style="--c: var(--text-dim)">
+            <div class="os-icon">🍎</div>
+            <div class="os-name">macOS</div>
+            <div class="os-desc">
+              Used on Apple computers, known for being user-friendly
+            </div>
+          </div>
+          <div class="os-card" style="--c: var(--orange)">
+            <div class="os-icon">🐧</div>
+            <div class="os-name">Linux</div>
+            <div class="os-desc">
+              Open-source, often used for servers, cybersecurity, and
+              programming
+            </div>
+          </div>
+          <div class="os-card" style="--c: var(--green)">
+            <div class="os-icon">📱</div>
+            <div class="os-name">Android & iOS</div>
+            <div class="os-desc">
+              Operating systems for mobile phones and tablets
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: How It Works -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <span class="section-title">How It Works</span>
+          <span class="section-meta">4 PROCESSES</span>
+        </div>
+        <div class="how-steps">
+          <div class="how-step">
+            <span class="how-num">1</span>
+            <div class="how-content">
+              <div class="how-title">Booting Up</div>
+              <div class="how-desc">
+                When you turn on your computer, the OS loads from storage into
+                memory.
+              </div>
+            </div>
+          </div>
+          <div class="how-step">
+            <span class="how-num">2</span>
+            <div class="how-content">
+              <div class="how-title">User Interface</div>
+              <div class="how-desc">
+                It shows a graphical interface (like icons and windows) or a
+                command-line interface (for advanced users).
+              </div>
+            </div>
+          </div>
+          <div class="how-step">
+            <span class="how-num">3</span>
+            <div class="how-content">
+              <div class="how-title">Running Apps</div>
+              <div class="how-desc">
+                The OS makes sure different programs get the resources they
+                need.
+              </div>
+            </div>
+          </div>
+          <div class="how-step">
+            <span class="how-num">4</span>
+            <div class="how-content">
+              <div class="how-title">Managing Resources</div>
+              <div class="how-desc">
+                It distributes processing power, memory, and storage
+                efficiently.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: OS Architecture -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <span class="section-title">OS Architecture</span>
+          <span class="section-meta">LAYERED MODEL</span>
+        </div>
+        <div class="arch-diagram">
+          <div class="arch-ring arch-outer">
+            Application
+            <div class="arch-ring arch-shell">
+              Shell
+              <div class="arch-ring arch-kernel">
+                Kernel
+                <div class="arch-ring arch-hw">HW</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="arch-labels">
+          <div class="arch-label">
+            <span class="arch-dot" style="background: #f97316"></span
+            >Application Layer
+          </div>
+          <div class="arch-label">
+            <span class="arch-dot" style="background: #22c55e"></span>Shell
+          </div>
+          <div class="arch-label">
+            <span class="arch-dot" style="background: #3b82f6"></span>Kernel
+          </div>
+          <div class="arch-label">
+            <span class="arch-dot" style="background: #64748b"></span>Hardware
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: The Kernel -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <span class="section-title">The Kernel</span>
+          <span class="section-meta">CORE COMPONENT</span>
+        </div>
+        <div class="info-box" style="--c: var(--blue)">
+          <div class="info-title">
+            <span class="info-icon">🧠</span>What is the Kernel?
+          </div>
+          <div class="info-content">
+            The <strong>kernel</strong> is the <strong>core part</strong> of an
+            operating system. It's the brain that controls everything happening
+            inside the computer. It directly communicates with the
+            <strong>hardware</strong> (CPU, memory, storage) and makes sure
+            everything runs smoothly.
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              It manages lots of essential parts of the OS
+            </div>
+            <div class="info-point">
+              Operates in a protected area — <strong>The Kernel Space</strong>
+            </div>
+            <div class="info-point">
+              Provides services to applications through system calls
+            </div>
+          </div>
+        </div>
+
+        <div class="warn-box">
+          <div class="warn-title">⚠️ Security Consideration</div>
+          <div class="warn-content">
+            <strong>Kernel vulnerabilities</strong> tend to be serious due to
+            the privileged role they have in the OS. A compromised kernel can
+            give attackers full control over the entire system.
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Shells -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <span class="section-title">Shells</span>
+          <span class="section-meta">USER INTERFACE</span>
+        </div>
+        <div class="info-box" style="--c: var(--green); margin-bottom: 14px">
+          <div class="info-title">
+            <span class="info-icon">💬</span>What is a Shell?
+          </div>
+          <div class="info-content">
+            A <strong>shell</strong> is a program that acts as a bridge between
+            you (the user) and the operating system. It allows you to
+            <strong>communicate with the OS</strong> by typing commands or using
+            a graphical interface.
+          </div>
+        </div>
+
+        <div class="shell-grid">
+          <div class="shell-card" style="--c: var(--indigo)">
+            <div class="shell-icon">⌨️</div>
+            <div class="shell-name">Command-Line Shell</div>
+            <div class="shell-desc">
+              Text-based interface where you type commands into a terminal.
+              Examples: Bash, PowerShell, Zsh
+            </div>
+          </div>
+          <div class="shell-card" style="--c: var(--teal)">
+            <div class="shell-icon">🖼️</div>
+            <div class="shell-name">Graphical Shell</div>
+            <div class="shell-desc">
+              Visual interface what most people use daily, like clicking icons
+              and menus. Examples: Windows Explorer, macOS Finder
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 8: Session Summary -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <span class="section-title">Session Summary</span>
+          <span class="section-meta">KEY POINTS</span>
+        </div>
+        <div class="summary-box">
+          <div class="summary-title">Operating Systems So Far:</div>
+          <div class="summary-list">
+            <div class="summary-item">What an operating system is</div>
+            <div class="summary-item">
+              The architecture of an operating system
+            </div>
+            <div class="summary-item">
+              Important components of an operating system
+            </div>
+          </div>
+        </div>
+
+        <div class="key-list">
+          <div class="key-item">
+            <span class="key-num">1</span>
+            <span class="key-text"
+              ><strong>OS</strong> is software that bridges users, applications,
+              and hardware</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">2</span>
+            <span class="key-text"
+              ><strong>4 Functions:</strong> Run Programs, Manage Files, Control
+              Hardware, Handle Security</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">3</span>
+            <span class="key-text"
+              ><strong>Common OS Types:</strong> Windows, macOS, Linux,
+              Android/iOS</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">4</span>
+            <span class="key-text"
+              ><strong>Architecture:</strong> Hardware → Kernel → Shell →
+              Application</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">5</span>
+            <span class="key-text"
+              ><strong>Kernel</strong> is the OS core; operates in protected
+              Kernel Space</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">6</span>
+            <span class="key-text"
+              ><strong>Shell</strong> is the user interface (CLI or GUI) to
+              interact with the OS</span
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

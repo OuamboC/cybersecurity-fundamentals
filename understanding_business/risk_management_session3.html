@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Risk Management — Session 3</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--orange);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(249, 115, 22, 0.1);
+        border: 1px solid rgba(249, 115, 22, 0.3);
+        color: var(--orange);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
+
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
+
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--orange);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
+
+      /* Risk Treatment Plan */
+      .treatment-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .treatment-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .treatment-desc {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-bottom: 14px;
+        line-height: 1.6;
+      }
+      .treatment-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .treatment-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        padding: 8px 12px;
+        background: rgba(249, 115, 22, 0.04);
+        border: 1px solid rgba(249, 115, 22, 0.15);
+        border-radius: 6px;
+      }
+      .treatment-item::before {
+        content: "—";
+        color: var(--orange);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Treatment Options - Venn-style display */
+      .options-wrap {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 14px;
+      }
+      .options-label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+      }
+      .options-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+      .option-card {
+        background: linear-gradient(
+          135deg,
+          rgba(20, 184, 166, 0.1) 0%,
+          rgba(59, 130, 246, 0.1) 100%
+        );
+        border: 2px solid var(--c, var(--teal));
+        border-radius: 50%;
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 12px;
+        transition:
+          transform 0.2s,
+          box-shadow 0.2s;
+      }
+      .option-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+      }
+      .option-text {
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.3;
+      }
+
+      /* Worksheet 10 details */
+      .ws10-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .ws10-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+      .ws10-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .ws10-badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        padding: 3px 8px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+        border-radius: 4px;
+      }
+      .ws10-subtitle {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+      }
+      .ws10-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .ws10-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+      .ws10-item::before {
+        content: "•";
+        color: var(--blue);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Risk Calculations Table */
+      .calc-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.76rem;
+        margin-bottom: 14px;
+      }
+      .calc-table th {
+        background: var(--teal);
+        color: #fff;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 10px 14px;
+        text-align: left;
+      }
+      .calc-table td {
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        line-height: 1.55;
+      }
+      .calc-table tr:nth-child(even) {
+        background: var(--surface);
+      }
+      .calc-table td:first-child {
+        font-weight: 700;
+        color: var(--teal);
+        width: 140px;
+        white-space: nowrap;
+      }
+      .calc-table td:nth-child(2) {
+        color: var(--text-muted);
+      }
+
+      /* Risk Matrix */
+      .matrix-section {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 14px;
+      }
+      .matrix-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .matrix-subtitle {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+      }
+      .matrix-container {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .matrix-y-label {
+        writing-mode: vertical-lr;
+        transform: rotate(180deg);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-align: center;
+        padding: 8px 0;
+      }
+      .matrix-grid {
+        flex: 1;
+      }
+      .matrix-header {
+        display: grid;
+        grid-template-columns: 80px repeat(3, 1fr);
+        gap: 2px;
+        margin-bottom: 2px;
+      }
+      .matrix-header-cell {
+        padding: 10px 8px;
+        text-align: center;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--text-muted);
+      }
+      .matrix-header-cell:first-child {
+        background: transparent;
+      }
+      .matrix-header-cell:not(:first-child) {
+        background: var(--surface2);
+        border-radius: 4px 4px 0 0;
+      }
+      .matrix-row {
+        display: grid;
+        grid-template-columns: 80px repeat(3, 1fr);
+        gap: 2px;
+        margin-bottom: 2px;
+      }
+      .matrix-row-label {
+        padding: 10px 8px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .matrix-cell {
+        padding: 16px 8px;
+        border-radius: 4px;
+        text-align: center;
+      }
+      .cell-green {
+        background: #dcfce7;
+      }
+      .cell-yellow {
+        background: #fef9c3;
+      }
+      .cell-orange {
+        background: #fed7aa;
+      }
+      .cell-red {
+        background: #fecaca;
+      }
+      .matrix-x-label {
+        text-align: center;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-top: 10px;
+        grid-column: 2/-1;
+      }
+      .matrix-legend {
+        display: flex;
+        gap: 16px;
+        margin-top: 14px;
+        flex-wrap: wrap;
+      }
+      .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.7rem;
+        color: var(--text-muted);
+      }
+      .legend-color {
+        width: 16px;
+        height: 16px;
+        border-radius: 3px;
+      }
+
+      /* Summary */
+      .summary-box {
+        background: rgba(249, 115, 22, 0.04);
+        border: 1px solid rgba(249, 115, 22, 0.2);
+        border-left: 3px solid var(--orange);
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+      .summary-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .summary-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .summary-item {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        line-height: 1.6;
+      }
+      .summary-item::before {
+        content: "✓";
+        color: var(--green);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .summary-sub {
+        margin-left: 24px;
+        margin-top: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .summary-sub-item {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .summary-sub-item::before {
+        content: "›";
+        color: var(--orange);
+        font-weight: 700;
+      }
+      .summary-note {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(249, 115, 22, 0.2);
+        font-size: 0.76rem;
+        color: var(--text);
+        font-style: italic;
+      }
+
+      /* Back link */
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        color: var(--text-dim);
+        text-decoration: none;
+        margin-top: 32px;
+        padding: 8px 0;
+        border-top: 1px solid var(--border);
+        width: 100%;
+      }
+      .back-link:hover {
+        color: var(--orange);
+      }
+
+      @media (max-width: 768px) {
+        .options-grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .matrix-container {
+          flex-direction: column;
+        }
+        .matrix-y-label {
+          writing-mode: horizontal-tb;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Header -->
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">
+            UNDERSTANDING BUSINESS / <span>RISK MANAGEMENT</span>
+          </div>
+          <div class="page-title">Risk Management — Session 3</div>
+          <div class="page-meta">
+            Risk treatment, treatment options, Worksheet 10, and relative risk
+            scoring
+          </div>
+        </div>
+        <div class="header-pill">SESSION 3</div>
+      </div>
+
+      <!-- Intro -->
+      <div class="intro">
+        <strong>Session 3</strong> covers <strong>risk treatment</strong> — what
+        happens after risks have been identified. This includes treatment
+        options (Avoid, Reduce, Transfer, Accept, Ignore), using
+        <strong>Worksheet 10</strong> for threat scenarios, and calculating
+        <strong>relative risk scores</strong> using a quantitative matrix.
+      </div>
+
+      <!-- Section 1: Risk Treatment -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Risk Treatment</div>
+          <span class="section-num">01</span>
+          <div class="section-meta">TREATMENT PLAN</div>
+        </div>
+        <div class="treatment-box">
+          <div class="treatment-title">
+            Once Risks Have Been Identified We Then Need to Treat Them
+          </div>
+          <div class="treatment-desc">
+            The risk treatment plan documents how treatment options will be
+            implemented. It includes:
+          </div>
+          <div class="treatment-list">
+            <div class="treatment-item">
+              The reasons for selection of treatment options
+            </div>
+            <div class="treatment-item">Expected benefits to be gained</div>
+            <div class="treatment-item">
+              All stakeholders (those accountable for approving and implementing
+              the plan)
+            </div>
+            <div class="treatment-item">Proposed actions and resources</div>
+            <div class="treatment-item">
+              Performance measures and constraints
+            </div>
+            <div class="treatment-item">
+              Reporting and monitoring requirements, and timescales
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Risk Treatment Options -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Risk Treatment Options</div>
+          <span class="section-num">02</span>
+          <div class="section-meta">ORGANISATIONAL CHOICES</div>
+        </div>
+        <div class="options-wrap">
+          <div class="options-label">Organisational Choices</div>
+          <div class="options-grid">
+            <div class="option-card" style="--c: #ef4444">
+              <div class="option-text">Avoid</div>
+            </div>
+            <div class="option-card" style="--c: #3b82f6">
+              <div class="option-text">Reduce or Modify</div>
+            </div>
+            <div class="option-card" style="--c: #8b5cf6">
+              <div class="option-text">Transfer / Share</div>
+            </div>
+            <div class="option-card" style="--c: #10b981">
+              <div class="option-text">Accept or Retain</div>
+            </div>
+            <div class="option-card" style="--c: #94a3b8">
+              <div class="option-text">Ignore</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Octave Allegro Worksheet 10 -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">OCTAVE Allegro — Worksheet 10</div>
+          <span class="section-num">03</span>
+          <div class="section-meta">AREA OF CONCERN</div>
+        </div>
+        <div class="ws10-box">
+          <div class="ws10-header">
+            <div class="ws10-title">Worksheet 10</div>
+            <div class="ws10-badge">ONE PER AREA OF CONCERN</div>
+          </div>
+          <div class="ws10-subtitle">
+            Using one worksheet per "area of concern"
+          </div>
+          <div class="ws10-list">
+            <div class="ws10-item">Worksheet 10 is key to the process</div>
+            <div class="ws10-item">Captures threats and impacts</div>
+            <div class="ws10-item">
+              Mitigation plans and activities are highlighted
+            </div>
+            <div class="ws10-item">Built around threat scenarios</div>
+            <div class="ws10-item">
+              Risks are described and a relative score is calculated
+            </div>
+          </div>
+        </div>
+
+        <!-- Risk Calculations Table -->
+        <table class="calc-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Area of concern:</td>
+              <td>Threat scenario outline</td>
+            </tr>
+            <tr>
+              <td>Probability:</td>
+              <td>High (3), Medium (2), Low (1)</td>
+            </tr>
+            <tr>
+              <td>Severity:</td>
+              <td>Impact (worksheets 1...6) × Priority (worksheet 7)</td>
+            </tr>
+            <tr>
+              <td>Outcomes:</td>
+              <td>Disclosure, Destruction, Modification, Interruption</td>
+            </tr>
+            <tr>
+              <td>Possible Actions:</td>
+              <td>Accept, Defer, Mitigate, Transfer</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section 4: Relative Risk Score Matrix -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Relative Risk Score</div>
+          <span class="section-num">04</span>
+          <div class="section-meta">QUANTITATIVE ANALYSIS</div>
+        </div>
+        <div class="matrix-section">
+          <div class="matrix-title">Relative Risk Matrix</div>
+          <div class="matrix-subtitle">Quantitative Analysis: Worksheet 10</div>
+          <div class="matrix-container">
+            <div class="matrix-y-label">Probability</div>
+            <div class="matrix-grid">
+              <div class="matrix-header">
+                <div class="matrix-header-cell"></div>
+                <div class="matrix-header-cell">0 - 15</div>
+                <div class="matrix-header-cell">16 - 29</div>
+                <div class="matrix-header-cell">30 plus</div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-row-label">Low</div>
+                <div class="matrix-cell cell-green"></div>
+                <div class="matrix-cell cell-green"></div>
+                <div class="matrix-cell cell-yellow"></div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-row-label">Medium</div>
+                <div class="matrix-cell cell-green"></div>
+                <div class="matrix-cell cell-yellow"></div>
+                <div class="matrix-cell cell-orange"></div>
+              </div>
+              <div class="matrix-row">
+                <div class="matrix-row-label">High</div>
+                <div class="matrix-cell cell-yellow"></div>
+                <div class="matrix-cell cell-orange"></div>
+                <div class="matrix-cell cell-red"></div>
+              </div>
+              <div class="matrix-x-label">Risk Score</div>
+            </div>
+          </div>
+          <div class="matrix-legend">
+            <div class="legend-item">
+              <div class="legend-color cell-green"></div>
+              Low Risk
+            </div>
+            <div class="legend-item">
+              <div class="legend-color cell-yellow"></div>
+              Medium Risk
+            </div>
+            <div class="legend-item">
+              <div class="legend-color cell-orange"></div>
+              High Risk
+            </div>
+            <div class="legend-item">
+              <div class="legend-color cell-red"></div>
+              Critical Risk
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Summary -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Summary: Managing Risk</div>
+          <span class="section-num">05</span>
+          <div class="section-meta">KEY TAKEAWAYS</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-title">What We've Covered</div>
+          <div class="summary-list">
+            <div class="summary-item">Understanding of risk in PLUM</div>
+            <div class="summary-item">OCTAVE Allegro methodology</div>
+            <div class="summary-item">Looked at managing risks</div>
+            <div class="summary-sub">
+              <div class="summary-sub-item">
+                From Identification of risk appetite until treatment planning
+              </div>
+            </div>
+          </div>
+          <div class="summary-note">
+            OCTAVE Allegro is one methodology but there are many more.
+          </div>
+        </div>
+      </div>
+
+      <a href="../index.html" class="back-link">&#8592; Back to Index</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Network Fundamentals — Session 3</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--blue);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
+
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
+
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
+
+      /* Definition box */
+      .def-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .def-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .def-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .def-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .def-item::before {
+        content: "•";
+        color: var(--blue);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Key Components table */
+      .comp-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.74rem;
+        margin-bottom: 14px;
+      }
+      .comp-table th {
+        background: var(--teal);
+        color: #fff;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 10px 14px;
+        text-align: left;
+      }
+      .comp-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        line-height: 1.55;
+      }
+      .comp-table tr:nth-child(even) {
+        background: var(--surface);
+      }
+      .comp-table td:first-child {
+        font-weight: 700;
+        color: #fff;
+        background: var(--teal);
+        width: 200px;
+      }
+      .comp-table ul {
+        margin: 0;
+        padding-left: 16px;
+      }
+      .comp-table li {
+        margin-bottom: 4px;
+      }
+
+      /* Firewall features grid */
+      .fw-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .fw-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 16px 18px;
+      }
+      .fw-card-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .fw-card-icon {
+        font-size: 1rem;
+      }
+      .fw-card-desc {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-bottom: 8px;
+      }
+      .fw-card-note {
+        font-size: 0.72rem;
+        color: var(--teal);
+        font-style: italic;
+      }
+
+      /* Threats table */
+      .threat-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.74rem;
+        margin-bottom: 14px;
+      }
+      .threat-table th {
+        background: var(--red);
+        color: #fff;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 10px 14px;
+        text-align: left;
+      }
+      .threat-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        line-height: 1.55;
+      }
+      .threat-table tr:nth-child(even) {
+        background: var(--surface);
+      }
+      .threat-table td:first-child {
+        font-weight: 700;
+        color: #fff;
+        width: 180px;
+      }
+      .threat-table tr:nth-child(1) td:first-child {
+        background: #ef4444;
+      }
+      .threat-table tr:nth-child(2) td:first-child {
+        background: #f97316;
+      }
+      .threat-table tr:nth-child(3) td:first-child {
+        background: #eab308;
+      }
+      .threat-table tr:nth-child(4) td:first-child {
+        background: #8b5cf6;
+      }
+      .threat-table tr:nth-child(5) td:first-child {
+        background: #3b82f6;
+      }
+
+      /* Best practices table */
+      .bp-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.74rem;
+        margin-bottom: 14px;
+      }
+      .bp-table th {
+        background: var(--green);
+        color: #fff;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 10px 14px;
+        text-align: left;
+      }
+      .bp-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        line-height: 1.55;
+      }
+      .bp-table tr:nth-child(even) {
+        background: var(--surface);
+      }
+      .bp-table td:first-child {
+        font-weight: 600;
+        color: var(--text);
+        width: 220px;
+      }
+
+      /* CIA Triad */
+      .cia-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .cia-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 18px 16px;
+        text-align: center;
+      }
+      .cia-icon {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+      }
+      .cia-name {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .cia-desc {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* Summary box */
+      .summary-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+      .summary-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .summary-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .summary-item {
+        display: flex;
+        gap: 10px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .summary-item::before {
+        content: "✓";
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      /* Key points */
+      .key-list {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+      .key-item {
+        display: flex;
+        gap: 12px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .key-item:last-child {
+        border-bottom: none;
+      }
+      .key-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        min-width: 24px;
+        height: 24px;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .key-text strong {
+        color: var(--text);
+      }
+
+      /* Tip box */
+      .tip-box {
+        background: rgba(16, 185, 129, 0.08);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        border-left: 3px solid var(--green);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 14px;
+      }
+      .tip-icon {
+        font-size: 0.85rem;
+        margin-right: 8px;
+      }
+      .tip-title {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--green);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+      }
+      .tip-content {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        line-height: 1.65;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Header -->
+      <header class="page-header">
+        <div>
+          <div class="breadcrumb">
+            SECURITY BY DESIGN <span>→</span> NETWORKING
+          </div>
+          <h1 class="page-title">Network Fundamentals — Session 3</h1>
+          <p class="page-meta">
+            Network Security: Components, Firewalls, Threats & Best Practices
+          </p>
+        </div>
+        <span class="header-pill">FT-PA2-T01-S04</span>
+      </header>
+
+      <!-- Intro -->
+      <div class="intro">
+        <strong>Session Focus:</strong> Networking forms the backbone of
+        communication and data exchange. Security within networking focuses on
+        protecting these networks from various threats and ensuring the
+        <strong>integrity</strong>, <strong>confidentiality</strong>, and
+        <strong>availability</strong> of data. Understanding the relationship
+        between networking and cyber security is important when working in the
+        industry.
+      </div>
+
+      <!-- Section 1: CIA Triad -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <span class="section-title">Core Security Goals (CIA Triad)</span>
+          <span class="section-meta">FUNDAMENTALS</span>
+        </div>
+        <div class="cia-grid">
+          <div class="cia-card" style="--c: var(--blue)">
+            <div class="cia-icon">🔒</div>
+            <div class="cia-name">Confidentiality</div>
+            <div class="cia-desc">
+              Ensuring that data is only accessible to authorized users and
+              protected from unauthorized disclosure
+            </div>
+          </div>
+          <div class="cia-card" style="--c: var(--green)">
+            <div class="cia-icon">✓</div>
+            <div class="cia-name">Integrity</div>
+            <div class="cia-desc">
+              Ensuring that data remains accurate, complete, and unaltered
+              during storage and transmission
+            </div>
+          </div>
+          <div class="cia-card" style="--c: var(--orange)">
+            <div class="cia-icon">⚡</div>
+            <div class="cia-name">Availability</div>
+            <div class="cia-desc">
+              Ensuring that systems and data are accessible to authorized users
+              when needed
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Key Components -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <span class="section-title">Network Security Key Components</span>
+          <span class="section-meta">6 AREAS</span>
+        </div>
+        <table class="comp-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Network Architecture</td>
+              <td>
+                <ul>
+                  <li>Understanding how devices are connected</li>
+                  <li>LANs, WANs, etc.</li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>Network Devices</td>
+              <td>
+                <ul>
+                  <li>
+                    Routers, Switches, Firewalls, etc. play a crucial role in
+                    network security
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>IP Addressing & Subnetting</td>
+              <td>
+                <ul>
+                  <li>
+                    Proper IP addressing and subnetting help in managing and
+                    securing network traffic
+                  </li>
+                  <li>
+                    Subnetting can be used to isolate and protect sensitive
+                    segments of a network
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>Network Protocols</td>
+              <td>
+                <ul>
+                  <li>
+                    Understanding protocols like TCP/IP, HTTP/HTTPS, FTP, SSH,
+                    and DNS
+                  </li>
+                  <li>
+                    These protocols govern data exchange and communication rules
+                    within a network
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>Firewalls & IDS</td>
+              <td>
+                <ul>
+                  <li>
+                    Firewalls act as gatekeepers, controlling incoming and
+                    outgoing network traffic based on security rules
+                  </li>
+                  <li>
+                    Intrusion Detection Systems (IDS) monitor network traffic
+                    for suspicious activities and potential threats
+                  </li>
+                </ul>
+              </td>
+            </tr>
+            <tr>
+              <td>VPNs & Secure Communications</td>
+              <td>
+                <ul>
+                  <li>
+                    Virtual Private Networks (VPNs) encrypt data to ensure
+                    secure communication over public networks
+                  </li>
+                  <li>Play a key role in protecting data in transit</li>
+                </ul>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section 3: Importance of Firewalls -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <span class="section-title">Importance of Firewalls</span>
+          <span class="section-meta">6 FUNCTIONS</span>
+        </div>
+        <div class="fw-grid">
+          <div class="fw-card" style="--c: var(--blue)">
+            <div class="fw-card-title">
+              <span class="fw-card-icon">🚦</span>Traffic Control
+            </div>
+            <div class="fw-card-desc">
+              Firewalls control the flow of network traffic between different
+              zones.
+            </div>
+            <div class="fw-card-note">
+              Helps in managing and restricting the access of unauthorised
+              traffic to prevent malicious activities
+            </div>
+          </div>
+          <div class="fw-card" style="--c: var(--green)">
+            <div class="fw-card-title">
+              <span class="fw-card-icon">🛡️</span>Protection Against
+              Unauthorised Access
+            </div>
+            <div class="fw-card-desc">
+              By enforcing security rules, firewalls block unauthorised access
+              attempts to the network.
+            </div>
+            <div class="fw-card-note">
+              Protects sensitive data and network resources from unauthorized
+              users and potential intruders
+            </div>
+          </div>
+          <div class="fw-card" style="--c: var(--purple)">
+            <div class="fw-card-title">
+              <span class="fw-card-icon">🧩</span>Network Segmentation
+            </div>
+            <div class="fw-card-desc">
+              Firewalls can be used to segment different parts of a network.
+            </div>
+            <div class="fw-card-note">
+              Limits the spread of malware and restricts access within different
+              network segments, enhancing internal security
+            </div>
+          </div>
+          <div class="fw-card" style="--c: var(--orange)">
+            <div class="fw-card-title">
+              <span class="fw-card-icon">📊</span>Monitoring and Logging
+            </div>
+            <div class="fw-card-desc">
+              Firewalls can log traffic details, providing valuable data for
+              monitoring and analysis.
+            </div>
+            <div class="fw-card-note">
+              Helps in detecting and investigating suspicious activities,
+              enabling timely responses to security incidents
+            </div>
+          </div>
+          <div class="fw-card" style="--c: var(--teal)">
+            <div class="fw-card-title">
+              <span class="fw-card-icon">📋</span>Enforcing Security Policies
+            </div>
+            <div class="fw-card-desc">
+              Firewalls ensure that network traffic adheres to the
+              organization's security policies.
+            </div>
+            <div class="fw-card-note">
+              Maintains compliance with regulatory requirements and internal
+              security standards
+            </div>
+          </div>
+          <div class="fw-card" style="--c: var(--indigo)">
+            <div class="fw-card-title">
+              <span class="fw-card-icon">🔍</span>Deep Packet Inspection (DPI)
+            </div>
+            <div class="fw-card-desc">
+              Advanced firewalls can inspect the contents of packets beyond
+              basic header information.
+            </div>
+            <div class="fw-card-note">
+              Identifies and blocks complex threats like intrusions, data
+              exfiltration, and application-layer attacks
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Common Network Threats -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <span class="section-title">Common Network Threats and Attacks</span>
+          <span class="section-meta">5 THREATS</span>
+        </div>
+        <table class="threat-table">
+          <thead>
+            <tr>
+              <th>Threat Type</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Malware</td>
+              <td>
+                Malicious software designed to infiltrate and damage network
+                systems. Examples include <strong>viruses</strong>,
+                <strong>worms</strong>, and <strong>ransomware</strong>.
+              </td>
+            </tr>
+            <tr>
+              <td>Phishing</td>
+              <td>
+                Deceptive attempts to obtain sensitive information by
+                masquerading as trustworthy entities in electronic
+                communications.
+              </td>
+            </tr>
+            <tr>
+              <td>Denial of Service (DoS)</td>
+              <td>
+                Attempts to disrupt normal traffic to a network service by
+                overwhelming it with a flood of illegitimate requests.
+              </td>
+            </tr>
+            <tr>
+              <td>Man in the Middle (MitM)</td>
+              <td>
+                Eavesdropping attacks where the attacker intercepts and
+                potentially alters communication between two parties.
+              </td>
+            </tr>
+            <tr>
+              <td>SQL Injection</td>
+              <td>
+                Attacks that exploit vulnerabilities in a network's database
+                layer, allowing attackers to execute malicious SQL statements.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="tip-box">
+          <div class="tip-title">
+            <span class="tip-icon">⚠️</span> Security Note
+          </div>
+          <div class="tip-content">
+            These threats can compromise the CIA triad:
+            <strong>Malware</strong> affects integrity and availability,
+            <strong>Phishing</strong> targets confidentiality,
+            <strong>DoS</strong> disrupts availability,
+            <strong>MitM</strong> compromises confidentiality and integrity, and
+            <strong>SQL Injection</strong>
+            can breach all three.
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Best Practices -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <span class="section-title">Network Security Best Practices</span>
+          <span class="section-meta">5 CONTROLS</span>
+        </div>
+        <table class="bp-table">
+          <thead>
+            <tr>
+              <th>Control</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Regular Updates and Patching</td>
+              <td>
+                Keeping all network devices and software up-to-date to protect
+                against known vulnerabilities
+              </td>
+            </tr>
+            <tr>
+              <td>Strong Authentication</td>
+              <td>
+                Implementing strong passwords, multi-factor authentication
+                (MFA), and robust access control policies
+              </td>
+            </tr>
+            <tr>
+              <td>Network Segmentation</td>
+              <td>
+                Dividing a network into smaller, isolated segments to limit the
+                spread of potential threats
+              </td>
+            </tr>
+            <tr>
+              <td>Continuous Monitoring</td>
+              <td>
+                Using tools and techniques to continuously monitor network
+                traffic and detect anomalies
+              </td>
+            </tr>
+            <tr>
+              <td>Employee Training and Awareness</td>
+              <td>
+                Educating employees on cyber security best practices and
+                awareness to prevent social engineering attacks
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section 6: Session Summary -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <span class="section-title">Session Summary</span>
+          <span class="section-meta">KEY POINTS</span>
+        </div>
+        <div class="summary-box">
+          <div class="summary-title">Network Fundamentals Covered So Far:</div>
+          <div class="summary-list">
+            <div class="summary-item">Wireless & mobile technologies</div>
+            <div class="summary-item">
+              Introduction to virtualisation as a concept
+            </div>
+            <div class="summary-item">Common network attack types</div>
+            <div class="summary-item">
+              Network security components and firewalls
+            </div>
+            <div class="summary-item">Best practices for securing networks</div>
+          </div>
+        </div>
+
+        <div class="key-list" style="margin-top: 14px">
+          <div class="key-item">
+            <span class="key-num">1</span>
+            <span class="key-text"
+              ><strong>Network Security</strong> protects networks ensuring CIA:
+              Confidentiality, Integrity, Availability</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">2</span>
+            <span class="key-text"
+              ><strong>6 Key Components:</strong> Architecture, Devices,
+              IP/Subnetting, Protocols, Firewalls/IDS, VPNs</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">3</span>
+            <span class="key-text"
+              ><strong>Firewalls</strong> provide traffic control, access
+              protection, segmentation, logging, policy enforcement, and
+              DPI</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">4</span>
+            <span class="key-text"
+              ><strong>Common Threats:</strong> Malware, Phishing, DoS, MitM,
+              SQL Injection</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">5</span>
+            <span class="key-text"
+              ><strong>Best Practices:</strong> Patching, Strong Auth,
+              Segmentation, Monitoring, Training</span
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

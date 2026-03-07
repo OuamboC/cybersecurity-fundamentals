@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Risk Management — Session 2</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--teal);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(20, 184, 166, 0.1);
+        border: 1px solid rgba(20, 184, 166, 0.3);
+        color: var(--teal);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
+
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
+
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--teal);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
+
+      /* Octave Allegro overview */
+      .allegro-overview {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .allegro-title {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .allegro-points {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .allegro-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .allegro-point::before {
+        content: "•";
+        color: var(--teal);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .allegro-sub {
+        margin-left: 20px;
+        margin-top: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .allegro-sub-item {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .allegro-sub-item::before {
+        content: "›";
+        color: var(--teal);
+        font-weight: 700;
+      }
+
+      /* Phase roadmap */
+      .roadmap-wrap {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 14px;
+        overflow-x: auto;
+      }
+      .roadmap-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+        text-align: center;
+      }
+      .phases-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        min-width: 700px;
+      }
+      .phase-col {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .phase-header {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 8px 12px;
+        text-align: center;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .step-card {
+        background: var(--teal);
+        border-radius: 6px;
+        padding: 12px 14px;
+        color: #fff;
+      }
+      .step-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        font-weight: 700;
+        opacity: 0.9;
+        margin-bottom: 4px;
+      }
+      .step-title {
+        font-size: 0.76rem;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+      .step-ws {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        opacity: 0.8;
+        margin-top: 6px;
+      }
+
+      /* Worksheet cards */
+      .ws-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+      .ws-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--teal));
+        border-radius: 8px;
+        padding: 16px 18px;
+      }
+      .ws-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 10px;
+      }
+      .ws-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .ws-badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        padding: 3px 8px;
+        background: rgba(20, 184, 166, 0.1);
+        border: 1px solid rgba(20, 184, 166, 0.3);
+        color: var(--teal);
+        border-radius: 4px;
+      }
+      .ws-desc {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-bottom: 10px;
+      }
+      .ws-list {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .ws-item {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        line-height: 1.5;
+      }
+      .ws-item::before {
+        content: "•";
+        color: var(--teal);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Container types */
+      .container-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .container-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 14px 16px;
+        text-align: center;
+      }
+      .container-icon {
+        font-size: 1.4rem;
+        margin-bottom: 8px;
+      }
+      .container-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .container-desc {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+
+      /* Summary box */
+      .summary-box {
+        background: rgba(20, 184, 166, 0.04);
+        border: 1px solid rgba(20, 184, 166, 0.2);
+        border-left: 3px solid var(--teal);
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+      .summary-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .summary-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .summary-item {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        line-height: 1.6;
+      }
+      .summary-item::before {
+        content: "✓";
+        color: var(--green);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .summary-sub {
+        margin-left: 24px;
+        margin-top: 6px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .summary-sub-item {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .summary-sub-item::before {
+        content: "›";
+        color: var(--teal);
+        font-weight: 700;
+      }
+      .summary-next {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(20, 184, 166, 0.2);
+        font-size: 0.78rem;
+        color: var(--text);
+        font-weight: 600;
+      }
+      .summary-next span {
+        color: var(--teal);
+      }
+
+      /* Back link */
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        color: var(--text-dim);
+        text-decoration: none;
+        margin-top: 32px;
+        padding: 8px 0;
+        border-top: 1px solid var(--border);
+        width: 100%;
+      }
+      .back-link:hover {
+        color: var(--teal);
+      }
+
+      @media (max-width: 768px) {
+        .phases-grid {
+          grid-template-columns: 1fr 1fr;
+          min-width: auto;
+        }
+        .ws-grid {
+          grid-template-columns: 1fr;
+        }
+        .container-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Header -->
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">
+            UNDERSTANDING BUSINESS / <span>RISK MANAGEMENT</span>
+          </div>
+          <div class="page-title">Risk Management — Session 2</div>
+          <div class="page-meta">
+            OCTAVE Allegro methodology, worksheets, and information asset
+            containers
+          </div>
+        </div>
+        <div class="header-pill">SESSION 2</div>
+      </div>
+
+      <!-- Intro -->
+      <div class="intro">
+        <strong>Session 2</strong> focuses on the
+        <strong>OCTAVE Allegro</strong> risk assessment methodology — a
+        structured approach with 4 phases and 8 steps. This session covers
+        identifying information assets and their containers using worksheets 7,
+        8, 9a, 9b, and 9c.
+      </div>
+
+      <!-- Section 1: Octave Allegro Recap -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Recap: OCTAVE Allegro</div>
+          <span class="section-num">01</span>
+          <div class="section-meta">METHODOLOGY</div>
+        </div>
+        <div class="allegro-overview">
+          <div class="allegro-title">
+            A Methodology on Conducting Risk Assessments
+          </div>
+          <div class="allegro-points">
+            <div class="allegro-point">4 distinct phases with 8 steps</div>
+            <div class="allegro-sub">
+              <div class="allegro-sub-item">
+                Establish drivers and developing risk criteria
+              </div>
+              <div class="allegro-sub-item">Understanding the assets</div>
+              <div class="allegro-sub-item">Identify and document threats</div>
+              <div class="allegro-sub-item">Mitigate the risks</div>
+            </div>
+            <div class="allegro-point">
+              All output is captured on a series of worksheets
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Octave Allegro Roadmap -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">OCTAVE Allegro Roadmap</div>
+          <span class="section-num">02</span>
+          <div class="section-meta">8 STEPS IN 4 PHASES</div>
+        </div>
+        <div class="roadmap-wrap">
+          <div class="roadmap-label">8 steps in 4 phases</div>
+          <div class="phases-grid">
+            <!-- Phase 1 -->
+            <div class="phase-col">
+              <div class="phase-header">Phase 1</div>
+              <div class="step-card">
+                <div class="step-num">Step 1:</div>
+                <div class="step-title">
+                  Establish Risk Measurement Criteria
+                </div>
+                <div class="step-ws">(Worksheet 1-7)</div>
+              </div>
+            </div>
+            <!-- Phase 2 -->
+            <div class="phase-col">
+              <div class="phase-header">Phase 2</div>
+              <div class="step-card">
+                <div class="step-num">Step 2:</div>
+                <div class="step-title">Develop Information Asset Profile</div>
+              </div>
+              <div class="step-card">
+                <div class="step-num">Step 3:</div>
+                <div class="step-title">
+                  Identify Information Asset Containers
+                </div>
+                <div class="step-ws">(Worksheet 8, 9a, 9b, 9c)</div>
+              </div>
+            </div>
+            <!-- Phase 3 -->
+            <div class="phase-col">
+              <div class="phase-header">Phase 3</div>
+              <div class="step-card">
+                <div class="step-num">Step 4:</div>
+                <div class="step-title">Identify Areas of Concern</div>
+              </div>
+              <div class="step-card">
+                <div class="step-num">Step 5:</div>
+                <div class="step-title">Identify Threat Scenarios</div>
+                <div class="step-ws">
+                  (Worksheet 10; Threat Scenario Questionnaire 1, 2 &amp; 3)
+                </div>
+              </div>
+              <div class="step-card">
+                <div class="step-num">Step 6:</div>
+                <div class="step-title">Identify Risks</div>
+              </div>
+            </div>
+            <!-- Phase 4 -->
+            <div class="phase-col">
+              <div class="phase-header">Phase 4</div>
+              <div class="step-card">
+                <div class="step-num">Step 7:</div>
+                <div class="step-title">Analyse Risks</div>
+              </div>
+              <div class="step-card">
+                <div class="step-num">Step 8:</div>
+                <div class="step-title">Select Mitigation Approach</div>
+                <div class="step-ws">
+                  (Worksheet 10: Information Asset Risks)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Worksheets -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Worksheets for Asset Identification</div>
+          <span class="section-num">03</span>
+          <div class="section-meta">WORKSHEETS 7-9</div>
+        </div>
+        <div class="ws-grid">
+          <div class="ws-card" style="--c: #f59e0b">
+            <div class="ws-header">
+              <div class="ws-title">Worksheet 7</div>
+              <div class="ws-badge">PRIORITISING</div>
+            </div>
+            <div class="ws-desc">
+              Worksheet 7 is for prioritising impact areas
+            </div>
+            <div class="ws-list">
+              <div class="ws-item">
+                Used to build out a risk assessment for PLUM
+              </div>
+              <div class="ws-item">
+                Prioritise the impact areas in relation to PLUM
+              </div>
+              <div class="ws-item">
+                Rationalise your choices and make sure it aligns with the
+                Mission for PLUM
+              </div>
+            </div>
+          </div>
+          <div class="ws-card" style="--c: #3b82f6">
+            <div class="ws-header">
+              <div class="ws-title">Worksheet 8</div>
+              <div class="ws-badge">INFORMATION ASSETS</div>
+            </div>
+            <div class="ws-desc">
+              Worksheet 8 is to identify information assets
+            </div>
+            <div class="ws-list">
+              <div class="ws-item">
+                Something of high value to a company (consider CIA) and
+                criticality
+              </div>
+              <div class="ws-item">
+                Data such as IP, customer information, etc. stored physical or
+                electronically
+              </div>
+              <div class="ws-item">
+                Worksheet 8 helps to build a description (p.34 onwards)
+              </div>
+              <div class="ws-item">
+                Businesses encourage to document the rationale for selecting
+                assets
+              </div>
+            </div>
+          </div>
+          <div class="ws-card" style="--c: #14b8a6; grid-column: 1/-1">
+            <div class="ws-header">
+              <div class="ws-title">Worksheets 9a, 9b and 9c</div>
+              <div class="ws-badge">ASSET CONTAINERS</div>
+            </div>
+            <div class="ws-desc">
+              Worksheets 9a, 9b and 9c are used to identify information asset
+              containers
+            </div>
+            <div class="ws-list">
+              <div class="ws-item">
+                Identify asset containers for each information asset within PLUM
+              </div>
+              <div class="ws-item">Complete worksheets 9a, 9b and 9c</div>
+              <div class="ws-item">
+                Technical (internal), physical (paper copies) and people (CISO,
+                office) containers
+              </div>
+              <div class="ws-item">
+                There is an example in the Appendix of the pre-work document
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Information Asset Containers -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Information Asset Container Types</div>
+          <span class="section-num">04</span>
+          <div class="section-meta">3 TYPES</div>
+        </div>
+        <div class="container-grid">
+          <div class="container-card" style="--c: #3b82f6">
+            <div class="container-icon">💾</div>
+            <div class="container-title">Technical</div>
+            <div class="container-desc">
+              Database, H/W under direct control or managed outside the
+              organisation
+            </div>
+          </div>
+          <div class="container-card" style="--c: #f59e0b">
+            <div class="container-icon">📄</div>
+            <div class="container-title">Physical</div>
+            <div class="container-desc">
+              Paper records stored inside or outside the organisation
+            </div>
+          </div>
+          <div class="container-card" style="--c: #8b5cf6">
+            <div class="container-icon">👥</div>
+            <div class="container-title">People</div>
+            <div class="container-desc">
+              Internal or external people (e.g. who access it) with detailed
+              information asset knowledge
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Summary -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Summary: Risk So Far</div>
+          <span class="section-num">05</span>
+          <div class="section-meta">KEY TAKEAWAYS</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-title">What We've Covered</div>
+          <div class="summary-list">
+            <div class="summary-item">Understanding of risk in PLUM</div>
+            <div class="summary-item">OCTAVE Allegro methodology</div>
+            <div class="summary-sub">
+              <div class="summary-sub-item">Determined Risk appetite</div>
+              <div class="summary-sub-item">
+                Identified priorities and impact areas
+              </div>
+              <div class="summary-sub-item">
+                Key information asset and asset containers
+              </div>
+            </div>
+          </div>
+          <div class="summary-next">
+            Next: <span>Looking at threat scenarios and risk treatment</span>
+          </div>
+        </div>
+      </div>
+
+      <a href="../index.html" class="back-link">&#8592; Back to Index</a>
+    </div>
+  </body>
+</html>

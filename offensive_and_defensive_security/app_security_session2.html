@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Application Security — Session 2</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--blue);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
+
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
+
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
+
+      /* Info box */
+      .info-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .info-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .info-icon {
+        font-size: 1.1rem;
+      }
+      .info-content {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin-bottom: 12px;
+      }
+      .info-points {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .info-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .info-point::before {
+        content: "→";
+        color: var(--blue);
+        font-weight: 700;
+      }
+
+      /* Security activities grid */
+      .security-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .security-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--teal));
+        border-radius: 8px;
+        padding: 14px 10px;
+        text-align: center;
+      }
+      .security-phase {
+        font-size: 0.68rem;
+        font-weight: 700;
+        color: var(--c, var(--teal));
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+      }
+      .security-activity {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      /* Testing types grid */
+      .test-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .test-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 18px 16px;
+        text-align: center;
+      }
+      .test-abbr {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--c, var(--blue));
+        margin-bottom: 8px;
+      }
+      .test-name {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .test-desc {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      /* Pen testing types */
+      .pentest-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .pentest-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--purple));
+        border-radius: 8px;
+        padding: 16px 14px;
+      }
+      .pentest-icon {
+        font-size: 1.6rem;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+      .pentest-name {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 4px;
+        text-align: center;
+      }
+      .pentest-alt {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        color: var(--c, var(--purple));
+        margin-bottom: 8px;
+        text-align: center;
+      }
+      .pentest-desc {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      /* Warning box */
+      .warn-box {
+        background: rgba(239, 68, 68, 0.08);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        border-left: 3px solid var(--red);
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin-bottom: 14px;
+      }
+      .warn-title {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--red);
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .warn-content {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* Highlight box */
+      .highlight-box {
+        background: rgba(20, 184, 166, 0.1);
+        border: 1px solid rgba(20, 184, 166, 0.3);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 14px;
+      }
+      .highlight-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--teal);
+        margin-bottom: 8px;
+      }
+      .highlight-content {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+      }
+
+      /* Compare grid */
+      .compare-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .compare-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--green));
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+      .compare-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .compare-icon {
+        font-size: 1.2rem;
+      }
+      .compare-points {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .compare-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .compare-point::before {
+        content: "•";
+        color: var(--green);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Summary box */
+      .summary-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+      .summary-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .summary-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .summary-item {
+        display: flex;
+        gap: 10px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .summary-item::before {
+        content: "✓";
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      /* Key points */
+      .key-list {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-top: 14px;
+      }
+      .key-item {
+        display: flex;
+        gap: 12px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .key-item:last-child {
+        border-bottom: none;
+      }
+      .key-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        min-width: 24px;
+        height: 24px;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .key-text strong {
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- HEADER -->
+      <header class="page-header">
+        <div>
+          <div class="breadcrumb">
+            AREA 03 · OFFENSIVE &amp; DEFENSIVE SECURITY ·
+            <span>Session 02</span>
+          </div>
+          <h1 class="page-title">
+            Application Security — Secure Development &amp; Testing
+          </h1>
+          <p class="page-meta">
+            SSDLC in practice, SAST/DAST/IAST, Configuration Management &amp;
+            Penetration Testing
+          </p>
+        </div>
+        <div class="header-pill">MINI LECTURE</div>
+      </header>
+
+      <!-- INTRO -->
+      <div class="intro">
+        This session dives deeper into the
+        <strong>Secure Software Development Lifecycle (SSDLC)</strong>, covering
+        secure coding practices, application security testing methods,
+        configuration management, and the role of
+        <strong>vulnerability management</strong> and
+        <strong>penetration testing</strong> in maintaining application
+        security.
+      </div>
+
+      <!-- 01: SECURE APPLICATION LIFECYCLE RECAP -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2 class="section-title">The Secure Application Lifecycle</h2>
+          <span class="section-meta">SSDLC RECAP</span>
+        </div>
+
+        <div class="info-box" style="--c: var(--teal)">
+          <div class="info-title">
+            <span class="info-icon">🔄</span>Security at Every Phase
+          </div>
+          <div class="info-content">
+            The SSDLC places <strong>Security at the centre</strong> of every
+            phase. Each stage has specific security activities that must be
+            performed.
+          </div>
+        </div>
+
+        <div class="security-grid">
+          <div class="security-card" style="--c: var(--blue)">
+            <div class="security-phase">Requirements</div>
+            <div class="security-activity">
+              Threat modelling &amp; architectural principles
+            </div>
+          </div>
+          <div class="security-card" style="--c: var(--purple)">
+            <div class="security-phase">Development</div>
+            <div class="security-activity">
+              Secure development training &amp; code inspection
+            </div>
+          </div>
+          <div class="security-card" style="--c: var(--amber)">
+            <div class="security-phase">Testing</div>
+            <div class="security-activity">
+              QA, data contracts &amp; application testing
+            </div>
+          </div>
+          <div class="security-card" style="--c: var(--green)">
+            <div class="security-phase">Deployment</div>
+            <div class="security-activity">Configuration management</div>
+          </div>
+          <div class="security-card" style="--c: var(--orange)">
+            <div class="security-phase">Maintenance</div>
+            <div class="security-activity">
+              Penetration testing &amp; vulnerability management
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02: SECURE DEVELOPMENT -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title">Secure Development</h2>
+          <span class="section-meta">CODING PRACTICES</span>
+        </div>
+
+        <div class="info-box" style="--c: var(--purple)">
+          <div class="info-title">
+            <span class="info-icon">💻</span>Good &amp; Bad Coding Practices
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              There are <strong>known good and bad practices</strong> in coding
+            </div>
+            <div class="info-point">
+              The vast majority of software vulnerabilities are due to
+              <strong>not applying good coding practices</strong>
+            </div>
+            <div class="info-point">
+              Training and code inspection (also known as
+              <strong>static inspection</strong>) tools help to mitigate these
+            </div>
+          </div>
+        </div>
+
+        <div class="warn-box">
+          <div class="warn-title">⚠️ Root Cause of Vulnerabilities</div>
+          <div class="warn-content">
+            Most security vulnerabilities stem from developers not following
+            secure coding practices. This includes input validation failures,
+            improper error handling, hardcoded credentials, and insecure data
+            storage.
+          </div>
+        </div>
+
+        <div class="highlight-box">
+          <div class="highlight-title">Mitigation Strategies</div>
+          <div class="highlight-content">
+            <strong>Developer training</strong> ensures teams understand secure
+            coding principles.
+            <strong>Code inspection tools</strong> automatically scan source
+            code to identify potential vulnerabilities before deployment.
+          </div>
+        </div>
+      </section>
+
+      <!-- 03: DATA CONTRACTS, QA AND APPLICATION TESTING -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2 class="section-title">
+            Data Contracts, QA and Application Testing
+          </h2>
+          <span class="section-meta">SAST / DAST / IAST</span>
+        </div>
+
+        <div class="info-box" style="--c: var(--blue)">
+          <div class="info-title">
+            <span class="info-icon">📋</span>Data Contracts
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              Strictly defining <strong>accepted inputs</strong> and
+              <strong>agreed outputs</strong> for components of a system
+            </div>
+            <div class="info-point">
+              Helps prevent <strong>injection vulnerabilities</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box" style="--c: var(--amber)">
+          <div class="info-title">
+            <span class="info-icon">📦</span>Software Composition Analysis (SCA)
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              Focuses on managing <strong>third party libraries</strong>
+            </div>
+            <div class="info-point">
+              Identifying software vulnerabilities these might introduce
+            </div>
+            <div class="info-point">Critical for supply chain security</div>
+          </div>
+        </div>
+
+        <h3
+          style="
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            margin: 20px 0 12px 0;
+          "
+        >
+          Application Security Testing Types
+        </h3>
+        <div class="test-grid">
+          <div class="test-card" style="--c: var(--blue)">
+            <div class="test-abbr">SAST</div>
+            <div class="test-name">Static Application Security Testing</div>
+            <div class="test-desc">
+              Tests <strong>without executing</strong> any code. Analyses source
+              code, bytecode, or binary.
+            </div>
+          </div>
+          <div class="test-card" style="--c: var(--green)">
+            <div class="test-abbr">DAST</div>
+            <div class="test-name">Dynamic Application Security Testing</div>
+            <div class="test-desc">
+              Tests <strong>by executing</strong> the code. Simulates attacks on
+              running applications.
+            </div>
+          </div>
+          <div class="test-card" style="--c: var(--purple)">
+            <div class="test-abbr">IAST</div>
+            <div class="test-name">
+              Interactive Application Security Testing
+            </div>
+            <div class="test-desc">
+              <strong>Combines elements</strong> of both SAST and DAST for
+              comprehensive testing.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04: CONFIGURATION MANAGEMENT -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2 class="section-title">Configuration Management</h2>
+          <span class="section-meta">DEPLOYMENT SECURITY</span>
+        </div>
+
+        <div class="info-box" style="--c: var(--green)">
+          <div class="info-title">
+            <span class="info-icon">⚙️</span>Automated Configuration
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              Deployment with tools <strong>prevents human errors</strong> and
+              <strong>configuration drift</strong>
+            </div>
+            <div class="info-point">
+              If configuration is <strong>standardised and automated</strong>,
+              it is easier to detect and prevent misconfigurations
+            </div>
+            <div class="info-point">
+              Ensures consistency across environments (dev, staging, production)
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card" style="--c: var(--red)">
+            <div class="compare-title">
+              <span class="compare-icon">❌</span>Manual Configuration
+            </div>
+            <div class="compare-points">
+              <div class="compare-point">Prone to human error</div>
+              <div class="compare-point">Inconsistent between environments</div>
+              <div class="compare-point">Hard to audit and track changes</div>
+              <div class="compare-point">Configuration drift over time</div>
+            </div>
+          </div>
+          <div class="compare-card" style="--c: var(--green)">
+            <div class="compare-title">
+              <span class="compare-icon">✓</span>Automated Configuration
+            </div>
+            <div class="compare-points">
+              <div class="compare-point">Reproducible deployments</div>
+              <div class="compare-point">Version controlled</div>
+              <div class="compare-point">Easy to audit</div>
+              <div class="compare-point">Detects drift automatically</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05: VULNERABILITY MANAGEMENT AND PENTESTING -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <h2 class="section-title">Vulnerability Management and PenTesting</h2>
+          <span class="section-meta">MAINTENANCE PHASE</span>
+        </div>
+
+        <div class="info-box" style="--c: var(--orange)">
+          <div class="info-title">
+            <span class="info-icon">🔍</span>Finding and Fixing Weaknesses
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              Penetration testing and vulnerability management involve
+              <strong>finding and fixing weaknesses</strong> in deployed systems
+            </div>
+            <div class="info-point">
+              <strong>Vulnerability scanners</strong> detect known and expected
+              vulnerabilities
+            </div>
+            <div class="info-point">
+              <strong>Penetration tests</strong> may detect and test less known
+              vulnerabilities depending on resources
+            </div>
+          </div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="compare-card" style="--c: var(--amber)">
+            <div class="compare-title">
+              <span class="compare-icon">🔎</span>Vulnerability Scanning
+            </div>
+            <div class="compare-points">
+              <div class="compare-point">Automated tools</div>
+              <div class="compare-point">Detects known vulnerabilities</div>
+              <div class="compare-point">Can run frequently</div>
+              <div class="compare-point">Lower cost, broader coverage</div>
+            </div>
+          </div>
+          <div class="compare-card" style="--c: var(--purple)">
+            <div class="compare-title">
+              <span class="compare-icon">🎯</span>Penetration Testing
+            </div>
+            <div class="compare-points">
+              <div class="compare-point">Manual human testing</div>
+              <div class="compare-point">Finds unknown vulnerabilities</div>
+              <div class="compare-point">Simulates real attacks</div>
+              <div class="compare-point">Higher cost, deeper analysis</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06: PENETRATION TESTING TYPES -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <h2 class="section-title">Penetration Testing Types</h2>
+          <span class="section-meta">KNOWLEDGE LEVELS</span>
+        </div>
+
+        <div class="pentest-grid">
+          <div class="pentest-card" style="--c: #0f172a">
+            <div class="pentest-icon">⬛</div>
+            <div class="pentest-name">Zero Knowledge</div>
+            <div class="pentest-alt">BLACK BOX</div>
+            <div class="pentest-desc">
+              No information provided on the system to be tested
+            </div>
+          </div>
+          <div class="pentest-card" style="--c: #64748b">
+            <div class="pentest-icon">🔲</div>
+            <div class="pentest-name">Some Knowledge</div>
+            <div class="pentest-alt">GREY BOX</div>
+            <div class="pentest-desc">Some information provided</div>
+          </div>
+          <div
+            class="pentest-card"
+            style="--c: #f8fafc; border-color: var(--border)"
+          >
+            <div class="pentest-icon">⬜</div>
+            <div class="pentest-name">Full Knowledge</div>
+            <div class="pentest-alt" style="color: var(--text-dim)">
+              WHITE BOX
+            </div>
+            <div class="pentest-desc">Full documentation provided</div>
+          </div>
+          <div class="pentest-card" style="--c: var(--red)">
+            <div class="pentest-icon">🔴</div>
+            <div class="pentest-name">Red Teaming</div>
+            <div class="pentest-alt">ADVERSARY SIMULATION</div>
+            <div class="pentest-desc">
+              More advanced exercises involving genuine attack attempts
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box" style="--c: var(--indigo)">
+          <div class="info-title">
+            <span class="info-icon">📊</span>Choosing the Right Approach
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              <strong>Black box</strong> — Tests external attacker perspective,
+              most realistic
+            </div>
+            <div class="info-point">
+              <strong>Grey box</strong> — Balances realism with efficiency
+            </div>
+            <div class="info-point">
+              <strong>White box</strong> — Most thorough, finds issues faster
+            </div>
+            <div class="info-point">
+              <strong>Red team</strong> — Tests people, processes, and
+              technology together
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07: SUMMARY -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <h2 class="section-title">Session Summary</h2>
+          <span class="section-meta">KEY TAKEAWAYS</span>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-title">Key Concepts Covered</div>
+          <div class="summary-list">
+            <div class="summary-item">
+              Secure development ensures security is a consideration from the
+              <strong>very beginning</strong> of the lifecycle
+            </div>
+            <div class="summary-item">
+              It is important to define how and which methods of
+              <strong>security testing</strong> will be carried out throughout
+              development
+            </div>
+            <div class="summary-item">
+              Consider
+              <strong>pen testing and vulnerability scanning</strong> for
+              deployed systems
+            </div>
+            <div class="summary-item">
+              SAST tests without execution; DAST tests during execution; IAST
+              combines both
+            </div>
+            <div class="summary-item">
+              Configuration management prevents drift and misconfigurations
+            </div>
+          </div>
+        </div>
+
+        <div class="key-list">
+          <div class="key-item">
+            <span class="key-num">1</span>
+            <span class="key-text"
+              ><strong>Secure Development</strong> — Training &amp; static code
+              inspection mitigate bad coding practices</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">2</span>
+            <span class="key-text"
+              ><strong>SAST/DAST/IAST</strong> — Static (source), Dynamic
+              (running), Interactive (combined) security testing</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">3</span>
+            <span class="key-text"
+              ><strong>Configuration Management</strong> — Automated deployment
+              prevents errors and drift</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">4</span>
+            <span class="key-text"
+              ><strong>Penetration Testing</strong> — Black/Grey/White box
+              levels + Red teaming for advanced exercises</span
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

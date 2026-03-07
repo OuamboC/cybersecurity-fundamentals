@@ -1,0 +1,1416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Operating Systems — Session 2</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--blue);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
+
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
+
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
+
+      /* Info box */
+      .info-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .info-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .info-icon {
+        font-size: 1.1rem;
+      }
+      .info-content {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin-bottom: 12px;
+      }
+      .info-points {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .info-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .info-point::before {
+        content: "→";
+        color: var(--blue);
+        font-weight: 700;
+      }
+
+      /* Users grid */
+      .user-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .user-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 18px 16px;
+        text-align: center;
+      }
+      .user-icon {
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+      }
+      .user-name {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .user-desc {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* Code terminal box */
+      .terminal-box {
+        background: #1e293b;
+        border-radius: 8px;
+        overflow: hidden;
+        margin-bottom: 14px;
+      }
+      .terminal-header {
+        background: #0f172a;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .terminal-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+      }
+      .terminal-dot.red {
+        background: #ef4444;
+      }
+      .terminal-dot.yellow {
+        background: #eab308;
+      }
+      .terminal-dot.green {
+        background: #22c55e;
+      }
+      .terminal-title {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: #94a3b8;
+        margin-left: auto;
+      }
+      .terminal-content {
+        padding: 16px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        color: #22d3ee;
+        line-height: 1.8;
+        overflow-x: auto;
+      }
+      .terminal-content .prompt {
+        color: #f97316;
+      }
+      .terminal-content .comment {
+        color: #64748b;
+      }
+      .terminal-content .perm-d {
+        color: #22c55e;
+      }
+      .terminal-content .perm-r {
+        color: #3b82f6;
+      }
+      .terminal-content .perm-w {
+        color: #f97316;
+      }
+      .terminal-content .perm-x {
+        color: #ef4444;
+      }
+
+      /* Permission breakdown */
+      .perm-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .perm-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px 12px;
+        text-align: center;
+      }
+      .perm-letter {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .perm-card.d .perm-letter {
+        color: var(--green);
+      }
+      .perm-card.r .perm-letter {
+        color: var(--blue);
+      }
+      .perm-card.w .perm-letter {
+        color: var(--orange);
+      }
+      .perm-card.x .perm-letter {
+        color: var(--red);
+      }
+      .perm-name {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .perm-desc {
+        font-size: 0.68rem;
+        color: var(--text-muted);
+      }
+
+      /* File path boxes */
+      .file-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--amber));
+        border-radius: 8px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+      }
+      .file-path {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .file-icon {
+        font-size: 1rem;
+      }
+      .file-points {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .file-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .file-point::before {
+        content: "•";
+        color: var(--amber);
+        font-weight: 700;
+      }
+
+      /* Compare grid */
+      .compare-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .compare-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 18px 16px;
+      }
+      .compare-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .compare-icon {
+        font-size: 1.2rem;
+      }
+      .compare-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .compare-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .compare-item::before {
+        content: "•";
+        color: var(--teal);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Comparison table */
+      .compare-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 14px;
+        font-size: 0.76rem;
+      }
+      .compare-table th {
+        background: var(--teal);
+        color: #fff;
+        font-weight: 600;
+        padding: 12px 14px;
+        text-align: left;
+      }
+      .compare-table td {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border);
+        color: var(--text-muted);
+      }
+      .compare-table tr:nth-child(even) td {
+        background: var(--surface);
+      }
+      .compare-table tr:hover td {
+        background: rgba(20, 184, 166, 0.08);
+      }
+
+      /* SID breakdown */
+      .sid-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .sid-example {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.85rem;
+        color: var(--text);
+        background: #f97316;
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 6px;
+        margin-bottom: 14px;
+        text-align: center;
+      }
+      .sid-parts {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .sid-part {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+      }
+      .sid-code {
+        font-family: "JetBrains Mono", monospace;
+        background: var(--surface2);
+        padding: 4px 10px;
+        border-radius: 4px;
+        color: var(--text);
+        min-width: 180px;
+        white-space: nowrap;
+      }
+
+      /* RID grid */
+      .rid-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .rid-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px 12px;
+        text-align: center;
+      }
+      .rid-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--blue);
+        margin-bottom: 6px;
+      }
+      .rid-name {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      /* Permission sets */
+      .perm-sets {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .perm-set {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--purple));
+        border-radius: 8px;
+        padding: 14px 10px;
+        text-align: center;
+      }
+      .perm-set-name {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      /* Hardening/patching boxes */
+      .hardening-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .hardening-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--green));
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+      .hardening-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .hardening-icon {
+        font-size: 1.1rem;
+      }
+      .hardening-points {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .hardening-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .hardening-point::before {
+        content: "•";
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      /* Considerations grid */
+      .consider-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .consider-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--indigo));
+        border-radius: 8px;
+        padding: 16px 14px;
+        text-align: center;
+      }
+      .consider-icon {
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+      }
+      .consider-name {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      /* Documentation list */
+      .doc-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .doc-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--purple));
+        border-radius: 8px;
+        padding: 14px 16px;
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .doc-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.75rem;
+        min-width: 28px;
+        height: 28px;
+        background: var(--purple);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .doc-content {
+        flex: 1;
+      }
+      .doc-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      /* Summary box */
+      .summary-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+      .summary-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .summary-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .summary-item {
+        display: flex;
+        gap: 10px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .summary-item::before {
+        content: "✓";
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      /* Key points */
+      .key-list {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-top: 14px;
+      }
+      .key-item {
+        display: flex;
+        gap: 12px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .key-item:last-child {
+        border-bottom: none;
+      }
+      .key-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        min-width: 24px;
+        height: 24px;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .key-text strong {
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- HEADER -->
+      <header class="page-header">
+        <div>
+          <div class="breadcrumb">
+            AREA 02 · SECURITY BY DESIGN · <span>Session 02</span>
+          </div>
+          <h1 class="page-title">
+            Operating Systems — Linux, Windows &amp; Hardening
+          </h1>
+          <p class="page-meta">
+            File permissions, system security, patching &amp; documentation
+          </p>
+        </div>
+        <div class="header-pill">MINI LECTURE</div>
+      </header>
+
+      <!-- INTRO -->
+      <div class="intro">
+        This session explores
+        <strong>Linux and Windows operating systems</strong> from a security
+        perspective, covering user types, file permissions, security
+        identifiers, and comparing the two platforms. We also examine
+        <strong>system hardening</strong>, <strong>patch management</strong>,
+        and essential security documentation practices.
+      </div>
+
+      <!-- 01: INTRO TO LINUX -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2 class="section-title">Introduction to Linux</h2>
+          <span class="section-meta">DISTRIBUTIONS &amp; USERS</span>
+        </div>
+
+        <div class="info-box" style="--c: var(--orange)">
+          <div class="info-title">
+            <span class="info-icon">🐧</span>Linux Overview
+          </div>
+          <div class="info-content">
+            Linux is a family of open-source Unix-like operating systems.
+            Thousands of different distributions are available, built on a few
+            common root distributions.
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              <strong>Debian/Ubuntu</strong> — Popular for servers and desktops
+            </div>
+            <div class="info-point">
+              <strong>RHEL/Fedora</strong> — Red Hat Enterprise Linux for
+              enterprise environments
+            </div>
+            <div class="info-point">
+              Everything is treated as a <strong>file</strong>, even hardware
+            </div>
+            <div class="info-point">
+              Key locations: <code>/etc</code>, <code>/dev</code>,
+              <code>/proc</code>, <code>/sbin</code>
+            </div>
+          </div>
+        </div>
+
+        <div class="user-grid">
+          <div class="user-card" style="--c: var(--red)">
+            <div class="user-icon">👑</div>
+            <div class="user-name">Root Users</div>
+            <div class="user-desc">
+              Superuser with complete system access. UID = 0
+            </div>
+          </div>
+          <div class="user-card" style="--c: var(--blue)">
+            <div class="user-icon">👤</div>
+            <div class="user-name">Regular Users</div>
+            <div class="user-desc">
+              Standard accounts with limited privileges
+            </div>
+          </div>
+          <div class="user-card" style="--c: var(--purple)">
+            <div class="user-icon">⚙️</div>
+            <div class="user-name">Service Accounts</div>
+            <div class="user-desc">System accounts for running services</div>
+          </div>
+        </div>
+
+        <div class="info-box" style="--c: var(--teal)">
+          <div class="info-title">
+            <span class="info-icon">🔢</span>User &amp; Group Identification
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              Each file has an <strong>owner</strong> and a
+              <strong>group</strong>
+            </div>
+            <div class="info-point">
+              Users identified by numeric <strong>User ID (UID)</strong>
+            </div>
+            <div class="info-point">
+              Groups identified by numeric <strong>Group ID (GID)</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02: LINUX FILE PERMISSIONS -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title">Linux File Permissions</h2>
+          <span class="section-meta">ls -l OUTPUT</span>
+        </div>
+
+        <div class="terminal-box">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">bash — ls -l</span>
+          </div>
+          <div class="terminal-content">
+            <span class="prompt">$</span> ls -l<br />
+            <span class="comment"
+              ># Format: [type][owner][group][other] links owner group size date
+              name</span
+            ><br />
+            <span class="perm-d">d</span><span class="perm-r">r</span
+            ><span class="perm-w">w</span><span class="perm-x">x</span
+            ><span class="perm-r">r</span>-<span class="perm-x">x</span
+            ><span class="perm-r">r</span>-<span class="perm-x">x</span> 2 root
+            root 4096 Mar 25 16:03 boot<br />
+            <span class="perm-d">d</span><span class="perm-r">r</span
+            ><span class="perm-w">w</span><span class="perm-x">x</span
+            ><span class="perm-r">r</span>-<span class="perm-x">x</span
+            ><span class="perm-r">r</span>-- 18 root root 3340 Apr 7 20:05
+            dev<br />
+            <span class="perm-d">d</span><span class="perm-r">r</span
+            ><span class="perm-w">w</span><span class="perm-x">x</span
+            ><span class="perm-r">r</span>-<span class="perm-x">x</span
+            ><span class="perm-r">r</span>-<span class="perm-x">x</span> 1 root
+            root 6246 Mar 25 16:03 etc
+          </div>
+        </div>
+
+        <div class="perm-grid">
+          <div class="perm-card d">
+            <div class="perm-letter">d</div>
+            <div class="perm-name">Directory</div>
+            <div class="perm-desc">File type indicator</div>
+          </div>
+          <div class="perm-card r">
+            <div class="perm-letter">r</div>
+            <div class="perm-name">Read</div>
+            <div class="perm-desc">View file contents</div>
+          </div>
+          <div class="perm-card w">
+            <div class="perm-letter">w</div>
+            <div class="perm-name">Write</div>
+            <div class="perm-desc">Modify file contents</div>
+          </div>
+          <div class="perm-card x">
+            <div class="perm-letter">x</div>
+            <div class="perm-name">Execute</div>
+            <div class="perm-desc">Run as program</div>
+          </div>
+        </div>
+
+        <div class="info-box" style="--c: var(--amber)">
+          <div class="info-title">
+            <span class="info-icon">📋</span>Permission Breakdown
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              <strong>rwx</strong> (first trio) — Owner has read, write and
+              execute
+            </div>
+            <div class="info-point">
+              <strong>r-x</strong> (second trio) — Group has read and execute
+            </div>
+            <div class="info-point">
+              <strong>r--</strong> (third trio) — Others have read only
+            </div>
+            <div class="info-point">
+              Number after permissions = number of links to the file
+            </div>
+            <div class="info-point">
+              First <strong>root</strong> = owner name / Second
+              <strong>root</strong> = group name
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03: LINUX PASSWORD FILES -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2 class="section-title">Linux Password Files</h2>
+          <span class="section-meta">CRITICAL SYSTEM FILES</span>
+        </div>
+
+        <div class="file-box" style="--c: var(--blue)">
+          <div class="file-path">
+            <span class="file-icon">📄</span>/etc/passwd
+          </div>
+          <div class="file-points">
+            <div class="file-point">
+              Contains: username, encrypted password, UID, GID, comment, home
+              directory and shell
+            </div>
+            <div class="file-point">
+              <strong>World readable</strong>, only writable by root
+            </div>
+            <div class="file-point">
+              Any user can obtain list of users from this file
+            </div>
+          </div>
+        </div>
+
+        <div class="file-box" style="--c: var(--red)">
+          <div class="file-path">
+            <span class="file-icon">🔐</span>/etc/shadow or /etc/master.passwd
+          </div>
+          <div class="file-points">
+            <div class="file-point">
+              Modern Unix versions store <strong>encrypted password</strong> in
+              this separate file
+            </div>
+            <div class="file-point">
+              <strong>Only root can read/write</strong> — significantly more
+              secure
+            </div>
+            <div class="file-point">
+              Protects password hashes from non-privileged users
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04: INTRO TO WINDOWS -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2 class="section-title">Introduction to Windows</h2>
+          <span class="section-meta">OBJECT-BASED SECURITY</span>
+        </div>
+
+        <div class="info-box" style="--c: var(--blue)">
+          <div class="info-title">
+            <span class="info-icon">🪟</span>Windows Security Model
+          </div>
+          <div class="info-content">
+            Windows uses an <strong>object-based</strong> security model where
+            everything is treated as an object with associated permissions.
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              <strong>Per-object rights</strong> — read, write, delete, etc.
+            </div>
+            <div class="info-point">
+              <strong>System-wide privileges</strong> — e.g. shut down the
+              system
+            </div>
+            <div class="info-point">
+              Object rights and privileges together determine access
+            </div>
+            <div class="info-point">
+              Objects include: files, folders, devices, processes, symlinks,
+              registry keys
+            </div>
+          </div>
+        </div>
+
+        <div class="sid-box">
+          <div class="info-title">
+            <span class="info-icon">🆔</span>Security Identifier (SID)
+          </div>
+          <div class="info-content">
+            The SID uniquely identifies a <strong>subject</strong> (user or
+            group) in the Windows security system.
+          </div>
+          <div class="sid-example">
+            S-1-5-21-833815213-1531848612-156796815-500
+          </div>
+          <div class="sid-parts">
+            <div class="sid-part">
+              <span class="sid-code">21-833815213-...</span> Domain or system
+              identifier
+            </div>
+            <div class="sid-part">
+              <span class="sid-code">500</span> Relative Identifier (RID)
+            </div>
+          </div>
+        </div>
+
+        <h3
+          style="
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            margin: 20px 0 12px 0;
+          "
+        >
+          Built-in Account RIDs
+        </h3>
+        <div class="rid-grid">
+          <div class="rid-card">
+            <div class="rid-num">500</div>
+            <div class="rid-name">Administrator</div>
+          </div>
+          <div class="rid-card">
+            <div class="rid-num">501</div>
+            <div class="rid-name">Guest</div>
+          </div>
+          <div class="rid-card">
+            <div class="rid-num">502</div>
+            <div class="rid-name">KRBTGT</div>
+          </div>
+        </div>
+
+        <div class="info-box" style="--c: var(--purple)">
+          <div class="info-title">
+            <span class="info-icon">📊</span>RID Behaviour
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              Normal users are assigned RIDs
+              <strong>sequentially from 1000</strong>
+            </div>
+            <div class="info-point">
+              RID <strong>doesn't change</strong> if the account is renamed
+            </div>
+            <div class="info-point">
+              New accounts will <strong>always get a new RID</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05: WINDOWS PERMISSIONS -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <h2 class="section-title">Windows Permissions</h2>
+          <span class="section-meta">PERMISSION SETS</span>
+        </div>
+
+        <div class="perm-sets">
+          <div class="perm-set" style="--c: var(--red)">
+            <div class="perm-set-name">Full Control</div>
+          </div>
+          <div class="perm-set" style="--c: var(--orange)">
+            <div class="perm-set-name">Modify</div>
+          </div>
+          <div class="perm-set" style="--c: var(--amber)">
+            <div class="perm-set-name">Read &amp; Execute</div>
+          </div>
+          <div class="perm-set" style="--c: var(--blue)">
+            <div class="perm-set-name">Read</div>
+          </div>
+          <div class="perm-set" style="--c: var(--green)">
+            <div class="perm-set-name">Write</div>
+          </div>
+        </div>
+
+        <div class="terminal-box">
+          <div class="terminal-header">
+            <span class="terminal-dot red"></span>
+            <span class="terminal-dot yellow"></span>
+            <span class="terminal-dot green"></span>
+            <span class="terminal-title">PowerShell — Get-Acl</span>
+          </div>
+          <div class="terminal-content">
+            <span class="prompt">PS C:\Users\scott&gt;</span> Dir | Get-Acl<br /><br />
+            <span class="comment"
+              ># Output shows Path, Owner, and Access permissions</span
+            ><br />
+            Path&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Owner&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Access<br />
+            ----&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;-----&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;------<br />
+            Documents&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DESKTOP-91MQLS7\scott NT
+            AUTHORITY\SYSTEM Allow FullControl...<br />
+            Desktop&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;DESKTOP-91MQLS7\scott
+            NT AUTHORITY\SYSTEM Allow FullControl...
+          </div>
+        </div>
+
+        <div class="info-box" style="--c: var(--teal)">
+          <div class="info-title">
+            <span class="info-icon">🔑</span>Key Points
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              Object owner can <strong>always change permissions</strong>
+            </div>
+            <div class="info-point">
+              Windows permissions are <strong>more complex</strong> than Unix
+              file protection
+            </div>
+            <div class="info-point">
+              Permissions can be set via GUI or command line (icacls, Get-Acl)
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06: LINUX VS WINDOWS -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <h2 class="section-title">Linux vs Windows Comparison</h2>
+          <span class="section-meta">KEY DIFFERENCES</span>
+        </div>
+
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Linux</th>
+              <th>Windows</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>File Based</td>
+              <td>Object Based</td>
+            </tr>
+            <tr>
+              <td>Regular Users / Super Users (sudo, root)</td>
+              <td>Regular Users / Administrators</td>
+            </tr>
+            <tr>
+              <td>Terminal</td>
+              <td>Command Prompt (cmd)</td>
+            </tr>
+            <tr>
+              <td>drwx-- etc (text-based permissions)</td>
+              <td>Generally through GUI — RWCF at cmd</td>
+            </tr>
+            <tr>
+              <td>Account identifier — UID / GID</td>
+              <td>Account identifier — RID / SID</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 07: SYSTEM HARDENING -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <h2 class="section-title">System Hardening</h2>
+          <span class="section-meta">REDUCING ATTACK SURFACE</span>
+        </div>
+
+        <div class="hardening-grid">
+          <div class="hardening-card" style="--c: var(--green)">
+            <div class="hardening-title">
+              <span class="hardening-icon">🛡️</span>What is System Hardening?
+            </div>
+            <div class="hardening-points">
+              <div class="hardening-point">
+                Helps <strong>minimise security vulnerabilities</strong>
+              </div>
+              <div class="hardening-point">
+                Used to minimise as many security risks as possible
+              </div>
+              <div class="hardening-point">
+                Uses a combination of tools, techniques and best practices
+              </div>
+            </div>
+          </div>
+          <div class="hardening-card" style="--c: var(--blue)">
+            <div class="hardening-title">
+              <span class="hardening-icon">🔧</span>Hardening Actions
+            </div>
+            <div class="hardening-points">
+              <div class="hardening-point">
+                <strong>Patching</strong> — Keep systems updated
+              </div>
+              <div class="hardening-point">
+                <strong>Removing/disabling</strong> non-essential services from
+                OS
+              </div>
+              <div class="hardening-point">
+                Configuring proper access controls
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08: PATCH MANAGEMENT -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <h2 class="section-title">System Patching &amp; Patch Management</h2>
+          <span class="section-meta">KEEPING SYSTEMS SECURE</span>
+        </div>
+
+        <div class="info-box" style="--c: var(--amber)">
+          <div class="info-title">
+            <span class="info-icon">🩹</span>What is a Patch?
+          </div>
+          <div class="info-content">
+            A patch is a <strong>change to the OS</strong> that intends to
+            update, improve or fix it.
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              Provided by vendors when
+              <strong>bugs or vulnerabilities</strong> are found
+            </div>
+            <div class="info-point">
+              Can fix security holes, improve performance, or add features
+            </div>
+          </div>
+        </div>
+
+        <div class="info-box" style="--c: var(--green)">
+          <div class="info-title">
+            <span class="info-icon">📦</span>Patch Management
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              An agreed <strong>procedural approach</strong> to distributing and
+              applying patches
+            </div>
+            <div class="info-point">
+              A <strong>centralised and managed approach</strong> ensures
+              integrity
+            </div>
+            <div class="info-point">
+              Ensures <strong>consistency across the organisation</strong>
+            </div>
+            <div class="info-point">
+              Includes testing, scheduling, and rollback procedures
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 09: OTHER CONSIDERATIONS -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">09</span>
+          <h2 class="section-title">Other Security Considerations</h2>
+          <span class="section-meta">BEYOND HARDENING</span>
+        </div>
+
+        <div class="consider-grid">
+          <div class="consider-card" style="--c: var(--blue)">
+            <div class="consider-icon">🚪</div>
+            <div class="consider-name">Access Control</div>
+          </div>
+          <div class="consider-card" style="--c: var(--amber)">
+            <div class="consider-icon">📊</div>
+            <div class="consider-name">Logging &amp; Monitoring</div>
+          </div>
+          <div class="consider-card" style="--c: var(--green)">
+            <div class="consider-icon">✓</div>
+            <div class="consider-name">Integrity</div>
+          </div>
+          <div class="consider-card" style="--c: var(--purple)">
+            <div class="consider-icon">💾</div>
+            <div class="consider-name">Backups</div>
+          </div>
+        </div>
+
+        <div class="info-box" style="--c: var(--indigo)">
+          <div class="info-title">
+            <span class="info-icon">🔐</span>Internal &amp; External Access
+            Control
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              Control who can access systems from <strong>inside</strong> the
+              organisation
+            </div>
+            <div class="info-point">
+              Control who can access systems from
+              <strong>outside</strong> (remote access, VPN)
+            </div>
+            <div class="info-point">
+              Implement <strong>principle of least privilege</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10: DOCUMENTATION -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">10</span>
+          <h2 class="section-title">Security Documentation</h2>
+          <span class="section-meta">ESSENTIAL DOCUMENTS</span>
+        </div>
+
+        <div class="info-box" style="--c: var(--purple); margin-bottom: 20px">
+          <div class="info-content">
+            When securing operating systems in a large organisation, several
+            <strong>documentation practices</strong> can help ensure a
+            comprehensive and consistent approach to security.
+          </div>
+        </div>
+
+        <div class="doc-grid">
+          <div class="doc-item" style="--c: var(--blue)">
+            <div class="doc-num">1</div>
+            <div class="doc-content">
+              <div class="doc-title">Security Policies</div>
+            </div>
+          </div>
+          <div class="doc-item" style="--c: var(--green)">
+            <div class="doc-num">2</div>
+            <div class="doc-content">
+              <div class="doc-title">System Hardening Guidelines</div>
+            </div>
+          </div>
+          <div class="doc-item" style="--c: var(--red)">
+            <div class="doc-num">3</div>
+            <div class="doc-content">
+              <div class="doc-title">Incident Response Plan</div>
+            </div>
+          </div>
+          <div class="doc-item" style="--c: var(--amber)">
+            <div class="doc-num">4</div>
+            <div class="doc-content">
+              <div class="doc-title">Change &amp; Configuration Management</div>
+            </div>
+          </div>
+          <div class="doc-item" style="--c: var(--teal)">
+            <div class="doc-num">5</div>
+            <div class="doc-content">
+              <div class="doc-title">User Awareness and Training</div>
+            </div>
+          </div>
+          <div class="doc-item" style="--c: var(--orange)">
+            <div class="doc-num">6</div>
+            <div class="doc-content">
+              <div class="doc-title">Security Incident &amp; Event Logging</div>
+            </div>
+          </div>
+          <div class="doc-item" style="--c: var(--purple)">
+            <div class="doc-num">7</div>
+            <div class="doc-content">
+              <div class="doc-title">Compliance Documentation</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUMMARY -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">11</span>
+          <h2 class="section-title">Session Summary</h2>
+          <span class="section-meta">KEY TAKEAWAYS</span>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary-title">Key Concepts Covered</div>
+          <div class="summary-list">
+            <div class="summary-item">
+              Linux uses file-based permissions with UID/GID; Windows uses
+              object-based with SID/RID
+            </div>
+            <div class="summary-item">
+              Linux file permissions: rwx for owner, group, and others
+            </div>
+            <div class="summary-item">
+              /etc/passwd is world-readable; /etc/shadow is root-only for
+              security
+            </div>
+            <div class="summary-item">
+              Windows SIDs uniquely identify users/groups with built-in RIDs
+              (500=Admin, 501=Guest)
+            </div>
+            <div class="summary-item">
+              System hardening minimises vulnerabilities through patching and
+              disabling non-essential services
+            </div>
+            <div class="summary-item">
+              Patch management requires a centralised, procedural approach
+            </div>
+            <div class="summary-item">
+              Essential security documentation includes policies, guidelines,
+              and incident response plans
+            </div>
+          </div>
+        </div>
+
+        <div class="key-list">
+          <div class="key-item">
+            <span class="key-num">1</span>
+            <span class="key-text"
+              ><strong>Linux permissions</strong> — rwx format for
+              owner/group/others with UID/GID identifiers</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">2</span>
+            <span class="key-text"
+              ><strong>Windows security</strong> — Object-based model using SID
+              with domain identifier and RID</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">3</span>
+            <span class="key-text"
+              ><strong>System hardening</strong> — Minimise attack surface
+              through patching and removing non-essential services</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">4</span>
+            <span class="key-text"
+              ><strong>Documentation</strong> — Policies, guidelines, and
+              procedures ensure consistent security approach</span
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

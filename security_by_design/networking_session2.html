@@ -1,0 +1,1039 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Network Fundamentals — Session 2</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--blue);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
+
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
+
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
+
+      /* Definition box */
+      .def-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .def-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .def-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .def-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .def-item::before {
+        content: "•";
+        color: var(--blue);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Concept cards */
+      .concept-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .concept-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 18px 16px;
+      }
+      .concept-icon {
+        font-size: 1.4rem;
+        margin-bottom: 10px;
+      }
+      .concept-name {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .concept-desc {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* Packet structure table */
+      .packet-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.74rem;
+        margin-bottom: 14px;
+      }
+      .packet-table th {
+        background: var(--teal);
+        color: #fff;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 10px 12px;
+        text-align: left;
+      }
+      .packet-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        line-height: 1.55;
+      }
+      .packet-table tr:nth-child(even) {
+        background: var(--surface);
+      }
+      .packet-table td:first-child {
+        font-weight: 700;
+        color: var(--text);
+        width: 140px;
+      }
+
+      /* Header diagram */
+      .header-diagram {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 14px;
+      }
+      .header-diagram-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 14px;
+        text-align: center;
+      }
+      .header-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        margin-bottom: 2px;
+      }
+      .header-cell {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        padding: 8px 10px;
+        text-align: center;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        font-weight: 500;
+        color: var(--text);
+      }
+      .header-cell.full {
+        grid-column: span 4;
+      }
+      .header-cell.half {
+        grid-column: span 2;
+      }
+      .header-cell.highlight {
+        background: rgba(59, 130, 246, 0.1);
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+      .header-bits {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        text-align: center;
+        margin-bottom: 12px;
+      }
+
+      /* Encapsulation flow */
+      .encap-flow {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .encap-layer {
+        display: flex;
+        align-items: stretch;
+        gap: 0;
+      }
+      .encap-name {
+        width: 100px;
+        background: var(--indigo);
+        color: #fff;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 10px 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 6px 0 0 6px;
+      }
+      .encap-data {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 0;
+      }
+      .encap-block {
+        padding: 10px 12px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        border: 1px solid var(--border);
+        text-align: center;
+        min-width: 50px;
+      }
+      .encap-block.data {
+        background: #dbeafe;
+        color: var(--blue);
+        flex: 1;
+        border-radius: 0 6px 6px 0;
+      }
+      .encap-block.header {
+        background: var(--surface);
+        color: var(--text);
+      }
+      .encap-block.pdu {
+        background: var(--surface2);
+        color: var(--text-muted);
+        border-radius: 0 6px 6px 0;
+        margin-left: auto;
+        font-weight: 600;
+      }
+
+      /* PDU table */
+      .pdu-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.74rem;
+        margin-bottom: 14px;
+      }
+      .pdu-table th {
+        background: var(--indigo);
+        color: #fff;
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 10px 12px;
+        text-align: left;
+      }
+      .pdu-table td {
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+        line-height: 1.5;
+      }
+      .pdu-table tr:nth-child(even) {
+        background: var(--surface);
+      }
+      .pdu-table td:first-child {
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 700;
+        color: var(--indigo);
+        width: 50px;
+        text-align: center;
+      }
+      .pdu-table td:nth-child(2) {
+        font-weight: 600;
+        color: var(--text);
+        width: 100px;
+      }
+      .pdu-table td:nth-child(3) {
+        font-weight: 600;
+        color: var(--teal);
+        width: 90px;
+      }
+
+      /* IPv4 header fields */
+      .ipv4-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .ipv4-field {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 12px;
+        text-align: center;
+      }
+      .ipv4-field-name {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .ipv4-field-desc {
+        font-size: 0.68rem;
+        color: var(--text-muted);
+        line-height: 1.4;
+      }
+
+      /* Tip box */
+      .tip-box {
+        background: rgba(16, 185, 129, 0.08);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        border-left: 3px solid var(--green);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 14px;
+      }
+      .tip-icon {
+        font-size: 0.85rem;
+        margin-right: 8px;
+      }
+      .tip-title {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--green);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+      }
+      .tip-content {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        line-height: 1.65;
+      }
+
+      /* Key points */
+      .key-list {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+      .key-item {
+        display: flex;
+        gap: 12px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .key-item:last-child {
+        border-bottom: none;
+      }
+      .key-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        min-width: 24px;
+        height: 24px;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .key-text strong {
+        color: var(--text);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Header -->
+      <header class="page-header">
+        <div>
+          <div class="breadcrumb">
+            SECURITY BY DESIGN <span>→</span> NETWORKING
+          </div>
+          <h1 class="page-title">Network Fundamentals — Session 2</h1>
+          <p class="page-meta">
+            Transporting Data: Packets, Segmentation, Encapsulation & Headers
+          </p>
+        </div>
+        <span class="header-pill">FT-PA2-T01-S02</span>
+      </header>
+
+      <!-- Intro -->
+      <div class="intro">
+        <strong>Session Focus:</strong> How data travels across networks. We
+        explore data packets, segmentation, encapsulation, and the structure of
+        TCP and IPv4 headers that enable reliable, accurate, and efficient data
+        transmission.
+      </div>
+
+      <!-- Section 1: Transporting Data Overview -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <span class="section-title">Transporting Data Overview</span>
+          <span class="section-meta">FUNDAMENTALS</span>
+        </div>
+        <div class="def-box">
+          <div class="def-title">Key Concepts</div>
+          <div class="def-list">
+            <div class="def-item">
+              Transporting data across a network involves several key components
+              and mechanisms that ensure data is sent <strong>reliably</strong>,
+              <strong>accurately</strong>, and <strong>efficiently</strong>
+            </div>
+            <div class="def-item">
+              <strong>Data Source</strong> and
+              <strong>Data Destination</strong> show where the data comes from
+              and where it needs to be
+            </div>
+            <div class="def-item">
+              Like sending a package to someone — if there's no address, how
+              does it get there?
+            </div>
+            <div class="def-item">
+              There are several components in this process: packets,
+              segmentation, and encapsulation
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Data Packets -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <span class="section-title">Data Packets</span>
+          <span class="section-meta">CORE CONCEPT</span>
+        </div>
+        <div class="def-box">
+          <div class="def-title">What are Data Packets?</div>
+          <div class="def-list">
+            <div class="def-item">
+              A small segment of data that is transmitted over a network
+            </div>
+            <div class="def-item">
+              When data needs to be sent from one device to another, it is
+              broken down into smaller, manageable pieces called packets
+            </div>
+            <div class="def-item">
+              Each packet contains a portion of the data and essential
+              information needed for routing and reassembly at the destination
+            </div>
+            <div class="def-item">
+              Packets are sent across the network and follow different routes to
+              their destination
+            </div>
+            <div class="def-item">
+              The packets are reassembled at their destination
+            </div>
+          </div>
+        </div>
+
+        <table class="packet-table">
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Header</td>
+              <td>
+                Contains control information: source/destination addresses,
+                sequence number, protocol type, and error-checking data
+              </td>
+            </tr>
+            <tr>
+              <td>Payload (Data)</td>
+              <td>
+                The actual data being transmitted — a portion of the original
+                message or file
+              </td>
+            </tr>
+            <tr>
+              <td>Trailer</td>
+              <td>
+                Contains error-detection info (like CRC) to verify data
+                integrity; not all protocols use trailers
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section 3: Data Segmentation -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <span class="section-title">Data Segmentation</span>
+          <span class="section-meta">TRANSPORT LAYER</span>
+        </div>
+        <div class="def-box">
+          <div class="def-title">Understanding Segmentation</div>
+          <div class="def-list">
+            <div class="def-item">
+              Process of dividing data into smaller, more manageable pieces
+              called <strong>segments</strong>
+            </div>
+            <div class="def-item">
+              Each segment is sent independently and reassembled at the
+              destination to reconstruct the original data
+            </div>
+            <div class="def-item">
+              Segmentation ensures <strong>efficiency</strong>,
+              <strong>reliability</strong>, and <strong>error handling</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="concept-grid">
+          <div class="concept-card" style="--c: var(--green)">
+            <div class="concept-icon">⚡</div>
+            <div class="concept-name">Efficiency</div>
+            <div class="concept-desc">
+              Smaller packets can be transmitted and routed more efficiently
+              through the network
+            </div>
+          </div>
+          <div class="concept-card" style="--c: var(--blue)">
+            <div class="concept-icon">🔄</div>
+            <div class="concept-name">Reliability</div>
+            <div class="concept-desc">
+              If a segment is lost, only that segment needs to be retransmitted,
+              not the entire message
+            </div>
+          </div>
+          <div class="concept-card" style="--c: var(--orange)">
+            <div class="concept-icon">🛠️</div>
+            <div class="concept-name">Error Handling</div>
+            <div class="concept-desc">
+              Each segment can be checked for errors independently, improving
+              overall data integrity
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Encapsulation -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <span class="section-title">Encapsulation</span>
+          <span class="section-meta">KEY PROCESS</span>
+        </div>
+        <div class="def-box">
+          <div class="def-title">What is Encapsulation?</div>
+          <div class="def-list">
+            <div class="def-item">
+              Process of wrapping data with necessary protocol information
+              before transmission over the network
+            </div>
+            <div class="def-item">
+              This is done at each layer of the OSI or TCP/IP model
+            </div>
+            <div class="def-item">
+              Each layer adds its own <strong>header</strong> (and sometimes a
+              <strong>footer</strong>) to the data
+            </div>
+            <div class="def-item">
+              Headers include protocol data and define how the data is handled
+            </div>
+            <div class="def-item">
+              When data is received, the reverse process occurs =
+              <strong>de-encapsulation</strong>
+            </div>
+            <div class="def-item">
+              The form that a piece of data takes at each layer is called a
+              <strong>Protocol Data Unit (PDU)</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Encapsulation Visual -->
+        <div class="encap-flow">
+          <div class="encap-layer">
+            <div class="encap-name">Application</div>
+            <div class="encap-data">
+              <div class="encap-block data">Data</div>
+              <div class="encap-block pdu">Data</div>
+            </div>
+          </div>
+          <div class="encap-layer">
+            <div class="encap-name">Transport</div>
+            <div class="encap-data">
+              <div class="encap-block header">T</div>
+              <div class="encap-block data">Data</div>
+              <div class="encap-block pdu">Segment</div>
+            </div>
+          </div>
+          <div class="encap-layer">
+            <div class="encap-name">Network</div>
+            <div class="encap-data">
+              <div class="encap-block header">N</div>
+              <div class="encap-block header">T</div>
+              <div class="encap-block data">Data</div>
+              <div class="encap-block pdu">Packet</div>
+            </div>
+          </div>
+          <div class="encap-layer">
+            <div class="encap-name">Data Link</div>
+            <div class="encap-data">
+              <div class="encap-block header">DL</div>
+              <div class="encap-block header">N</div>
+              <div class="encap-block header">T</div>
+              <div class="encap-block data">Data</div>
+              <div class="encap-block pdu">Frame</div>
+            </div>
+          </div>
+          <div class="encap-layer">
+            <div class="encap-name">Physical</div>
+            <div class="encap-data">
+              <div
+                class="encap-block header"
+                style="
+                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  letter-spacing: 2px;
+                "
+              >
+                01101010...
+              </div>
+              <div class="encap-block pdu">Bits</div>
+            </div>
+          </div>
+        </div>
+
+        <table class="pdu-table">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>Layer Name</th>
+              <th>PDU Name</th>
+              <th>Headers Added</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>7-5</td>
+              <td>Application/Session</td>
+              <td>Data</td>
+              <td>Application headers (HTTP, FTP, etc.)</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Transport</td>
+              <td>Segment</td>
+              <td>TCP/UDP header (ports, sequence numbers)</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Network</td>
+              <td>Packet</td>
+              <td>IP header (source/destination IP addresses)</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Data Link</td>
+              <td>Frame</td>
+              <td>MAC header/trailer (MAC addresses, error check)</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Physical</td>
+              <td>Bits</td>
+              <td>Converted to electrical/optical signals</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section 5: TCP Header -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <span class="section-title">TCP Header Structure</span>
+          <span class="section-meta">TRANSPORT LAYER</span>
+        </div>
+        <div class="def-box">
+          <div class="def-title">
+            TCP (Transmission Control Protocol) Header
+          </div>
+          <div class="def-list">
+            <div class="def-item">
+              A TCP header is a part of the TCP segment that contains important
+              information about the data being sent
+            </div>
+            <div class="def-item">
+              This header ensures that data is transmitted
+              <strong>reliably</strong> and in the
+              <strong>correct order</strong>
+            </div>
+            <div class="def-item">
+              TCP is a connection-oriented protocol that provides guaranteed
+              delivery
+            </div>
+          </div>
+        </div>
+
+        <div class="header-diagram">
+          <div class="header-diagram-title">
+            TCP Header Format (32 bits per row)
+          </div>
+          <div class="header-bits">← 32 bits →</div>
+          <div class="header-row">
+            <div class="header-cell half highlight">Source Port</div>
+            <div class="header-cell half highlight">Destination Port</div>
+          </div>
+          <div class="header-row">
+            <div class="header-cell full">Sequence Number</div>
+          </div>
+          <div class="header-row">
+            <div class="header-cell full">Acknowledgement Number</div>
+          </div>
+          <div class="header-row">
+            <div class="header-cell">Hlen</div>
+            <div class="header-cell">Reserved</div>
+            <div class="header-cell">Flags</div>
+            <div class="header-cell">Window</div>
+          </div>
+          <div class="header-row">
+            <div class="header-cell half">Checksum</div>
+            <div class="header-cell half">Urgent Pointer</div>
+          </div>
+          <div class="header-row">
+            <div class="header-cell full">[ Options ]</div>
+          </div>
+        </div>
+
+        <table class="packet-table">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Source Port</td>
+              <td>Port number of the sending application (16 bits)</td>
+            </tr>
+            <tr>
+              <td>Destination Port</td>
+              <td>Port number of the receiving application (16 bits)</td>
+            </tr>
+            <tr>
+              <td>Sequence Number</td>
+              <td>
+                Position of data in the stream; used for ordering segments
+              </td>
+            </tr>
+            <tr>
+              <td>Acknowledgement</td>
+              <td>Next expected byte; confirms receipt of data</td>
+            </tr>
+            <tr>
+              <td>Flags</td>
+              <td>Control flags: SYN, ACK, FIN, RST, PSH, URG</td>
+            </tr>
+            <tr>
+              <td>Window</td>
+              <td>Flow control; indicates how much data receiver can accept</td>
+            </tr>
+            <tr>
+              <td>Checksum</td>
+              <td>Error detection for the header and data</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section 6: IPv4 Header -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <span class="section-title">IPv4 Header Structure</span>
+          <span class="section-meta">NETWORK LAYER</span>
+        </div>
+        <div class="def-box">
+          <div class="def-title">IPv4 (Internet Protocol version 4)</div>
+          <div class="def-list">
+            <div class="def-item">
+              IPv4 is the fourth version of the Internet Protocol (IP) and the
+              most widely used protocol for identifying devices on a network
+            </div>
+            <div class="def-item">
+              It provides a <strong>unique address</strong> for each device
+              connected to the internet or a local network
+            </div>
+            <div class="def-item">
+              The IPv4 header is typically 20 bytes (can extend to 60 bytes with
+              options)
+            </div>
+          </div>
+        </div>
+
+        <div class="header-diagram">
+          <div class="header-diagram-title">
+            IPv4 Header Format (20 bytes minimum)
+          </div>
+          <div class="header-bits">← 32 bits →</div>
+          <div class="header-row">
+            <div class="header-cell highlight">Version</div>
+            <div class="header-cell highlight">IHL</div>
+            <div class="header-cell">Type of Service</div>
+            <div class="header-cell">Total Length</div>
+          </div>
+          <div class="header-row">
+            <div class="header-cell half">Identification</div>
+            <div class="header-cell">Flags</div>
+            <div class="header-cell">Fragment Offset</div>
+          </div>
+          <div class="header-row">
+            <div class="header-cell">TTL</div>
+            <div class="header-cell highlight">Protocol</div>
+            <div class="header-cell half">Header Checksum</div>
+          </div>
+          <div class="header-row">
+            <div class="header-cell full highlight">Source Address</div>
+          </div>
+          <div class="header-row">
+            <div class="header-cell full highlight">Destination Address</div>
+          </div>
+        </div>
+
+        <div class="ipv4-grid">
+          <div class="ipv4-field">
+            <div class="ipv4-field-name">Version</div>
+            <div class="ipv4-field-desc">IP Protocol version (4 or 6)</div>
+          </div>
+          <div class="ipv4-field">
+            <div class="ipv4-field-name">IHL</div>
+            <div class="ipv4-field-desc">
+              Header Length (number of 32-bit words)
+            </div>
+          </div>
+          <div class="ipv4-field">
+            <div class="ipv4-field-name">Protocol</div>
+            <div class="ipv4-field-desc">
+              Upper layer protocol (ICMP, TCP, UDP, etc.)
+            </div>
+          </div>
+          <div class="ipv4-field">
+            <div class="ipv4-field-name">TTL</div>
+            <div class="ipv4-field-desc">
+              Time to Live — hops remaining before discard
+            </div>
+          </div>
+          <div class="ipv4-field">
+            <div class="ipv4-field-name">Total Length</div>
+            <div class="ipv4-field-desc">Entire packet length in bytes</div>
+          </div>
+          <div class="ipv4-field">
+            <div class="ipv4-field-name">Fragment Offset</div>
+            <div class="ipv4-field-desc">
+              Position of fragment in original datagram
+            </div>
+          </div>
+          <div class="ipv4-field">
+            <div class="ipv4-field-name">Header Checksum</div>
+            <div class="ipv4-field-desc">
+              Error checking for the IP header only
+            </div>
+          </div>
+          <div class="ipv4-field">
+            <div class="ipv4-field-name">IP Flags</div>
+            <div class="ipv4-field-desc">
+              DF (Don't Fragment), MF (More Fragments)
+            </div>
+          </div>
+        </div>
+
+        <div class="tip-box">
+          <div class="tip-title">
+            <span class="tip-icon">💡</span> Protocol Field Values
+          </div>
+          <div class="tip-content">
+            Common protocol numbers: <strong>1 = ICMP</strong>,
+            <strong>6 = TCP</strong>, <strong>17 = UDP</strong>,
+            <strong>47 = GRE</strong>, <strong>50 = ESP</strong>,
+            <strong>51 = AH</strong>, <strong>89 = OSPF</strong>. See RFC 791
+            for the complete Internet Protocol (IP) specification.
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Key Takeaways -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <span class="section-title">Session Summary</span>
+          <span class="section-meta">KEY POINTS</span>
+        </div>
+        <div class="key-list">
+          <div class="key-item">
+            <span class="key-num">1</span>
+            <span class="key-text"
+              ><strong>Data Packets</strong> are small segments containing data
+              + routing info (header, payload, trailer)</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">2</span>
+            <span class="key-text"
+              ><strong>Segmentation</strong> breaks large data into smaller
+              segments for efficient, reliable transmission</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">3</span>
+            <span class="key-text"
+              ><strong>Encapsulation</strong> wraps data with headers at each
+              layer; de-encapsulation reverses this</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">4</span>
+            <span class="key-text"
+              ><strong>PDU names</strong> change at each layer: Data → Segment →
+              Packet → Frame → Bits</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">5</span>
+            <span class="key-text"
+              ><strong>TCP header</strong> ensures reliable, ordered delivery
+              with fields like sequence numbers and checksums</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">6</span>
+            <span class="key-text"
+              ><strong>IPv4 header</strong> identifies source/destination
+              devices with unique IP addresses (20-60 bytes)</span
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

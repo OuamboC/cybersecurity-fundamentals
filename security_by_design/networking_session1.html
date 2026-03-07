@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Network Fundamentals — Session 1</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--blue);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
+
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
+
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
+
+      /* Definition box */
+      .def-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .def-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .def-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .def-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .def-item::before {
+        content: "•";
+        color: var(--blue);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Network types table */
+      .net-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.74rem;
+        margin-bottom: 14px;
+      }
+      .net-table th {
+        background: var(--teal);
+        color: #fff;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 10px 12px;
+        text-align: left;
+      }
+      .net-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        line-height: 1.55;
+      }
+      .net-table tr:nth-child(even) {
+        background: var(--surface);
+      }
+      .net-table td:first-child {
+        font-weight: 700;
+        color: var(--text);
+        width: 160px;
+      }
+
+      /* Components grid */
+      .comp-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .comp-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 14px 12px;
+        text-align: center;
+      }
+      .comp-icon {
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+      }
+      .comp-name {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      /* Topology table */
+      .topo-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.72rem;
+        margin-bottom: 14px;
+      }
+      .topo-table th {
+        background: var(--teal);
+        color: #fff;
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 10px 10px;
+        text-align: left;
+      }
+      .topo-table td {
+        padding: 10px 10px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        line-height: 1.5;
+      }
+      .topo-table tr:nth-child(even) {
+        background: var(--surface);
+      }
+      .topo-table td:first-child {
+        font-weight: 700;
+        color: var(--text);
+        width: 70px;
+        text-align: center;
+      }
+      .topo-icon {
+        font-size: 1.2rem;
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      /* OSI Model */
+      .osi-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.74rem;
+        margin-bottom: 14px;
+      }
+      .osi-table th {
+        background: var(--indigo);
+        color: #fff;
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 10px 12px;
+        text-align: left;
+      }
+      .osi-table td {
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: middle;
+        line-height: 1.5;
+      }
+      .osi-table tr:nth-child(even) {
+        background: var(--surface);
+      }
+      .osi-table td:first-child {
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 700;
+        color: var(--indigo);
+        width: 50px;
+        text-align: center;
+      }
+      .osi-table td:nth-child(2) {
+        font-weight: 600;
+        color: var(--text);
+        width: 120px;
+      }
+      .osi-table td:last-child {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--teal);
+      }
+
+      /* TCP/IP comparison */
+      .tcpip-wrap {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .tcpip-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .tcpip-subtitle {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        margin-bottom: 14px;
+      }
+      .tcpip-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.72rem;
+      }
+      .tcpip-table th {
+        background: var(--teal);
+        color: #fff;
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 8px 10px;
+        text-align: center;
+      }
+      .tcpip-table td {
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        vertical-align: middle;
+        text-align: center;
+        line-height: 1.45;
+      }
+      .tcpip-table td:nth-child(3) {
+        text-align: left;
+        color: var(--text-muted);
+      }
+
+      /* Protocol characteristics */
+      .proto-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .proto-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .proto-desc {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+        line-height: 1.65;
+      }
+      .proto-chars {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 8px;
+      }
+      .proto-char {
+        background: rgba(59, 130, 246, 0.06);
+        border: 1px solid rgba(59, 130, 246, 0.15);
+        border-radius: 6px;
+        padding: 10px 12px;
+        text-align: center;
+        font-size: 0.73rem;
+        font-weight: 600;
+        color: var(--blue);
+      }
+
+      /* City analogy */
+      .analogy-box {
+        background: linear-gradient(
+          135deg,
+          rgba(59, 130, 246, 0.04) 0%,
+          rgba(20, 184, 166, 0.04) 100%
+        );
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 14px;
+      }
+      .analogy-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 14px;
+        text-align: center;
+      }
+      .analogy-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .analogy-item {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 6px;
+        padding: 12px 14px;
+      }
+      .analogy-real {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .analogy-net {
+        font-size: 0.7rem;
+        color: var(--c, var(--blue));
+        font-weight: 600;
+      }
+
+      /* Summary */
+      .summary-box {
+        background: rgba(59, 130, 246, 0.04);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+      .summary-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .summary-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .summary-item {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        line-height: 1.6;
+      }
+      .summary-item::before {
+        content: "✓";
+        color: var(--green);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Back link */
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        color: var(--text-dim);
+        text-decoration: none;
+        margin-top: 32px;
+        padding: 8px 0;
+        border-top: 1px solid var(--border);
+        width: 100%;
+      }
+      .back-link:hover {
+        color: var(--blue);
+      }
+
+      @media (max-width: 768px) {
+        .comp-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .proto-chars {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .analogy-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Header -->
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">
+            SECURITY BY DESIGN / <span>NETWORKING</span>
+          </div>
+          <div class="page-title">Network Fundamentals — Session 1</div>
+          <div class="page-meta">
+            Network types, components, topologies, OSI model, TCP/IP stack, and
+            protocols
+          </div>
+        </div>
+        <div class="header-pill">SESSION 1</div>
+      </div>
+
+      <!-- Intro -->
+      <div class="intro">
+        <strong>Session 1</strong> covers the fundamentals of computer
+        networking — what networks are, the different types (LAN, WAN, PAN,
+        MAN), network components, topologies (Bus, Star, Tree, Ring, Mesh,
+        Hybrid), the <strong>OSI Reference Model</strong>,
+        <strong>TCP/IP stack</strong>, and network protocols.
+      </div>
+
+      <!-- Section 1: What is Networking -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Networking</div>
+          <span class="section-num">01</span>
+          <div class="section-meta">DEFINITION</div>
+        </div>
+        <div class="def-box">
+          <div class="def-title">What is a Network?</div>
+          <div class="def-list">
+            <div class="def-item">
+              A network is a collection of interconnected devices (such as
+              computers, servers, smartphones, and other hardware) that
+              communicate with each other to share resources and information
+            </div>
+            <div class="def-item">
+              Networks enable the sharing of data, applications, and service
+            </div>
+            <div class="def-item">
+              Each device has a unique address to enable it to be identified on
+              the network
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Types of Networks -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Types of Networks</div>
+          <span class="section-num">02</span>
+          <div class="section-meta">LAN / WAN / PAN / MAN</div>
+        </div>
+        <table class="net-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Definition</th>
+              <th>Characteristics</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Local Area Network (LAN)</td>
+              <td>
+                Small geographic area, such as a single building or a small
+                campus.
+              </td>
+              <td>
+                High-speed data transfer, limited geographic range, commonly
+                used in offices, schools, and homes.
+              </td>
+              <td>
+                An office network connecting computers, printers, and servers
+                within the same building.
+              </td>
+            </tr>
+            <tr>
+              <td>Wide Area Network (WAN)</td>
+              <td>
+                Spans a large geographic area, often connecting multiple LANs.
+              </td>
+              <td>
+                Lower data transfer speeds compared to LANs, can cover cities,
+                countries, relies on external infrastructure (ISPs).
+              </td>
+              <td>The internet is the largest example of a WAN.</td>
+            </tr>
+            <tr>
+              <td>Personal Area Network (PAN)</td>
+              <td>
+                A PAN is a network used for communication among devices close to
+                one person.
+              </td>
+              <td>
+                Short-range, typically within a range of a few meters, often
+                wireless.
+              </td>
+              <td>
+                A Bluetooth connection between a smartphone and a wireless
+                headset.
+              </td>
+            </tr>
+            <tr>
+              <td>Metropolitan Area Network (MAN)</td>
+              <td>
+                Covers a larger geographic area than a LAN but smaller than a
+                WAN, typically a city or a large campus.
+              </td>
+              <td>
+                High-speed connections, connects multiple LANs within a
+                metropolitan area.
+              </td>
+              <td>
+                A city-wide network that connects multiple government buildings.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section 3: Components of a Network -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Components of a Network</div>
+          <span class="section-num">03</span>
+          <div class="section-meta">10 COMPONENTS</div>
+        </div>
+        <div class="comp-grid">
+          <div class="comp-card" style="--c: #3b82f6">
+            <div class="comp-icon">💻</div>
+            <div class="comp-name">Clients</div>
+          </div>
+          <div class="comp-card" style="--c: #8b5cf6">
+            <div class="comp-icon">🖥️</div>
+            <div class="comp-name">Servers</div>
+          </div>
+          <div class="comp-card" style="--c: #10b981">
+            <div class="comp-icon">🔌</div>
+            <div class="comp-name">Network Interface</div>
+          </div>
+          <div class="comp-card" style="--c: #f59e0b">
+            <div class="comp-icon">🔀</div>
+            <div class="comp-name">Hubs</div>
+          </div>
+          <div class="comp-card" style="--c: #14b8a6">
+            <div class="comp-icon">🔃</div>
+            <div class="comp-name">Switches</div>
+          </div>
+          <div class="comp-card" style="--c: #ef4444">
+            <div class="comp-icon">📡</div>
+            <div class="comp-name">Routers</div>
+          </div>
+          <div class="comp-card" style="--c: #6366f1">
+            <div class="comp-icon">🛡️</div>
+            <div class="comp-name">Firewalls</div>
+          </div>
+          <div class="comp-card" style="--c: #ec4899">
+            <div class="comp-icon">📶</div>
+            <div class="comp-name">Wireless Access Points</div>
+          </div>
+          <div class="comp-card" style="--c: #f97316">
+            <div class="comp-icon">🎛️</div>
+            <div class="comp-name">Wireless Controllers</div>
+          </div>
+          <div class="comp-card" style="--c: #0ea5e9">
+            <div class="comp-icon">🔗</div>
+            <div class="comp-name">Transmission Media</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Network Topologies -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Network Topologies</div>
+          <span class="section-num">04</span>
+          <div class="section-meta">6 TYPES</div>
+        </div>
+        <table class="topo-table">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Description</th>
+              <th>Advantages</th>
+              <th>Disadvantages</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="topo-icon">⟿</span>Bus</td>
+              <td>
+                All devices are connected to a single central cable, known as
+                the bus or backbone.
+              </td>
+              <td>
+                Easy to install, requires less cable than other topologies.
+              </td>
+              <td>
+                Limited cable length and number of stations, difficult to
+                troubleshoot, a break in the central cable can disable the
+                entire network.
+              </td>
+              <td>
+                An old Ethernet network where each computer is connected to a
+                single coaxial cable.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="topo-icon">✳️</span>Star</td>
+              <td>All devices are connected to a central hub or switch.</td>
+              <td>
+                Easy to install and manage, failure of one device does not
+                affect the others, easy to add new devices.
+              </td>
+              <td>
+                If the central hub fails, the entire network goes down, requires
+                more cable than bus topology.
+              </td>
+              <td>
+                A modern Ethernet LAN with computers connected to a central
+                switch or hub.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="topo-icon">🌲</span>Tree</td>
+              <td>Combines characteristics of star and bus topologies.</td>
+              <td>
+                Easy to add more nodes and scale, allows for structured and
+                hierarchical management, making it easier to manage and expand.
+              </td>
+              <td>
+                Central backbone dependency can be a single point of failure,
+                difficult to maintain, can be complex.
+              </td>
+              <td>
+                A university campus network organised using a tree topology.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="topo-icon">⭕</span>Ring</td>
+              <td>
+                Devices are connected in a circular fashion, with each device
+                having two neighbours.
+              </td>
+              <td>
+                Data travels in one direction, reducing the chance of packet
+                collisions, predictable data transfer times.
+              </td>
+              <td>
+                A failure in any cable or device can disrupt the entire network,
+                harder to troubleshoot.
+              </td>
+              <td>Some fibre optic networks.</td>
+            </tr>
+            <tr>
+              <td><span class="topo-icon">🕸️</span>Mesh</td>
+              <td>
+                Every device is connected to every other device in the network.
+              </td>
+              <td>
+                High redundancy and fault tolerance, excellent reliability and
+                performance, multiple paths for data transmission.
+              </td>
+              <td>
+                Expensive and complex to install and maintain, requires a lot of
+                cabling and configuration.
+              </td>
+              <td>
+                Wireless mesh networks used in large buildings or city-wide
+                wireless systems.
+              </td>
+            </tr>
+            <tr>
+              <td><span class="topo-icon">🔀</span>Hybrid</td>
+              <td>
+                A combination of two or more different types of network
+                topologies.
+              </td>
+              <td>
+                Flexibility to design a tailored network, can be easier to
+                scale, combines strengths to increase reliability.
+              </td>
+              <td>
+                Can be complex, increased cost in setup and maintenance,
+                potential incompatibility.
+              </td>
+              <td>
+                Different departments in a large organisation may use different
+                topologies connected on the network.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section 5: OSI Reference Model -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">OSI Reference Model</div>
+          <span class="section-num">05</span>
+          <div class="section-meta">7 LAYERS</div>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+          "
+        >
+          Conceptual model used to describe communication services and
+          associated protocols
+        </p>
+        <table class="osi-table">
+          <thead>
+            <tr>
+              <th>Layer</th>
+              <th>OSI Model</th>
+              <th>Layer Description</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>7</td>
+              <td>Application</td>
+              <td>Provides network services directly to end-users.</td>
+              <td>HTTP, FTP, SMTP</td>
+            </tr>
+            <tr>
+              <td>6</td>
+              <td>Presentation</td>
+              <td>Translates data formats and handles encryption.</td>
+              <td>SSL/TLS, JPEG, MPEG</td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td>Session</td>
+              <td>Manages sessions and connections between applications.</td>
+              <td>NetBIOS, PPTP</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>Transport</td>
+              <td>Ensures reliable data transfer and error recovery.</td>
+              <td>TCP, UDP</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>Network</td>
+              <td>Handles logical addressing and routing of data.</td>
+              <td>IP, routers</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>Data Link</td>
+              <td>Manages data transfer between adjacent network nodes.</td>
+              <td>Ethernet, MAC, switches</td>
+            </tr>
+            <tr>
+              <td>1</td>
+              <td>Physical</td>
+              <td>Deals with the physical connection between devices.</td>
+              <td>Cables, switches, hubs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Section 6: TCP/IP Stack -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">TCP/IP Stack</div>
+          <span class="section-num">06</span>
+          <div class="section-meta">4 LAYERS</div>
+        </div>
+        <div class="tcpip-wrap">
+          <div class="tcpip-title">TCP/IP Stack</div>
+          <div class="tcpip-subtitle">Alternate approach to OSI model</div>
+          <table class="tcpip-table">
+            <thead>
+              <tr>
+                <th>TCP/IP Layer</th>
+                <th>TCP/IP Model</th>
+                <th>Purpose</th>
+                <th>OSI Model</th>
+                <th>OSI Layer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="3">4</td>
+                <td rowspan="3">Application</td>
+                <td rowspan="3">
+                  Provides end-user services and interfaces to applications.
+                </td>
+                <td>Application</td>
+                <td>7</td>
+              </tr>
+              <tr>
+                <td>Presentation</td>
+                <td>6</td>
+              </tr>
+              <tr>
+                <td>Session</td>
+                <td>5</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>Transport</td>
+                <td>Ensures reliable data transfer between host devices.</td>
+                <td>Transport</td>
+                <td>4</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>Internet</td>
+                <td>
+                  Manages the logical addressing and routing of data packets.
+                </td>
+                <td>Network</td>
+                <td>3</td>
+              </tr>
+              <tr>
+                <td rowspan="2">1</td>
+                <td rowspan="2">Network Access</td>
+                <td rowspan="2">
+                  Handles the physical transmission of data over network media.
+                </td>
+                <td>Data Link</td>
+                <td>2</td>
+              </tr>
+              <tr>
+                <td>Physical</td>
+                <td>1</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section 7: Network Protocols -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Network Protocols</div>
+          <span class="section-num">07</span>
+          <div class="section-meta">CHARACTERISTICS</div>
+        </div>
+        <div class="proto-box">
+          <div class="proto-title">What is a Network Protocol?</div>
+          <div class="proto-desc">
+            A network protocol is a set of rules, conventions, and data
+            structures that dictate how data is transmitted, received, and
+            interpreted across a network. Protocols enable different devices and
+            systems to communicate with each other efficiently and reliably,
+            ensuring that data is exchanged in a consistent and organised
+            manner.
+          </div>
+          <div
+            style="
+              font-size: 0.78rem;
+              font-weight: 600;
+              color: var(--text);
+              margin-bottom: 10px;
+            "
+          >
+            Key characteristics of network protocols:
+          </div>
+          <div class="proto-chars">
+            <div class="proto-char">Standardisation</div>
+            <div class="proto-char">Defined Syntax &amp; Semantics</div>
+            <div class="proto-char">Error Handling</div>
+            <div class="proto-char">Flow Control</div>
+            <div class="proto-char">Security</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 8: City Analogy -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Networks — City Analogy</div>
+          <span class="section-num">08</span>
+          <div class="section-meta">EXPANDING THE ANALOGY</div>
+        </div>
+        <div class="analogy-box">
+          <div class="analogy-title">
+            Understanding Networks Through a City Analogy
+          </div>
+          <div class="analogy-grid">
+            <div class="analogy-item" style="--c: #3b82f6">
+              <div class="analogy-real">City</div>
+              <div class="analogy-net">→ A Network</div>
+            </div>
+            <div class="analogy-item" style="--c: #8b5cf6">
+              <div class="analogy-real">House Address</div>
+              <div class="analogy-net">→ Public IP Address</div>
+            </div>
+            <div class="analogy-item" style="--c: #10b981">
+              <div class="analogy-real">Streets</div>
+              <div class="analogy-net">→ Physical Layer</div>
+            </div>
+            <div class="analogy-item" style="--c: #f59e0b">
+              <div class="analogy-real">Postcode</div>
+              <div class="analogy-net">→ Subnet</div>
+            </div>
+            <div class="analogy-item" style="--c: #ef4444">
+              <div class="analogy-real">
+                Delivery Services (Royal Mail, DHL)
+              </div>
+              <div class="analogy-net">→ HTTP, SMTP, FTP, DNS etc</div>
+            </div>
+            <div class="analogy-item" style="--c: #14b8a6">
+              <div class="analogy-real">Front Door / Back Door</div>
+              <div class="analogy-net">→ Ports</div>
+            </div>
+            <div class="analogy-item" style="--c: #ec4899">
+              <div class="analogy-real">Transport (Car, Van)</div>
+              <div class="analogy-net">→ Transport Layer (TCP/UDP)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 9: Summary -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Summary</div>
+          <span class="section-num">09</span>
+          <div class="section-meta">KEY TAKEAWAYS</div>
+        </div>
+        <div class="summary-box">
+          <div class="summary-title">What We've Covered</div>
+          <div class="summary-list">
+            <div class="summary-item">The purpose of a computer network</div>
+            <div class="summary-item">Common network topologies</div>
+            <div class="summary-item">Components of a network</div>
+            <div class="summary-item">
+              Begun to research the security factors impacting a network
+            </div>
+            <div class="summary-item">
+              The importance and need for network protocols
+            </div>
+            <div class="summary-item">
+              How the OSI &amp; TCP/IP model is used to describe communication
+              in a network
+            </div>
+            <div class="summary-item">Common network protocols</div>
+          </div>
+        </div>
+      </div>
+
+      <a href="../index.html" class="back-link">&#8592; Back to Index</a>
+    </div>
+  </body>
+</html>
