@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laws, Regulations &amp; Standards</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--blue);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
+
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
+
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
+
+      /* Framework overview cards */
+      .framework-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .framework-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 16px 16px;
+        text-align: center;
+      }
+      .fw-icon {
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+      }
+      .fw-name {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .fw-type {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        padding: 2px 8px;
+        border-radius: 3px;
+        margin-bottom: 8px;
+        display: inline-block;
+      }
+      .fw-desc {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      /* Info box */
+      .info-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .info-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .info-icon {
+        font-size: 1.1rem;
+      }
+      .info-content {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin-bottom: 12px;
+      }
+      .info-points {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .info-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .info-point::before {
+        content: "→";
+        color: var(--blue);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Def box */
+      .def-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .def-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .def-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .def-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .def-item::before {
+        content: "•";
+        color: var(--blue);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .def-sub {
+        margin-left: 20px;
+        margin-top: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .def-sub-item {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .def-sub-item::before {
+        content: "›";
+        color: var(--teal);
+        font-weight: 700;
+      }
+
+      /* Warn box */
+      .warn-box {
+        background: rgba(245, 158, 11, 0.06);
+        border: 1px solid rgba(245, 158, 11, 0.3);
+        border-left: 3px solid var(--amber);
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin-bottom: 14px;
+      }
+      .warn-title {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--amber);
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .warn-content {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* Requirements grid (PCI DSS 6 objectives) */
+      .req-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .req-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 12px 14px;
+      }
+      .req-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        font-weight: 700;
+        color: var(--c, var(--blue));
+        margin-bottom: 4px;
+      }
+      .req-text {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+
+      /* Two-col why grid */
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .why-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 14px 16px;
+      }
+      .why-card-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .why-card-icon {
+        font-size: 0.95rem;
+      }
+      .why-card-desc {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+
+      /* Integration table */
+      .int-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.73rem;
+        margin-bottom: 14px;
+      }
+      .int-table th {
+        background: var(--teal);
+        color: #fff;
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 10px 12px;
+        text-align: left;
+      }
+      .int-table td {
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        line-height: 1.5;
+      }
+      .int-table tr:nth-child(even) {
+        background: var(--surface);
+      }
+      .int-table td:first-child {
+        font-weight: 700;
+        color: var(--text);
+        width: 150px;
+      }
+
+      /* Steps list */
+      .steps-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .step-item {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 14px;
+      }
+      .step-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        min-width: 24px;
+        height: 24px;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .step-text {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+      .step-text strong {
+        color: var(--text);
+      }
+
+      /* Summary */
+      .summary-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+      .summary-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .summary-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .summary-item {
+        display: flex;
+        gap: 10px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .summary-item::before {
+        content: "✓";
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      /* Key list */
+      .key-list {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-top: 14px;
+      }
+      .key-item {
+        display: flex;
+        gap: 12px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .key-item:last-child {
+        border-bottom: none;
+      }
+      .key-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        min-width: 24px;
+        height: 24px;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .key-text strong {
+        color: var(--text);
+      }
+
+      /* Reference / resource card */
+      .ref-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 16px 18px;
+        text-decoration: none;
+        color: inherit;
+        transition: box-shadow 0.15s;
+        margin-bottom: 10px;
+      }
+      .ref-card:hover {
+        box-shadow: 0 2px 10px rgba(59, 130, 246, 0.12);
+      }
+      .ref-icon {
+        font-size: 2rem;
+        flex-shrink: 0;
+      }
+      .ref-body {
+        flex: 1;
+      }
+      .ref-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        color: var(--blue);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 3px;
+      }
+      .ref-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 3px;
+      }
+      .ref-desc {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .ref-action {
+        flex-shrink: 0;
+      }
+      .ref-btn {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 4px;
+        white-space: nowrap;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        color: var(--text-dim);
+        text-decoration: none;
+        margin-top: 32px;
+        padding: 8px 0;
+        border-top: 1px solid var(--border);
+        width: 100%;
+      }
+      .back-link:hover {
+        color: var(--blue);
+      }
+
+      @media (max-width: 768px) {
+        .framework-grid,
+        .req-grid {
+          grid-template-columns: 1fr;
+        }
+        .why-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Header -->
+      <header class="page-header">
+        <div>
+          <div class="breadcrumb">
+            SECURITY BY DESIGN <span>→</span> LAWS, REGULATIONS &amp; STANDARDS
+          </div>
+          <h1 class="page-title">Laws, Regulations &amp; Standards</h1>
+          <p class="page-meta">
+            NIS Regulations, PCI DSS, and ISO 27001 — frameworks, integration,
+            and compliance strategy
+          </p>
+        </div>
+        <span class="header-pill">PRE-WORK</span>
+      </header>
+
+      <!-- Intro -->
+      <div class="intro">
+        In an era of escalating cyber threats, compliance and resilience are no
+        longer optional — they are fundamental to maintaining
+        <strong>trust, service continuity, and regulatory standing</strong>.
+        This pre-work covers three key frameworks shaping today's cybersecurity
+        landscape: <strong>NIS</strong> (UK law governing essential and digital
+        services), <strong>PCI DSS</strong> (international contractual standard
+        safeguarding payment card data), and <strong>ISO 27001</strong> (global
+        benchmark for establishing and improving organisational information
+        security). While each has a distinct purpose, their principles overlap
+        significantly — when integrated strategically, they form a
+        <strong>comprehensive, mutually reinforcing security ecosystem</strong>.
+      </div>
+
+      <!-- Section 1: Framework Overview -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <span class="section-title">The Three Key Frameworks</span>
+          <span class="section-meta">OVERVIEW</span>
+        </div>
+        <div class="framework-grid">
+          <div class="framework-card" style="--c: #3b82f6">
+            <div class="fw-icon">⚖️</div>
+            <div class="fw-name">NIS Regulations</div>
+            <div
+              class="fw-type"
+              style="background: rgba(59, 130, 246, 0.1); color: var(--blue)"
+            >
+              LEGAL
+            </div>
+            <div class="fw-desc">
+              UK statutory law governing the security and resilience of
+              essential and digital services. Enforced by sector regulators.
+            </div>
+          </div>
+          <div class="framework-card" style="--c: #f59e0b">
+            <div class="fw-icon">💳</div>
+            <div class="fw-name">PCI DSS</div>
+            <div
+              class="fw-type"
+              style="background: rgba(245, 158, 11, 0.1); color: var(--amber)"
+            >
+              CONTRACTUAL
+            </div>
+            <div class="fw-desc">
+              Global standard protecting cardholder data wherever it is stored,
+              processed, or transmitted. Mandatory for payment card handlers.
+            </div>
+          </div>
+          <div class="framework-card" style="--c: #10b981">
+            <div class="fw-icon">🏅</div>
+            <div class="fw-name">ISO 27001</div>
+            <div
+              class="fw-type"
+              style="background: rgba(16, 185, 129, 0.1); color: var(--green)"
+            >
+              VOLUNTARY
+            </div>
+            <div class="fw-desc">
+              International standard for an Information Security Management
+              System (ISMS). The global benchmark for organisational information
+              security.
+            </div>
+          </div>
+        </div>
+        <div class="info-box" style="--c: var(--blue)">
+          <div class="info-title">
+            <span class="info-icon">🔗</span>Common Principles Across All Three
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              Risk management — identifying, assessing, and treating threats
+              proportionately
+            </div>
+            <div class="info-point">
+              Governance — clear accountability, oversight, and policy
+              frameworks
+            </div>
+            <div class="info-point">
+              Incident response — detection, reporting, and remediation
+              obligations
+            </div>
+            <div class="info-point">
+              Continuous improvement — ongoing review and maturity development
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: NIS -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <span class="section-title"
+            >NIS — Network and Information Systems Regulations 2018</span
+          >
+          <span class="section-meta">UK LAW</span>
+        </div>
+        <div class="def-box">
+          <div class="def-title">What is NIS?</div>
+          <div class="def-list">
+            <div class="def-item">
+              UK statutory foundation for protecting resilience and security of
+              systems underpinning <strong>essential services</strong> — energy,
+              transport, health, digital infrastructure
+            </div>
+            <div class="def-item">
+              Remains fully in force and actively enforced by sector regulators
+              (DESNZ, NHS England, Ofcom, Drinking Water Inspectorate)
+            </div>
+            <div class="def-item">
+              Being expanded and modernised under the forthcoming
+              <strong>Cyber Security and Resilience Bill (CSRB)</strong>,
+              announced 2024
+            </div>
+          </div>
+        </div>
+        <div class="warn-box">
+          <div class="warn-title">
+            🔄 Upcoming Changes — Cyber Security &amp; Resilience Bill
+          </div>
+          <div class="warn-content">
+            <strong>Broader scope:</strong> extending to Managed Service
+            Providers (MSPs), data centres, and IoT ecosystems. &nbsp;|&nbsp;
+            <strong>Enhanced reporting:</strong> stricter thresholds, shorter
+            timescales, more detailed incident disclosures. &nbsp;|&nbsp;
+            <strong>Supply-chain accountability:</strong> OES and RDSPs must
+            assure security of third-party providers. &nbsp;|&nbsp;
+            <strong>Mirrors:</strong> EU NIS2 Directive (2022/2555) and EU Cyber
+            Resilience Act — UK maintaining regulatory equivalence.
+          </div>
+        </div>
+        <div class="info-box" style="--c: var(--teal)">
+          <div class="info-title">
+            <span class="info-icon">📊</span>NCSC Cyber Assessment Framework
+            (CAF)
+          </div>
+          <div class="info-content">
+            The NCSC provides the CAF — a structured, outcomes-based model for
+            measuring cyber maturity. It aligns closely with ISO 27001
+            principles and gives sector regulators a consistent assessment
+            mechanism across Operators of Essential Services (OES) and Relevant
+            Digital Service Providers (RDSPs).
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: PCI DSS -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <span class="section-title"
+            >PCI DSS — Payment Card Industry Data Security Standard</span
+          >
+          <span class="section-meta">CONTRACTUAL STANDARD</span>
+        </div>
+        <div class="def-box" style="margin-bottom: 14px">
+          <div class="def-title">What is PCI DSS?</div>
+          <div class="def-list">
+            <div class="def-item">
+              Global contractual standard developed by the
+              <strong>PCI Security Standards Council (PCI SSC)</strong>
+            </div>
+            <div class="def-item">
+              Mandatory for any merchant or service provider that handles
+              payment card data
+            </div>
+            <div class="def-item">
+              Defines <strong>12 core requirements</strong> grouped into 6
+              objectives
+            </div>
+            <div class="def-item">
+              2024 update (v4.0.1) officially supersedes v4.0 in 2025 — enhanced
+              authentication and encryption requirements
+            </div>
+          </div>
+        </div>
+        <div class="req-grid">
+          <div class="req-card" style="--c: #3b82f6">
+            <div class="req-num">OBJ 1</div>
+            <div class="req-text">
+              Build and maintain a secure network and systems
+            </div>
+          </div>
+          <div class="req-card" style="--c: #f59e0b">
+            <div class="req-num">OBJ 2</div>
+            <div class="req-text">
+              Protect cardholder data (encryption and masking)
+            </div>
+          </div>
+          <div class="req-card" style="--c: #ef4444">
+            <div class="req-num">OBJ 3</div>
+            <div class="req-text">
+              Maintain a vulnerability management programme
+            </div>
+          </div>
+          <div class="req-card" style="--c: #8b5cf6">
+            <div class="req-num">OBJ 4</div>
+            <div class="req-text">Implement strong access control measures</div>
+          </div>
+          <div class="req-card" style="--c: #10b981">
+            <div class="req-num">OBJ 5</div>
+            <div class="req-text">Regularly monitor and test networks</div>
+          </div>
+          <div class="req-card" style="--c: #14b8a6">
+            <div class="req-num">OBJ 6</div>
+            <div class="req-text">Maintain an information security policy</div>
+          </div>
+        </div>
+        <div class="why-grid">
+          <div class="why-card" style="--c: var(--blue)">
+            <div class="why-card-title">
+              <span class="why-card-icon">📋</span>Self-Assessment (SAQ)
+            </div>
+            <div class="why-card-desc">
+              Small merchants with lower transaction volumes may self-assess
+              using a Self-Assessment Questionnaire (SAQ).
+            </div>
+          </div>
+          <div class="why-card" style="--c: var(--amber)">
+            <div class="why-card-title">
+              <span class="why-card-icon">🔍</span>Report on Compliance (RoC)
+            </div>
+            <div class="why-card-desc">
+              Larger entities must undergo a Report on Compliance (RoC)
+              conducted by a Qualified Security Assessor (QSA).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: ISO 27001 -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <span class="section-title"
+            >ISO 27001 — Information Security Management System</span
+          >
+          <span class="section-meta">INTERNATIONAL STANDARD</span>
+        </div>
+        <div class="def-box" style="margin-bottom: 14px">
+          <div class="def-title">What is ISO/IEC 27001:2022?</div>
+          <div class="def-list">
+            <div class="def-item">
+              International standard specifying requirements for an
+              <strong>Information Security Management System (ISMS)</strong>
+            </div>
+            <div class="def-item">
+              A structured, risk-based approach to securing information assets
+            </div>
+            <div class="def-item">
+              Certification conducted by accredited bodies — provides
+              independent assurance widely recognised in government and
+              enterprise procurement
+            </div>
+          </div>
+        </div>
+        <div class="req-grid" style="grid-template-columns: repeat(2, 1fr)">
+          <div class="req-card" style="--c: #10b981">
+            <div class="req-num">SCOPE</div>
+            <div class="req-text">
+              Define which systems, data, and processes the ISMS covers
+            </div>
+          </div>
+          <div class="req-card" style="--c: #3b82f6">
+            <div class="req-num">RISK</div>
+            <div class="req-text">
+              Risk assessment and treatment — identify threats, vulnerabilities,
+              and controls (93 controls in Annex A)
+            </div>
+          </div>
+          <div class="req-card" style="--c: #8b5cf6">
+            <div class="req-num">SoA</div>
+            <div class="req-text">
+              Statement of Applicability — document control selection rationale
+            </div>
+          </div>
+          <div class="req-card" style="--c: #14b8a6">
+            <div class="req-num">PDCA</div>
+            <div class="req-text">
+              Plan–Do–Check–Act cycle for continual improvement of security
+              posture
+            </div>
+          </div>
+        </div>
+        <div class="info-box" style="--c: var(--green)">
+          <div class="info-title">
+            <span class="info-icon">💡</span>ISO 27001 as a Compliance
+            Foundation
+          </div>
+          <div class="info-content">
+            For many UK organisations, ISO 27001 provides a practical foundation
+            for demonstrating compliance with NIS and other regulatory
+            obligations. The NCSC CAF and the UK's evolving Cyber Resilience
+            policy echo ISO 27001's structure: governance, risk management,
+            protection, detection, and response.
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Integration -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <span class="section-title"
+            >Integrating NIS, PCI DSS &amp; ISO 27001</span
+          >
+          <span class="section-meta">UNIFIED STRATEGY</span>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.65;
+          "
+        >
+          Although their origins differ — one <strong>legal</strong> (NIS), one
+          <strong>contractual</strong> (PCI DSS), one
+          <strong>voluntary</strong> (ISO 27001) — their requirements complement
+          one another and can be unified into a single compliance strategy.
+        </p>
+        <table class="int-table">
+          <thead>
+            <tr>
+              <th>Theme</th>
+              <th>NIS</th>
+              <th>PCI DSS</th>
+              <th>ISO 27001</th>
+              <th>Integration Value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Risk Management</td>
+              <td>"Appropriate &amp; proportionate" measures</td>
+              <td>Scoping and control prioritisation</td>
+              <td>Formal risk assessment</td>
+              <td>Unified enterprise risk register</td>
+            </tr>
+            <tr>
+              <td>Governance</td>
+              <td>Competent authority oversight</td>
+              <td>Senior management accountability</td>
+              <td>Leadership &amp; ISMS governance</td>
+              <td>Shared governance structure</td>
+            </tr>
+            <tr>
+              <td>Controls</td>
+              <td>Technical &amp; organisational security</td>
+              <td>Prescriptive technical controls</td>
+              <td>Annex A control catalogue (93)</td>
+              <td>Common control framework</td>
+            </tr>
+            <tr>
+              <td>Incident Management</td>
+              <td>Mandatory reporting (72 hours)</td>
+              <td>Breach notification to acquirers</td>
+              <td>Incident response planning</td>
+              <td>Unified response &amp; escalation plan</td>
+            </tr>
+            <tr>
+              <td>Continuous Improvement</td>
+              <td>Ongoing compliance</td>
+              <td>Annual validation</td>
+              <td>PDCA cycle</td>
+              <td>Continuous maturity tracking</td>
+            </tr>
+          </tbody>
+        </table>
+        <div
+          style="
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 10px;
+          "
+        >
+          Practical Implementation Steps
+        </div>
+        <div class="steps-list">
+          <div class="step-item">
+            <span class="step-num">1</span>
+            <span class="step-text"
+              ><strong>Use ISO 27001 as your backbone</strong> — it provides the
+              structure for governance, policy, and continual improvement</span
+            >
+          </div>
+          <div class="step-item">
+            <span class="step-num">2</span>
+            <span class="step-text"
+              ><strong>Map NIS and PCI DSS controls to Annex A</strong> —
+              reduces duplication and evidencing overhead</span
+            >
+          </div>
+          <div class="step-item">
+            <span class="step-num">3</span>
+            <span class="step-text"
+              ><strong>Adopt the NCSC CAF</strong> as your assessment model for
+              NIS alignment</span
+            >
+          </div>
+          <div class="step-item">
+            <span class="step-num">4</span>
+            <span class="step-text"
+              ><strong>Embed PCI DSS requirements</strong> in technical controls
+              and third-party contracts</span
+            >
+          </div>
+          <div class="step-item">
+            <span class="step-num">5</span>
+            <span class="step-text"
+              ><strong>Integrate reporting and monitoring</strong> across all
+              frameworks — unified SIEM and incident workflows</span
+            >
+          </div>
+          <div class="step-item">
+            <span class="step-num">6</span>
+            <span class="step-text"
+              ><strong>Continuously review compliance posture</strong> —
+              updating as the Cyber Resilience Bill and PCI revisions
+              evolve</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Summary -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <span class="section-title">Session Summary</span>
+          <span class="section-meta">KEY TAKEAWAYS</span>
+        </div>
+        <div class="summary-box">
+          <div class="summary-title">
+            Laws, Regulations &amp; Standards — So Far:
+          </div>
+          <div class="summary-list">
+            <div class="summary-item">
+              NIS provides the legal backbone for critical national
+              infrastructure security — expanding under the Cyber Security &amp;
+              Resilience Bill
+            </div>
+            <div class="summary-item">
+              PCI DSS delivers a prescriptive, globally recognised framework for
+              protecting payment data
+            </div>
+            <div class="summary-item">
+              ISO 27001 provides the management structure and continuous
+              improvement loop — transforming compliance into culture
+            </div>
+            <div class="summary-item">
+              All three share common themes: risk management, governance,
+              incident response, and continuous improvement
+            </div>
+            <div class="summary-item">
+              Integration through ISO 27001 as backbone reduces duplication and
+              creates a unified compliance strategy
+            </div>
+          </div>
+        </div>
+        <div class="key-list">
+          <div class="key-item">
+            <span class="key-num">1</span>
+            <span class="key-text"
+              ><strong>NIS</strong> — UK law; protects essential services;
+              enforced by sector regulators; expanding under CSRB 2024</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">2</span>
+            <span class="key-text"
+              ><strong>PCI DSS</strong> — contractual; 12 requirements / 6
+              objectives; mandatory for payment card handlers; SAQ or RoC
+              validation</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">3</span>
+            <span class="key-text"
+              ><strong>ISO 27001</strong> — voluntary; ISMS standard; 93 Annex A
+              controls; PDCA cycle; certification provides independent
+              assurance</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">4</span>
+            <span class="key-text"
+              ><strong>NCSC CAF</strong> — outcomes-based assessment model;
+              aligns NIS compliance with ISO 27001 structure</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">5</span>
+            <span class="key-text"
+              ><strong>Integration</strong> — use ISO 27001 as backbone; map NIS
+              &amp; PCI DSS to Annex A; unify SIEM and incident workflows</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">6</span>
+            <span class="key-text"
+              ><strong>Direction of travel</strong> — cyber regulation
+              converging on resilience through risk-based governance and
+              demonstrable assurance</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Pre-work Tasks -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <span class="section-title">Lab &amp; Reading</span>
+          <span class="section-meta">COMPLETE BEFORE SESSION</span>
+        </div>
+        <a
+          href="https://portal.rangeforce.com/module/499175d7e67d277efb38dd55"
+          target="_blank"
+          class="ref-card"
+        >
+          <div class="ref-icon">🧪</div>
+          <div class="ref-body">
+            <div class="ref-label">RangeForce · Lab — Complete This</div>
+            <div class="ref-title">NIST Cybersecurity Framework Overview</div>
+            <div class="ref-desc">
+              Hands-on lab covering the NIST CSF — Identify, Protect, Detect,
+              Respond, Recover — and how it maps to real-world cybersecurity
+              compliance and governance activities.
+            </div>
+          </div>
+          <div class="ref-action">
+            <span class="ref-btn">Open Lab ↗</span>
+          </div>
+        </a>
+        <div class="info-box" style="--c: var(--blue); margin-top: 4px">
+          <div class="info-title">
+            <span class="info-icon">📖</span>Also Read — Cyber Security
+            Compliance Article
+          </div>
+          <div class="info-content">
+            Read the full article above on NIS, PCI DSS, and ISO 27001 before
+            the session. Pay particular attention to the integration table and
+            practical implementation steps — these are likely to be discussed in
+            the iRAT/tRAT assessment.
+          </div>
+        </div>
+      </section>
+
+      <!-- Closing Note -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <span class="section-title">Direction of Travel</span>
+          <span class="section-meta">CONCLUSION</span>
+        </div>
+        <div class="info-box" style="--c: var(--indigo)">
+          <div class="info-title">
+            <span class="info-icon">🔭</span>The Converging Regulatory Landscape
+          </div>
+          <div class="info-content">
+            The cyber-regulatory landscape is converging around a common goal:
+            <strong
+              >resilience through risk-based governance and demonstrable
+              assurance</strong
+            >. NIS provides the legal backbone for critical national
+            infrastructure security, soon to be strengthened by the Cyber
+            Security and Resilience Bill, which brings managed services and IoT
+            ecosystems into scope. PCI DSS delivers a prescriptive, globally
+            recognised framework for protecting payment data and maintaining
+            customer trust. ISO 27001 underpins both, providing the management
+            structure and continuous improvement loop that transforms compliance
+            into culture.
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              Organisations that align these frameworks will not only meet
+              regulatory expectations but also build genuine cyber confidence
+            </div>
+            <div class="info-point">
+              The movement is from box-ticking to
+              <strong>integrated resilience</strong> — across people, processes,
+              and technology
+            </div>
+            <div class="info-point">
+              Standards are evolving: CSRB, NIS2, PCI DSS v4.0.1 — staying
+              current is a compliance obligation, not a best practice
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <a href="../index.html" class="back-link">&#8592; Back to Index</a>
+
+      <!-- Quiz Section -->
+      <div class="section" style="margin-top: 40px">
+        <div class="section-header">
+          <div class="section-title">🎯 Test Your Knowledge</div>
+          <div class="section-meta">5 QUESTIONS</div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+
+      <script>
+        const quizQuestions = [
+          {
+            question:
+              "What is the key difference between a law and a regulation?",
+            options: [
+              "Laws are optional, regulations are mandatory",
+              "Laws are enacted by legislation with criminal penalties; regulations are governing body rules with fines",
+              "Regulations come before laws",
+              "There is no difference",
+            ],
+            correct: 1,
+            explanation:
+              "Laws are statutory legislation with criminal proceedings; regulations are enforced by governing bodies with fines and sanctions.",
+          },
+          {
+            question:
+              "What framework provides legal backbone for critical national infrastructure security in the UK?",
+            options: ["PCI DSS", "ISO 27001", "NIS Regulations", "GDPR"],
+            correct: 2,
+            explanation:
+              "NIS (Network and Information Systems) Regulations provide the legal framework for critical national infrastructure security.",
+          },
+          {
+            question: "What is PCI DSS primarily designed to protect?",
+            options: [
+              "Personal health information",
+              "Payment card data",
+              "Intellectual property",
+              "Government secrets",
+            ],
+            correct: 1,
+            explanation:
+              "PCI DSS (Payment Card Industry Data Security Standard) is specifically designed to protect payment card data.",
+          },
+          {
+            question:
+              "What happens when an organization loses ISO 27001 certification?",
+            options: [
+              "Criminal proceedings begin",
+              "Automatic fines are issued",
+              "Certification is removed but no legal penalties",
+              "The organization must shut down",
+            ],
+            correct: 2,
+            explanation:
+              "ISO 27001 is a standard, not a law. Non-compliance results in certification removal, not legal penalties.",
+          },
+          {
+            question: "What is the direction of travel for cyber regulations?",
+            options: [
+              "Fewer regulations and more self-governance",
+              "Convergence toward resilience through risk-based governance",
+              "Elimination of all standards",
+              "Focus only on large enterprises",
+            ],
+            correct: 1,
+            explanation:
+              "The regulatory landscape is converging around resilience through risk-based governance and demonstrable assurance.",
+          },
+        ];
+
+        function createQuiz() {
+          const container = document.getElementById("quiz-container");
+          let html =
+            '<div style="display:flex;flex-direction:column;gap:20px;">';
+          quizQuestions.forEach((q, i) => {
+            html += `<div class="quiz-question" style="background:rgba(99,102,241,0.03);border:1px solid rgba(99,102,241,0.15);border-radius:8px;padding:20px;">
+              <div style="font-weight:600;color:var(--text);margin-bottom:15px;">${i + 1}. ${q.question}</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">`;
+            q.options.forEach((opt, j) => {
+              html += `<label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;border-radius:6px;border:1px solid rgba(99,102,241,0.1);transition:all 0.2s;">
+                <input type="radio" name="q${i}" value="${j}" style="accent-color:var(--purple);">
+                <span style="color:var(--text-muted);">${opt}</span>
+              </label>`;
+            });
+            html += `</div><div class="feedback" style="display:none;margin-top:15px;padding:12px;border-radius:6px;"></div></div>`;
+          });
+          html +=
+            '</div><button onclick="checkAnswers()" style="margin-top:25px;padding:15px 30px;background:linear-gradient(135deg,var(--purple),var(--blue));color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;width:100%;">Check Answers</button>';
+          html +=
+            '<div id="quiz-result" style="display:none;margin-top:20px;padding:20px;border-radius:8px;text-align:center;"></div>';
+          container.innerHTML = html;
+        }
+
+        function checkAnswers() {
+          let score = 0;
+          quizQuestions.forEach((q, i) => {
+            const selected = document.querySelector(
+              `input[name="q${i}"]:checked`,
+            );
+            const feedback = document.querySelectorAll(".feedback")[i];
+            const questionDiv = document.querySelectorAll(".quiz-question")[i];
+            if (selected && parseInt(selected.value) === q.correct) {
+              score++;
+              feedback.innerHTML = `<span style="color:#10b981;">✓ Correct!</span> ${q.explanation}`;
+              feedback.style.background = "rgba(16,185,129,0.1)";
+              questionDiv.style.borderColor = "#10b981";
+            } else {
+              feedback.innerHTML = `<span style="color:#ef4444;">✗ Incorrect.</span> ${q.explanation}`;
+              feedback.style.background = "rgba(239,68,68,0.1)";
+              questionDiv.style.borderColor = "#ef4444";
+            }
+            feedback.style.display = "block";
+          });
+          const result = document.getElementById("quiz-result");
+          const percentage = (score / quizQuestions.length) * 100;
+          result.style.display = "block";
+          result.style.background =
+            percentage >= 70 ? "rgba(16,185,129,0.1)" : "rgba(239,68,68,0.1)";
+          result.innerHTML = `<div style="font-size:1.5rem;font-weight:700;color:${percentage >= 70 ? "#10b981" : "#ef4444"};">${score}/${quizQuestions.length}</div><div style="color:var(--text-muted);">You scored ${percentage}%</div>`;
+        }
+
+        createQuiz();
+      </script>
+    </div>
+  </body>
+</html>

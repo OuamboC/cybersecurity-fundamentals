@@ -1,319 +1,993 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cyber Culture: Training and Awareness — Session 2</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-  :root {
-    --bg:#ffffff;--surface:#f8f9fc;--surface2:#f1f4f8;--border:#e2e8f0;
-    --text:#0f172a;--text-muted:#475569;--text-dim:#94a3b8;
-    --blue:#3b82f6;--green:#10b981;--red:#ef4444;--amber:#f59e0b;
-    --purple:#8b5cf6;--teal:#14b8a6;--orange:#f97316;--indigo:#6366f1;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);min-height:100vh;padding:40px 24px;font-size:14px;line-height:1.6;}
-  .wrapper{max-width:1000px;margin:0 auto;}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber Culture: Training and Awareness — Session 2</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
 
-  .page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--border);}
-  .breadcrumb{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--text-dim);letter-spacing:0.05em;margin-bottom:8px;}
-  .breadcrumb span{color:var(--teal);}
-  .page-title{font-size:1.4rem;font-weight:700;color:var(--text);letter-spacing:-0.02em;}
-  .page-meta{font-size:0.78rem;color:var(--text-muted);margin-top:4px;}
-  .header-pill{font-family:'JetBrains Mono',monospace;font-size:0.7rem;padding:4px 12px;background:rgba(20,184,166,0.1);border:1px solid rgba(20,184,166,0.3);color:var(--teal);border-radius:4px;white-space:nowrap;margin-top:4px;}
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--teal);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(20, 184, 166, 0.1);
+        border: 1px solid rgba(20, 184, 166, 0.3);
+        color: var(--teal);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
 
-  .section{margin-bottom:32px;}
-  .section-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);}
-  .section-title{font-size:0.88rem;font-weight:600;color:var(--text);}
-  .section-num{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);padding:2px 7px;background:var(--surface2);border:1px solid var(--border);border-radius:3px;}
-  .section-meta{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);margin-left:auto;}
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
 
-  .intro{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:8px;padding:16px 20px;margin-bottom:32px;font-size:0.81rem;color:var(--text-muted);line-height:1.75;}
-  .intro strong{color:var(--text);}
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--teal);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
 
-  /* Three-column comparison */
-  .three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:12px;}
-  .col-card{background:var(--surface);border:1px solid var(--border);border-top:3px solid var(--c,var(--teal));border-radius:8px;padding:16px;}
-  .col-card-title{font-size:0.82rem;font-weight:700;color:var(--text);margin-bottom:4px;}
-  .col-card-tag{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--c,var(--teal));background:rgba(0,0,0,0.04);padding:2px 7px;border-radius:3px;display:inline-block;margin-bottom:8px;}
-  .col-card-desc{font-size:0.73rem;color:var(--text-muted);line-height:1.6;}
-  .col-card ul{margin-top:6px;padding-left:14px;display:flex;flex-direction:column;gap:3px;}
-  .col-card li{font-size:0.72rem;color:var(--text-muted);line-height:1.5;}
+      /* Three-column comparison */
+      .three-col {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .col-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--teal));
+        border-radius: 8px;
+        padding: 16px;
+      }
+      .col-card-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .col-card-tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        color: var(--c, var(--teal));
+        background: rgba(0, 0, 0, 0.04);
+        padding: 2px 7px;
+        border-radius: 3px;
+        display: inline-block;
+        margin-bottom: 8px;
+      }
+      .col-card-desc {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .col-card ul {
+        margin-top: 6px;
+        padding-left: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .col-card li {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
 
-  /* Compliance notice */
-  .compliance-box{background:rgba(59,130,246,0.04);border:1px solid rgba(59,130,246,0.2);border-radius:7px;padding:12px 16px;font-size:0.75rem;color:var(--text-muted);line-height:1.65;margin-bottom:14px;}
-  .compliance-box strong{color:var(--text);}
-  .compliance-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
-  .ctag{font-family:'JetBrains Mono',monospace;font-size:0.65rem;padding:3px 9px;border-radius:3px;background:rgba(0,0,0,0.04);border:1px solid var(--border);color:var(--text-muted);}
+      /* Compliance notice */
+      .compliance-box {
+        background: rgba(59, 130, 246, 0.04);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        border-radius: 7px;
+        padding: 12px 16px;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        line-height: 1.65;
+        margin-bottom: 14px;
+      }
+      .compliance-box strong {
+        color: var(--text);
+      }
+      .compliance-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .ctag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        padding: 3px 9px;
+        border-radius: 3px;
+        background: rgba(0, 0, 0, 0.04);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+      }
 
-  /* Awareness tips */
-  .tips-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
-  .tip{display:grid;grid-template-columns:24px 1fr;gap:10px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--c,var(--purple));border-radius:8px;padding:12px 14px;}
-  .tip-icon{font-size:0.85rem;margin-top:1px;}
-  .tip-text{font-size:0.74rem;color:var(--text-muted);line-height:1.6;}
-  .tip-text strong{color:var(--text);display:block;margin-bottom:2px;font-size:0.77rem;}
+      /* Awareness tips */
+      .tips-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .tip {
+        display: grid;
+        grid-template-columns: 24px 1fr;
+        gap: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--purple));
+        border-radius: 8px;
+        padding: 12px 14px;
+      }
+      .tip-icon {
+        font-size: 0.85rem;
+        margin-top: 1px;
+      }
+      .tip-text {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .tip-text strong {
+        color: var(--text);
+        display: block;
+        margin-bottom: 2px;
+        font-size: 0.77rem;
+      }
 
-  /* Training characteristics */
-  .char-list{display:flex;flex-direction:column;gap:8px;}
-  .char{display:grid;grid-template-columns:28px 1fr;gap:12px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--c,var(--blue));border-radius:8px;padding:12px 14px;}
-  .char-num{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--c,var(--blue));font-weight:700;margin-top:2px;}
-  .char-text{font-size:0.74rem;color:var(--text-muted);line-height:1.6;}
-  .char-text strong{color:var(--text);}
+      /* Training characteristics */
+      .char-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .char {
+        display: grid;
+        grid-template-columns: 28px 1fr;
+        gap: 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 12px 14px;
+      }
+      .char-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        color: var(--c, var(--blue));
+        font-weight: 700;
+        margin-top: 2px;
+      }
+      .char-text {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .char-text strong {
+        color: var(--text);
+      }
 
-  /* Education distinctions */
-  .edu-list{display:flex;flex-direction:column;gap:8px;}
-  .edu{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--c,var(--green));border-radius:8px;padding:12px 16px;}
-  .edu-title{font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:4px;}
-  .edu-desc{font-size:0.73rem;color:var(--text-muted);line-height:1.6;}
+      /* Education distinctions */
+      .edu-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .edu {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--green));
+        border-radius: 8px;
+        padding: 12px 16px;
+      }
+      .edu-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .edu-desc {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
 
-  .nb-box{background:rgba(239,68,68,0.04);border:1px solid rgba(239,68,68,0.2);border-radius:6px;padding:10px 14px;font-size:0.74rem;color:var(--text-muted);line-height:1.6;margin-top:10px;}
-  .nb-box strong{color:var(--red);}
+      .nb-box {
+        background: rgba(239, 68, 68, 0.04);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        border-radius: 6px;
+        padding: 10px 14px;
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-top: 10px;
+      }
+      .nb-box strong {
+        color: var(--red);
+      }
 
-  /* Conclusion tips */
-  .conc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
-  .conc{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--c,var(--teal));border-radius:8px;padding:13px 15px;}
-  .conc-title{font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:4px;}
-  .conc-desc{font-size:0.72rem;color:var(--text-muted);line-height:1.6;}
+      /* Conclusion tips */
+      .conc-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .conc {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--c, var(--teal));
+        border-radius: 8px;
+        padding: 13px 15px;
+      }
+      .conc-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .conc-desc {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
 
-  .principle{background:rgba(20,184,166,0.04);border:1px solid rgba(20,184,166,0.2);border-radius:8px;padding:14px 18px;font-size:0.8rem;color:var(--text-muted);line-height:1.7;margin-top:12px;}
-  .principle strong{color:var(--text);}
+      .principle {
+        background: rgba(20, 184, 166, 0.04);
+        border: 1px solid rgba(20, 184, 166, 0.2);
+        border-radius: 8px;
+        padding: 14px 18px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin-top: 12px;
+      }
+      .principle strong {
+        color: var(--text);
+      }
 
-  @media(max-width:640px){
-    .three-col,.tips-grid,.conc-grid{grid-template-columns:1fr;}
-    .page-header{flex-direction:column;gap:12px;}
-  }
-</style>
-</head>
-<body>
-<div class="wrapper">
+      @media (max-width: 640px) {
+        .three-col,
+        .tips-grid,
+        .conc-grid {
+          grid-template-columns: 1fr;
+        }
+        .page-header {
+          flex-direction: column;
+          gap: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">
+            Study Notes / Understanding Business /
+            <span>Cyber Culture — Session 2</span>
+          </div>
+          <div class="page-title">
+            Cyber Culture: Training and Awareness — Session 2
+          </div>
+          <div class="page-meta">
+            Training vs awareness vs education, compliance drivers, effective
+            design, and the PLUM application exercises
+          </div>
+        </div>
+        <div class="header-pill">Study Notes</div>
+      </div>
 
-  <div class="page-header">
-    <div>
-      <div class="breadcrumb">Study Notes / Understanding Business / <span>Cyber Culture — Session 2</span></div>
-      <div class="page-title">Cyber Culture: Training and Awareness — Session 2</div>
-      <div class="page-meta">Training vs awareness vs education, compliance drivers, effective design, and the PLUM application exercises</div>
+      <div class="intro">
+        <strong>Core premise:</strong> Training, awareness, and education are
+        three distinct but complementary levers for culture change. They serve
+        different purposes and require different design approaches.
+        Understanding what each does — and does not do — is essential for
+        building a coherent security culture programme.
+      </div>
+
+      <!-- SECTION 1: Three concepts distinguished -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <div class="section-title">
+            Training vs Awareness vs Education — The Key Distinctions
+          </div>
+          <div class="section-meta">3 CONCEPTS</div>
+        </div>
+        <div class="three-col">
+          <div class="col-card" style="--c: #8b5cf6">
+            <div class="col-card-title">Awareness</div>
+            <div class="col-card-tag">ATTRACT ATTENTION</div>
+            <div class="col-card-desc">
+              Designed to capture attention and shift perceptions. The goal is
+              to convince everyone that security is their responsibility — not
+              just the IT team's. Awareness is broad, continuous, and
+              message-driven.
+            </div>
+            <ul>
+              <li>Posters, newsletters, simulated phishing campaigns</li>
+              <li>Short, repeatable, low-effort to consume</li>
+              <li>Works at scale across the entire workforce</li>
+            </ul>
+          </div>
+          <div class="col-card" style="--c: #3b82f6">
+            <div class="col-card-title">Training</div>
+            <div class="col-card-tag">DEVELOP SKILLS</div>
+            <div class="col-card-desc">
+              Builds specific skills and competence — e.g. how to recognise a
+              social engineering attempt, how to use a security tool, or how to
+              follow a specific standard. Training is focused, practised, and
+              often instructor-led.
+            </div>
+            <ul>
+              <li>Can target a tool, a standard, or a skill set</li>
+              <li>Requires practice to embed learning</li>
+              <li>Can lead to certification; usually instruction-led</li>
+            </ul>
+          </div>
+          <div class="col-card" style="--c: #10b981">
+            <div class="col-card-title">Education</div>
+            <div class="col-card-tag">BUILD KNOWLEDGE</div>
+            <div class="col-card-desc">
+              Deeper than awareness — education develops conceptual
+              understanding and helps correct misconceptions. It builds the
+              judgement and reasoning needed to make good security decisions
+              rather than just follow rules.
+            </div>
+            <ul>
+              <li>Addresses gaps and incorrect beliefs</li>
+              <li>Helps embed general security concepts</li>
+              <li>Supports long-term behaviour change</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="compliance-box">
+          <strong>Compliance vs Culture — An Important Distinction:</strong>
+          Cyber compliance is related to — but meaningfully different from —
+          security culture. Training and awareness are used for both purposes,
+          but their design intent differs. Compliance-driven training satisfies
+          an external obligation; culture-driven training aims to shift internal
+          behaviour and belief. Organisations often confuse the two, delivering
+          compliance training and expecting cultural change.
+          <div class="compliance-tags">
+            <span class="ctag">ISO 27001 / other certification</span>
+            <span class="ctag">Legal — GDPR</span>
+            <span class="ctag">Contractual — supplier / customer</span>
+            <span class="ctag">Sector regulation</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: Awareness Design -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <div class="section-title">Designing Effective Awareness</div>
+          <div class="section-meta">PURPOSE · DESIGN PRINCIPLES</div>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.7;
+          "
+        >
+          Effective awareness messages are genuinely difficult to develop. The
+          goal is not just to inform — it is to change perception. Most security
+          awareness fails because it is generic, infrequent, and perceived as
+          irrelevant to the recipient's actual work and life.
+        </p>
+        <div class="tips-grid">
+          <div class="tip" style="--c: #8b5cf6">
+            <div class="tip-icon">🎯</div>
+            <div class="tip-text">
+              <strong>Make it Relevant to the Individual</strong>People engage
+              with messages that connect to their specific role,
+              responsibilities, and personal life. Generic "everyone must be
+              secure" messaging has low impact. Segment your audience and tailor
+              content accordingly.
+            </div>
+          </div>
+          <div class="tip" style="--c: #3b82f6">
+            <div class="tip-icon">✂️</div>
+            <div class="tip-text">
+              <strong>Less is More — Avoid Information Overload</strong>A single
+              clear, memorable message delivered consistently outperforms an
+              exhaustive information dump. Prioritise the behaviours that matter
+              most and reinforce them repeatedly rather than covering everything
+              at once.
+            </div>
+          </div>
+          <div class="tip" style="--c: #10b981">
+            <div class="tip-icon">💡</div>
+            <div class="tip-text">
+              <strong>Be Innovative and Coordinated</strong>Novel formats —
+              gamification, storytelling, video, simulated incidents — attract
+              attention that traditional presentations and policy documents do
+              not. Coordinate messaging across channels to reinforce rather than
+              contradict.
+            </div>
+          </div>
+          <div class="tip" style="--c: #f59e0b">
+            <div class="tip-icon">🔁</div>
+            <div class="tip-text">
+              <strong>Make it Continuous, Not Annual</strong>Annual security
+              training events do not change culture. Awareness must be a
+              continuous background presence — short, regular touchpoints that
+              keep security visible and normalise secure behaviour as a daily
+              habit.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: Training Design -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <div class="section-title">Designing Effective Training</div>
+          <div class="section-meta">5 CHARACTERISTICS</div>
+        </div>
+        <div class="char-list">
+          <div class="char" style="--c: #3b82f6">
+            <div class="char-num">01</div>
+            <div class="char-text">
+              <strong>Develops Skills and Competence</strong>Training is not
+              about awareness — it is about building the ability to do
+              something. Examples: recognising a social engineering attack,
+              configuring a firewall rule, securely handling personal data under
+              GDPR.
+            </div>
+          </div>
+          <div class="char" style="--c: #6366f1">
+            <div class="char-num">02</div>
+            <div class="char-text">
+              <strong>Focused Scope</strong>Effective training targets a
+              specific tool, standard, or skill. Broad "general security"
+              training dilutes impact. Targeted programmes with a clear learning
+              outcome produce measurable competence improvement.
+            </div>
+          </div>
+          <div class="char" style="--c: #8b5cf6">
+            <div class="char-num">03</div>
+            <div class="char-text">
+              <strong>Practice is Required to Embed Skills</strong>Knowledge
+              alone does not produce competence. Skills must be practised —
+              through exercises, simulations, labs, or real-world application —
+              to move from understanding to reliable behaviour under pressure.
+            </div>
+          </div>
+          <div class="char" style="--c: #14b8a6">
+            <div class="char-num">04</div>
+            <div class="char-text">
+              <strong>Improves Performance and Productivity</strong
+              >Well-designed security training reduces errors, speeds up secure
+              processes, and reduces the burden on support and incident response
+              teams. Frame it as an operational improvement, not just a security
+              obligation.
+            </div>
+          </div>
+          <div class="char" style="--c: #10b981">
+            <div class="char-num">05</div>
+            <div class="char-text">
+              <strong>Can Lead to Certification — Usually Instructor-Led</strong
+              >Formal training programmes may lead to recognised qualifications
+              (e.g. CISSP, CompTIA Security+, ISO 27001 Lead Implementer). These
+              provide external validation and are typically instructor-delivered
+              rather than self-paced.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: Education -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <div class="section-title">Education — Going Deeper</div>
+          <div class="section-meta">KNOWLEDGE · JUDGEMENT</div>
+        </div>
+        <div class="edu-list">
+          <div class="edu" style="--c: #10b981">
+            <div class="edu-title">
+              Education Develops Understanding, Not Just Compliance
+            </div>
+            <div class="edu-desc">
+              Education is about learning why security matters and what the real
+              risks are — not just what the rules say. It is more in-depth than
+              awareness, covering topics such as how attacks work, what data
+              protection means in practice, and how to assess risk.
+            </div>
+          </div>
+          <div class="edu" style="--c: #3b82f6">
+            <div class="edu-title">
+              Corrects Misconceptions and Knowledge Gaps
+            </div>
+            <div class="edu-desc">
+              Employees often hold incomplete or incorrect beliefs about
+              security — e.g. "I don't have anything worth stealing", "IT will
+              catch it", "strong passwords are enough". Education specifically
+              addresses these gaps with accurate, contextualised information.
+            </div>
+          </div>
+          <div class="edu" style="--c: #8b5cf6">
+            <div class="edu-title">Builds Judgement and Reasoning</div>
+            <div class="edu-desc">
+              Rules cannot cover every situation. Education develops the
+              knowledge and conceptual understanding needed to make good
+              security decisions in novel circumstances — situations not covered
+              by a specific policy or procedure.
+            </div>
+          </div>
+          <div class="edu" style="--c: #14b8a6">
+            <div class="edu-title">Embeds General Security Concepts</div>
+            <div class="edu-desc">
+              Good security education instils durable concepts — the value of
+              least privilege, why multi-factor authentication works, why social
+              engineering is effective — that transfer across roles, systems,
+              and organisations throughout a career.
+            </div>
+          </div>
+        </div>
+        <div class="nb-box">
+          <strong>N.B.:</strong> Making every employee read the security policy
+          is not security training or education. Policy acknowledgement is a
+          compliance activity — it does not develop skills, correct
+          misconceptions, or build the judgement needed for genuine culture
+          change.
+        </div>
+      </div>
+
+      <!-- SECTION 5: PLUM Application Exercise -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <div class="section-title">
+            PLUM Application Exercise — Training and Awareness
+          </div>
+          <div class="section-meta">APP. EX. · LINUX TEAM PRIORITY</div>
+        </div>
+        <div
+          style="
+            background: rgba(59, 130, 246, 0.04);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-left: 3px solid var(--blue);
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+          "
+        >
+          <p
+            style="
+              font-size: 0.78rem;
+              font-weight: 700;
+              color: var(--text);
+              margin-bottom: 6px;
+            "
+          >
+            Scenario 1 — General Good Practice
+          </p>
+          <p
+            style="
+              font-size: 0.75rem;
+              color: var(--text-muted);
+              line-height: 1.65;
+            "
+          >
+            PLUM's CISO has flagged that the current security training is not
+            working and wants to return to basics. You have been asked to advise
+            on good practice before escalating to senior management. Two
+            deliverables are required:
+          </p>
+          <ul
+            style="
+              margin-top: 8px;
+              padding-left: 16px;
+              display: flex;
+              flex-direction: column;
+              gap: 4px;
+            "
+          >
+            <li style="font-size: 0.74rem; color: var(--text-muted)">
+              Identify what makes effective training in general — produce 5
+              specific tips for PLUM
+            </li>
+            <li style="font-size: 0.74rem; color: var(--text-muted)">
+              Identify novel awareness campaigns used by other organisations —
+              select one and justify why it would work for PLUM's culture change
+              goals
+            </li>
+          </ul>
+        </div>
+        <div
+          style="
+            background: rgba(239, 68, 68, 0.04);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-left: 3px solid var(--red);
+            border-radius: 8px;
+            padding: 14px 18px;
+          "
+        >
+          <p
+            style="
+              font-size: 0.78rem;
+              font-weight: 700;
+              color: var(--text);
+              margin-bottom: 6px;
+            "
+          >
+            Scenario 2 — Linux Team Priority Programme
+          </p>
+          <p
+            style="
+              font-size: 0.75rem;
+              color: var(--text-muted);
+              line-height: 1.65;
+              margin-bottom: 6px;
+            "
+          >
+            Even before completing the full culture assessment, it is clear that
+            the Linux team requires urgent attention given the nature of their
+            privileged technical role. Senior management requires a programme as
+            a priority. Two deliverables are required:
+          </p>
+          <ul
+            style="
+              padding-left: 16px;
+              display: flex;
+              flex-direction: column;
+              gap: 4px;
+            "
+          >
+            <li style="font-size: 0.74rem; color: var(--text-muted)">
+              <strong style="color: var(--text)">3 awareness activities</strong>
+              — designed to effectively engage the Linux team in developing a
+              secure culture within their specific work and practices
+            </li>
+            <li style="font-size: 0.74rem; color: var(--text-muted)">
+              <strong style="color: var(--text)">1 training event</strong> —
+              developed for the same team, with a content outline covering what
+              should be included and why
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- SECTION 6: Conclusion and Tips -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <div class="section-title">
+            Cyber Culture Conclusion — Summary and Practical Tips
+          </div>
+          <div class="section-meta">9 TIPS</div>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.7;
+          "
+        >
+          Perception drives behaviour — how people think about security directly
+          determines how they act. Culture change requires more than training
+          events; it demands a sustained, multi-channel programme embedded in
+          the organisation's identity.
+        </p>
+        <div class="conc-grid">
+          <div class="conc" style="--c: #14b8a6">
+            <div class="conc-title">
+              Engage at All Levels — Starting from the Top
+            </div>
+            <div class="conc-desc">
+              Culture change demands real engagement from every level of the
+              organisation. Senior leaders must visibly model secure behaviour
+              and make the case for why it matters — making issues relevant to
+              both professional and personal life.
+            </div>
+          </div>
+          <div class="conc" style="--c: #8b5cf6">
+            <div class="conc-title">Build a Champions Network</div>
+            <div class="conc-desc">
+              Identify and develop security champions at all levels with access
+              to training and clear benefits. Peer influence is more powerful
+              than top-down instruction — champions make security conversations
+              happen organically.
+            </div>
+          </div>
+          <div class="conc" style="--c: #3b82f6">
+            <div class="conc-title">Provide a Shared Resource Hub</div>
+            <div class="conc-desc">
+              Create a central, accessible repository of practical security
+              resources that all staff can access and feel ownership of —
+              one-stop shop for guidance, tips, and clear reporting pathways for
+              suspected incidents or breaches.
+            </div>
+          </div>
+          <div class="conc" style="--c: #10b981">
+            <div class="conc-title">Clear Breach Reporting Route</div>
+            <div class="conc-desc">
+              Staff must know exactly how and where to report a potential breach
+              or suspicious activity — simply and quickly. Complexity or
+              ambiguity in reporting channels leads to delayed responses and
+              unreported incidents.
+            </div>
+          </div>
+          <div class="conc" style="--c: #f59e0b">
+            <div class="conc-title">Create a No-Blame Culture</div>
+            <div class="conc-desc">
+              Openness and transparency require psychological safety. Reward
+              reporting and near-miss disclosure rather than penalising them.
+              Fear of blame suppresses the information flow that enables
+              effective incident response.
+            </div>
+          </div>
+          <div class="conc" style="--c: #ef4444">
+            <div class="conc-title">Embed Behaviour in Promotion and Goals</div>
+            <div class="conc-desc">
+              Build secure behaviour into performance objectives and promotion
+              criteria. When security conduct is visibly valued and rewarded —
+              not just compliance — it signals that culture is genuine rather
+              than performative.
+            </div>
+          </div>
+          <div class="conc" style="--c: #6366f1">
+            <div class="conc-title">Link to Mission, Vision and Strategy</div>
+            <div class="conc-desc">
+              Security culture must be anchored in organisational purpose. When
+              staff understand how security protects the mission they care about
+              — the products they build, the clients they serve — engagement
+              increases substantially.
+            </div>
+          </div>
+          <div class="conc" style="--c: #orange">
+            <div class="conc-title">Perception Drives Behaviour</div>
+            <div class="conc-desc">
+              The fundamental insight: what people believe about security
+              determines how they act. Culture change programmes must address
+              perceptions — not just compliance rates or training completions —
+              to produce durable behavioural shift.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <strong>Session 2 — Unifying Principle:</strong> Training, awareness,
+        and education each play a distinct role. Awareness attracts attention
+        and shifts perception; training builds specific skills and competence;
+        education develops the deeper knowledge and judgement that make secure
+        behaviour durable. Culture change requires all three — designed for
+        their distinct purposes, coordinated across the organisation, and
+        sustained over time.
+      </div>
+
+      <!-- Quiz Section -->
+      <div class="section" style="margin-top: 40px">
+        <div class="section-header">
+          <div class="section-title">🎯 Test Your Knowledge</div>
+          <div class="section-meta">5 QUESTIONS</div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
     </div>
-    <div class="header-pill">Study Notes</div>
-  </div>
 
-  <div class="intro">
-    <strong>Core premise:</strong> Training, awareness, and education are three distinct but complementary levers for culture change. They serve different purposes and require different design approaches. Understanding what each does — and does not do — is essential for building a coherent security culture programme.
-  </div>
+    <script>
+      const quizQuestions = [
+        {
+          question:
+            "What is the key difference between awareness and training?",
+          options: [
+            "They are the same thing",
+            "Awareness shifts perception; training builds specific skills",
+            "Training is cheaper than awareness",
+            "Awareness is only for managers",
+          ],
+          correct: 1,
+          explanation:
+            "Awareness attracts attention and shifts perception, while training builds specific skills and competence.",
+        },
+        {
+          question:
+            "Why is 'perception drives behaviour' a fundamental insight?",
+          options: [
+            "Perceptions are easy to measure",
+            "What people believe about security determines how they act",
+            "Perception is the same as compliance",
+            "Behaviour cannot be changed through perception",
+          ],
+          correct: 1,
+          explanation:
+            "What people believe about security determines how they act. Culture change must address perceptions to produce durable behavioural shift.",
+        },
+        {
+          question:
+            "Why should secure behaviour be embedded in promotion criteria?",
+          options: [
+            "To reduce training costs",
+            "To signal that security culture is genuine rather than performative",
+            "To satisfy compliance requirements",
+            "To increase HR workload",
+          ],
+          correct: 1,
+          explanation:
+            "When security conduct is visibly valued and rewarded in promotions and goals, it signals that culture is genuine rather than performative.",
+        },
+        {
+          question: "What role does education play in security culture?",
+          options: [
+            "It replaces training entirely",
+            "It develops deeper knowledge and judgement for durable secure behaviour",
+            "It is only for security professionals",
+            "It is less important than awareness",
+          ],
+          correct: 1,
+          explanation:
+            "Education develops the deeper knowledge and judgement that make secure behaviour durable.",
+        },
+        {
+          question:
+            "Why must security culture be linked to mission, vision, and strategy?",
+          options: [
+            "It is a regulatory requirement",
+            "Staff engagement increases when they understand how security protects the mission they care about",
+            "It simplifies documentation",
+            "It reduces security costs",
+          ],
+          correct: 1,
+          explanation:
+            "When staff understand how security protects the mission they care about — the products they build, the clients they serve — engagement increases substantially.",
+        },
+      ];
 
-  <!-- SECTION 1: Three concepts distinguished -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <div class="section-title">Training vs Awareness vs Education — The Key Distinctions</div>
-      <div class="section-meta">3 CONCEPTS</div>
-    </div>
-    <div class="three-col">
-      <div class="col-card" style="--c:#8b5cf6">
-        <div class="col-card-title">Awareness</div>
-        <div class="col-card-tag">ATTRACT ATTENTION</div>
-        <div class="col-card-desc">Designed to capture attention and shift perceptions. The goal is to convince everyone that security is their responsibility — not just the IT team's. Awareness is broad, continuous, and message-driven.</div>
-        <ul>
-          <li>Posters, newsletters, simulated phishing campaigns</li>
-          <li>Short, repeatable, low-effort to consume</li>
-          <li>Works at scale across the entire workforce</li>
-        </ul>
-      </div>
-      <div class="col-card" style="--c:#3b82f6">
-        <div class="col-card-title">Training</div>
-        <div class="col-card-tag">DEVELOP SKILLS</div>
-        <div class="col-card-desc">Builds specific skills and competence — e.g. how to recognise a social engineering attempt, how to use a security tool, or how to follow a specific standard. Training is focused, practised, and often instructor-led.</div>
-        <ul>
-          <li>Can target a tool, a standard, or a skill set</li>
-          <li>Requires practice to embed learning</li>
-          <li>Can lead to certification; usually instruction-led</li>
-        </ul>
-      </div>
-      <div class="col-card" style="--c:#10b981">
-        <div class="col-card-title">Education</div>
-        <div class="col-card-tag">BUILD KNOWLEDGE</div>
-        <div class="col-card-desc">Deeper than awareness — education develops conceptual understanding and helps correct misconceptions. It builds the judgement and reasoning needed to make good security decisions rather than just follow rules.</div>
-        <ul>
-          <li>Addresses gaps and incorrect beliefs</li>
-          <li>Helps embed general security concepts</li>
-          <li>Supports long-term behaviour change</li>
-        </ul>
-      </div>
-    </div>
+      function createQuiz() {
+        const container = document.getElementById("quiz-container");
+        let html = '<div style="display:flex;flex-direction:column;gap:16px;">';
+        quizQuestions.forEach((q, i) => {
+          html += `<div class="quiz-card" id="q${i}" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;"><div style="font-weight:600;color:var(--text);margin-bottom:14px;font-size:0.9rem;"><span style="color:var(--blue);font-family:'JetBrains Mono',monospace;font-size:0.75rem;">Q${i + 1}</span> ${q.question}</div><div style="display:flex;flex-direction:column;gap:8px;">${q.options.map((opt, j) => `<label style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:white;border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:0.84rem;"><input type="radio" name="q${i}" value="${j}" style="accent-color:var(--blue);"><span>${opt}</span></label>`).join("")}</div><div id="result${i}" style="margin-top:14px;display:none;"></div></div>`;
+        });
+        html +=
+          '</div><button onclick="checkAnswers()" style="margin-top:20px;padding:14px 28px;background:linear-gradient(135deg,var(--blue),var(--purple));color:white;border:none;border-radius:10px;font-weight:600;cursor:pointer;font-size:0.95rem;">Check Answers</button><div id="score" style="margin-top:16px;display:none;"></div>';
+        container.innerHTML = html;
+      }
 
-    <div class="compliance-box">
-      <strong>Compliance vs Culture — An Important Distinction:</strong> Cyber compliance is related to — but meaningfully different from — security culture. Training and awareness are used for both purposes, but their design intent differs. Compliance-driven training satisfies an external obligation; culture-driven training aims to shift internal behaviour and belief. Organisations often confuse the two, delivering compliance training and expecting cultural change.
-      <div class="compliance-tags">
-        <span class="ctag">ISO 27001 / other certification</span>
-        <span class="ctag">Legal — GDPR</span>
-        <span class="ctag">Contractual — supplier / customer</span>
-        <span class="ctag">Sector regulation</span>
-      </div>
-    </div>
-  </div>
+      function checkAnswers() {
+        let score = 0;
+        quizQuestions.forEach((q, i) => {
+          const selected = document.querySelector(
+            `input[name="q${i}"]:checked`,
+          );
+          const resultDiv = document.getElementById(`result${i}`);
+          const card = document.getElementById(`q${i}`);
+          if (selected) {
+            if (parseInt(selected.value) === q.correct) {
+              score++;
+              card.style.borderColor = "var(--green)";
+              card.style.background = "rgba(16,185,129,0.05)";
+              resultDiv.innerHTML = `<div style="color:var(--green);font-size:0.85rem;font-weight:500;">✓ Correct!</div><div style="color:var(--text-muted);font-size:0.8rem;margin-top:4px;">${q.explanation}</div>`;
+            } else {
+              card.style.borderColor = "var(--red)";
+              card.style.background = "rgba(239,68,68,0.05)";
+              resultDiv.innerHTML = `<div style="color:var(--red);font-size:0.85rem;font-weight:500;">✗ Incorrect</div><div style="color:var(--text-muted);font-size:0.8rem;margin-top:4px;">${q.explanation}</div>`;
+            }
+            resultDiv.style.display = "block";
+          }
+        });
+        const scoreDiv = document.getElementById("score");
+        const pct = Math.round((score / quizQuestions.length) * 100);
+        scoreDiv.innerHTML = `<div style="padding:16px 20px;background:var(--surface);border-radius:10px;border:1px solid var(--border);"><span style="font-size:1.1rem;font-weight:700;color:${pct >= 70 ? "var(--green)" : "var(--red)"};">${score}/${quizQuestions.length}</span> <span style="color:var(--text-muted);font-size:0.9rem;">(${pct}%) ${pct >= 70 ? "🎉 Great job!" : "Keep studying!"}</span></div>`;
+        scoreDiv.style.display = "block";
+      }
 
-  <!-- SECTION 2: Awareness Design -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">02</span>
-      <div class="section-title">Designing Effective Awareness</div>
-      <div class="section-meta">PURPOSE · DESIGN PRINCIPLES</div>
-    </div>
-    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">Effective awareness messages are genuinely difficult to develop. The goal is not just to inform — it is to change perception. Most security awareness fails because it is generic, infrequent, and perceived as irrelevant to the recipient's actual work and life.</p>
-    <div class="tips-grid">
-      <div class="tip" style="--c:#8b5cf6">
-        <div class="tip-icon">🎯</div>
-        <div class="tip-text"><strong>Make it Relevant to the Individual</strong>People engage with messages that connect to their specific role, responsibilities, and personal life. Generic "everyone must be secure" messaging has low impact. Segment your audience and tailor content accordingly.</div>
-      </div>
-      <div class="tip" style="--c:#3b82f6">
-        <div class="tip-icon">✂️</div>
-        <div class="tip-text"><strong>Less is More — Avoid Information Overload</strong>A single clear, memorable message delivered consistently outperforms an exhaustive information dump. Prioritise the behaviours that matter most and reinforce them repeatedly rather than covering everything at once.</div>
-      </div>
-      <div class="tip" style="--c:#10b981">
-        <div class="tip-icon">💡</div>
-        <div class="tip-text"><strong>Be Innovative and Coordinated</strong>Novel formats — gamification, storytelling, video, simulated incidents — attract attention that traditional presentations and policy documents do not. Coordinate messaging across channels to reinforce rather than contradict.</div>
-      </div>
-      <div class="tip" style="--c:#f59e0b">
-        <div class="tip-icon">🔁</div>
-        <div class="tip-text"><strong>Make it Continuous, Not Annual</strong>Annual security training events do not change culture. Awareness must be a continuous background presence — short, regular touchpoints that keep security visible and normalise secure behaviour as a daily habit.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 3: Training Design -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">03</span>
-      <div class="section-title">Designing Effective Training</div>
-      <div class="section-meta">5 CHARACTERISTICS</div>
-    </div>
-    <div class="char-list">
-      <div class="char" style="--c:#3b82f6">
-        <div class="char-num">01</div>
-        <div class="char-text"><strong>Develops Skills and Competence</strong>Training is not about awareness — it is about building the ability to do something. Examples: recognising a social engineering attack, configuring a firewall rule, securely handling personal data under GDPR.</div>
-      </div>
-      <div class="char" style="--c:#6366f1">
-        <div class="char-num">02</div>
-        <div class="char-text"><strong>Focused Scope</strong>Effective training targets a specific tool, standard, or skill. Broad "general security" training dilutes impact. Targeted programmes with a clear learning outcome produce measurable competence improvement.</div>
-      </div>
-      <div class="char" style="--c:#8b5cf6">
-        <div class="char-num">03</div>
-        <div class="char-text"><strong>Practice is Required to Embed Skills</strong>Knowledge alone does not produce competence. Skills must be practised — through exercises, simulations, labs, or real-world application — to move from understanding to reliable behaviour under pressure.</div>
-      </div>
-      <div class="char" style="--c:#14b8a6">
-        <div class="char-num">04</div>
-        <div class="char-text"><strong>Improves Performance and Productivity</strong>Well-designed security training reduces errors, speeds up secure processes, and reduces the burden on support and incident response teams. Frame it as an operational improvement, not just a security obligation.</div>
-      </div>
-      <div class="char" style="--c:#10b981">
-        <div class="char-num">05</div>
-        <div class="char-text"><strong>Can Lead to Certification — Usually Instructor-Led</strong>Formal training programmes may lead to recognised qualifications (e.g. CISSP, CompTIA Security+, ISO 27001 Lead Implementer). These provide external validation and are typically instructor-delivered rather than self-paced.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 4: Education -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">04</span>
-      <div class="section-title">Education — Going Deeper</div>
-      <div class="section-meta">KNOWLEDGE · JUDGEMENT</div>
-    </div>
-    <div class="edu-list">
-      <div class="edu" style="--c:#10b981">
-        <div class="edu-title">Education Develops Understanding, Not Just Compliance</div>
-        <div class="edu-desc">Education is about learning why security matters and what the real risks are — not just what the rules say. It is more in-depth than awareness, covering topics such as how attacks work, what data protection means in practice, and how to assess risk.</div>
-      </div>
-      <div class="edu" style="--c:#3b82f6">
-        <div class="edu-title">Corrects Misconceptions and Knowledge Gaps</div>
-        <div class="edu-desc">Employees often hold incomplete or incorrect beliefs about security — e.g. "I don't have anything worth stealing", "IT will catch it", "strong passwords are enough". Education specifically addresses these gaps with accurate, contextualised information.</div>
-      </div>
-      <div class="edu" style="--c:#8b5cf6">
-        <div class="edu-title">Builds Judgement and Reasoning</div>
-        <div class="edu-desc">Rules cannot cover every situation. Education develops the knowledge and conceptual understanding needed to make good security decisions in novel circumstances — situations not covered by a specific policy or procedure.</div>
-      </div>
-      <div class="edu" style="--c:#14b8a6">
-        <div class="edu-title">Embeds General Security Concepts</div>
-        <div class="edu-desc">Good security education instils durable concepts — the value of least privilege, why multi-factor authentication works, why social engineering is effective — that transfer across roles, systems, and organisations throughout a career.</div>
-      </div>
-    </div>
-    <div class="nb-box">
-      <strong>N.B.:</strong> Making every employee read the security policy is not security training or education. Policy acknowledgement is a compliance activity — it does not develop skills, correct misconceptions, or build the judgement needed for genuine culture change.
-    </div>
-  </div>
-
-  <!-- SECTION 5: PLUM Application Exercise -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">05</span>
-      <div class="section-title">PLUM Application Exercise — Training and Awareness</div>
-      <div class="section-meta">APP. EX. · LINUX TEAM PRIORITY</div>
-    </div>
-    <div style="background:rgba(59,130,246,0.04);border:1px solid rgba(59,130,246,0.2);border-left:3px solid var(--blue);border-radius:8px;padding:14px 18px;margin-bottom:12px;">
-      <p style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:6px;">Scenario 1 — General Good Practice</p>
-      <p style="font-size:0.75rem;color:var(--text-muted);line-height:1.65;">PLUM's CISO has flagged that the current security training is not working and wants to return to basics. You have been asked to advise on good practice before escalating to senior management. Two deliverables are required:</p>
-      <ul style="margin-top:8px;padding-left:16px;display:flex;flex-direction:column;gap:4px;">
-        <li style="font-size:0.74rem;color:var(--text-muted);">Identify what makes effective training in general — produce 5 specific tips for PLUM</li>
-        <li style="font-size:0.74rem;color:var(--text-muted);">Identify novel awareness campaigns used by other organisations — select one and justify why it would work for PLUM's culture change goals</li>
-      </ul>
-    </div>
-    <div style="background:rgba(239,68,68,0.04);border:1px solid rgba(239,68,68,0.2);border-left:3px solid var(--red);border-radius:8px;padding:14px 18px;">
-      <p style="font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:6px;">Scenario 2 — Linux Team Priority Programme</p>
-      <p style="font-size:0.75rem;color:var(--text-muted);line-height:1.65;margin-bottom:6px;">Even before completing the full culture assessment, it is clear that the Linux team requires urgent attention given the nature of their privileged technical role. Senior management requires a programme as a priority. Two deliverables are required:</p>
-      <ul style="padding-left:16px;display:flex;flex-direction:column;gap:4px;">
-        <li style="font-size:0.74rem;color:var(--text-muted);"><strong style="color:var(--text);">3 awareness activities</strong> — designed to effectively engage the Linux team in developing a secure culture within their specific work and practices</li>
-        <li style="font-size:0.74rem;color:var(--text-muted);"><strong style="color:var(--text);">1 training event</strong> — developed for the same team, with a content outline covering what should be included and why</li>
-      </ul>
-    </div>
-  </div>
-
-  <!-- SECTION 6: Conclusion and Tips -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">06</span>
-      <div class="section-title">Cyber Culture Conclusion — Summary and Practical Tips</div>
-      <div class="section-meta">9 TIPS</div>
-    </div>
-    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">Perception drives behaviour — how people think about security directly determines how they act. Culture change requires more than training events; it demands a sustained, multi-channel programme embedded in the organisation's identity.</p>
-    <div class="conc-grid">
-      <div class="conc" style="--c:#14b8a6">
-        <div class="conc-title">Engage at All Levels — Starting from the Top</div>
-        <div class="conc-desc">Culture change demands real engagement from every level of the organisation. Senior leaders must visibly model secure behaviour and make the case for why it matters — making issues relevant to both professional and personal life.</div>
-      </div>
-      <div class="conc" style="--c:#8b5cf6">
-        <div class="conc-title">Build a Champions Network</div>
-        <div class="conc-desc">Identify and develop security champions at all levels with access to training and clear benefits. Peer influence is more powerful than top-down instruction — champions make security conversations happen organically.</div>
-      </div>
-      <div class="conc" style="--c:#3b82f6">
-        <div class="conc-title">Provide a Shared Resource Hub</div>
-        <div class="conc-desc">Create a central, accessible repository of practical security resources that all staff can access and feel ownership of — one-stop shop for guidance, tips, and clear reporting pathways for suspected incidents or breaches.</div>
-      </div>
-      <div class="conc" style="--c:#10b981">
-        <div class="conc-title">Clear Breach Reporting Route</div>
-        <div class="conc-desc">Staff must know exactly how and where to report a potential breach or suspicious activity — simply and quickly. Complexity or ambiguity in reporting channels leads to delayed responses and unreported incidents.</div>
-      </div>
-      <div class="conc" style="--c:#f59e0b">
-        <div class="conc-title">Create a No-Blame Culture</div>
-        <div class="conc-desc">Openness and transparency require psychological safety. Reward reporting and near-miss disclosure rather than penalising them. Fear of blame suppresses the information flow that enables effective incident response.</div>
-      </div>
-      <div class="conc" style="--c:#ef4444">
-        <div class="conc-title">Embed Behaviour in Promotion and Goals</div>
-        <div class="conc-desc">Build secure behaviour into performance objectives and promotion criteria. When security conduct is visibly valued and rewarded — not just compliance — it signals that culture is genuine rather than performative.</div>
-      </div>
-      <div class="conc" style="--c:#6366f1">
-        <div class="conc-title">Link to Mission, Vision and Strategy</div>
-        <div class="conc-desc">Security culture must be anchored in organisational purpose. When staff understand how security protects the mission they care about — the products they build, the clients they serve — engagement increases substantially.</div>
-      </div>
-      <div class="conc" style="--c:#orange">
-        <div class="conc-title">Perception Drives Behaviour</div>
-        <div class="conc-desc">The fundamental insight: what people believe about security determines how they act. Culture change programmes must address perceptions — not just compliance rates or training completions — to produce durable behavioural shift.</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="principle">
-    <strong>Session 2 — Unifying Principle:</strong> Training, awareness, and education each play a distinct role. Awareness attracts attention and shifts perception; training builds specific skills and competence; education develops the deeper knowledge and judgement that make secure behaviour durable. Culture change requires all three — designed for their distinct purposes, coordinated across the organisation, and sustained over time.
-  </div>
-
-</div>
-</body>
+      document.addEventListener("DOMContentLoaded", createQuiz);
+    </script>
+  </body>
 </html>

@@ -888,6 +888,134 @@
           </div>
         </div>
       </section>
+
+      <!-- Quiz Section -->
+      <div class="section" style="margin-top: 40px">
+        <div class="section-header">
+          <div class="section-title">🎯 Test Your Knowledge</div>
+          <div class="section-meta">5 QUESTIONS</div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+
+      <script>
+        const quizQuestions = [
+          {
+            question: "What does SAST analyze?",
+            options: [
+              "Running applications",
+              "Source code (static analysis)",
+              "Network traffic",
+              "User behavior",
+            ],
+            correct: 1,
+            explanation:
+              "SAST (Static Application Security Testing) analyzes source code without executing it.",
+          },
+          {
+            question:
+              "What is the difference between Black Box and White Box testing?",
+            options: [
+              "Black Box is faster",
+              "Black Box has no internal knowledge; White Box has full source access",
+              "White Box is external only",
+              "There is no difference",
+            ],
+            correct: 1,
+            explanation:
+              "Black Box simulates external attack with no internal knowledge; White Box has full source code access.",
+          },
+          {
+            question: "What does DAST test?",
+            options: [
+              "Source code files",
+              "Running applications from the outside",
+              "Database schemas",
+              "Network topology",
+            ],
+            correct: 1,
+            explanation:
+              "DAST (Dynamic Application Security Testing) tests running applications from an external perspective.",
+          },
+          {
+            question: "What is configuration management designed to prevent?",
+            options: [
+              "Code bugs",
+              "Deployment errors and configuration drift",
+              "User mistakes",
+              "Hardware failures",
+            ],
+            correct: 1,
+            explanation:
+              "Automated configuration management prevents deployment errors and ensures consistent configurations.",
+          },
+          {
+            question: "What is Red Teaming?",
+            options: [
+              "Basic vulnerability scanning",
+              "Advanced adversarial exercises simulating real attackers",
+              "Code review process",
+              "User training",
+            ],
+            correct: 1,
+            explanation:
+              "Red teaming involves advanced adversarial exercises that simulate real-world attackers.",
+          },
+        ];
+
+        function createQuiz() {
+          const container = document.getElementById("quiz-container");
+          let html =
+            '<div style="display:flex;flex-direction:column;gap:20px;">';
+          quizQuestions.forEach((q, i) => {
+            html += `<div class="quiz-question" style="background:rgba(99,102,241,0.03);border:1px solid rgba(99,102,241,0.15);border-radius:8px;padding:20px;">
+              <div style="font-weight:600;color:var(--text);margin-bottom:15px;">${i + 1}. ${q.question}</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">`;
+            q.options.forEach((opt, j) => {
+              html += `<label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;border-radius:6px;border:1px solid rgba(99,102,241,0.1);transition:all 0.2s;">
+                <input type="radio" name="q${i}" value="${j}" style="accent-color:var(--purple);">
+                <span style="color:var(--text-muted);">${opt}</span>
+              </label>`;
+            });
+            html += `</div><div class="feedback" style="display:none;margin-top:15px;padding:12px;border-radius:6px;"></div></div>`;
+          });
+          html +=
+            '</div><button onclick="checkAnswers()" style="margin-top:25px;padding:15px 30px;background:linear-gradient(135deg,var(--purple),var(--blue));color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;width:100%;">Check Answers</button>';
+          html +=
+            '<div id="quiz-result" style="display:none;margin-top:20px;padding:20px;border-radius:8px;text-align:center;"></div>';
+          container.innerHTML = html;
+        }
+
+        function checkAnswers() {
+          let score = 0;
+          quizQuestions.forEach((q, i) => {
+            const selected = document.querySelector(
+              `input[name="q${i}"]:checked`,
+            );
+            const feedback = document.querySelectorAll(".feedback")[i];
+            const questionDiv = document.querySelectorAll(".quiz-question")[i];
+            if (selected && parseInt(selected.value) === q.correct) {
+              score++;
+              feedback.innerHTML = `<span style="color:#10b981;">✓ Correct!</span> ${q.explanation}`;
+              feedback.style.background = "rgba(16,185,129,0.1)";
+              questionDiv.style.borderColor = "#10b981";
+            } else {
+              feedback.innerHTML = `<span style="color:#ef4444;">✗ Incorrect.</span> ${q.explanation}`;
+              feedback.style.background = "rgba(239,68,68,0.1)";
+              questionDiv.style.borderColor = "#ef4444";
+            }
+            feedback.style.display = "block";
+          });
+          const result = document.getElementById("quiz-result");
+          const percentage = (score / quizQuestions.length) * 100;
+          result.style.display = "block";
+          result.style.background =
+            percentage >= 70 ? "rgba(16,185,129,0.1)" : "rgba(239,68,68,0.1)";
+          result.innerHTML = `<div style="font-size:1.5rem;font-weight:700;color:${percentage >= 70 ? "#10b981" : "#ef4444"};">${score}/${quizQuestions.length}</div><div style="color:var(--text-muted);">You scored ${percentage}%</div>`;
+        }
+
+        createQuiz();
+      </script>
     </div>
   </body>
 </html>

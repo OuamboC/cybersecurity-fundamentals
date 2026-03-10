@@ -1,223 +1,707 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cybersecurity Culture & Awareness</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-  :root {
-    --bg: #ffffff; --surface: #f8f9fc; --surface2: #f1f4f8;
-    --border: #e2e8f0; --border-hover: #cbd5e1;
-    --text: #0f172a; --text-muted: #475569; --text-dim: #94a3b8;
-    --blue: #3b82f6; --green: #10b981; --red: #ef4444;
-    --amber: #f59e0b; --purple: #8b5cf6; --teal: #14b8a6;
-    --orange: #f97316; --pink: #ec4899;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:var(--bg); font-family:'Inter',sans-serif; color:var(--text); min-height:100vh; padding:40px 24px; font-size:14px; line-height:1.6; }
-  .wrapper { max-width:1000px; margin:0 auto; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cybersecurity Culture & Awareness</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --border-hover: #cbd5e1;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --pink: #ec4899;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
 
-  .page-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:36px; padding-bottom:24px; border-bottom:1px solid var(--border); }
-  .breadcrumb { font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim); letter-spacing:0.05em; margin-bottom:8px; }
-  .breadcrumb span { color:var(--blue); }
-  .page-title { font-size:1.4rem; font-weight:700; color:var(--text); letter-spacing:-0.02em; }
-  .page-meta { font-size:0.78rem; color:var(--text-muted); margin-top:4px; }
-  .header-pill { font-family:'JetBrains Mono',monospace; font-size:0.7rem; padding:4px 12px; background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3); color:var(--blue); border-radius:4px; white-space:nowrap; margin-top:4px; }
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--blue);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
 
-  .section { margin-bottom:32px; }
-  .section-header { display:flex; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border); }
-  .section-title { font-size:0.88rem; font-weight:600; color:var(--text); }
-  .section-meta { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--text-dim); margin-left:auto; }
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
 
-  .intro-card { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--blue); border-radius:8px; padding:18px 20px; margin-bottom:32px; font-size:0.82rem; color:var(--text-muted); line-height:1.75; }
-  .intro-card strong { color:var(--text); font-weight:600; }
+      .intro-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 32px;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro-card strong {
+        color: var(--text);
+        font-weight: 600;
+      }
 
-  /* Stat banner */
-  .stat-banner { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:32px; }
-  .stat-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:18px 20px; border-top:2px solid var(--c, var(--blue)); display:flex; gap:16px; align-items:flex-start; }
-  .stat-num { font-family:'JetBrains Mono',monospace; font-size:1.6rem; font-weight:700; color:var(--c, var(--blue)); line-height:1; flex-shrink:0; }
-  .stat-body {}
-  .stat-label { font-size:0.8rem; font-weight:600; color:var(--text); margin-bottom:4px; }
-  .stat-source { font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--text-dim); }
+      /* Stat banner */
+      .stat-banner {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 32px;
+      }
+      .stat-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        border-top: 2px solid var(--c, var(--blue));
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .stat-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: var(--c, var(--blue));
+        line-height: 1;
+        flex-shrink: 0;
+      }
+      .stat-body {
+      }
+      .stat-label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .stat-source {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        color: var(--text-dim);
+      }
 
-  /* Culture pillars */
-  .pillar-list { display:flex; flex-direction:column; gap:10px; }
-  .pillar { display:grid; grid-template-columns:200px 1fr; align-items:start; gap:16px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--c, var(--blue)); border-radius:8px; padding:16px 18px; transition:box-shadow 0.2s; }
-  .pillar:hover { box-shadow:0 4px 16px rgba(0,0,0,0.08); }
-  .pillar-name { font-size:0.82rem; font-weight:600; color:var(--text); padding-top:2px; }
-  .pillar-desc { font-size:0.76rem; color:var(--text-muted); line-height:1.65; }
+      /* Culture pillars */
+      .pillar-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .pillar {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        align-items: start;
+        gap: 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 16px 18px;
+        transition: box-shadow 0.2s;
+      }
+      .pillar:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      }
+      .pillar-name {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--text);
+        padding-top: 2px;
+      }
+      .pillar-desc {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.65;
+      }
 
-  /* NCSC principle highlight */
-  .ncsc-card { background:rgba(59,130,246,0.04); border:1px solid rgba(59,130,246,0.2); border-left:3px solid var(--blue); border-radius:8px; padding:16px 20px; margin-bottom:12px; }
-  .ncsc-label { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--blue); margin-bottom:8px; letter-spacing:0.05em; }
-  .ncsc-quote { font-size:0.82rem; color:var(--text); font-style:italic; line-height:1.7; }
-  .ncsc-attr { font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--text-dim); margin-top:6px; }
+      /* NCSC principle highlight */
+      .ncsc-card {
+        background: rgba(59, 130, 246, 0.04);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+      }
+      .ncsc-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--blue);
+        margin-bottom: 8px;
+        letter-spacing: 0.05em;
+      }
+      .ncsc-quote {
+        font-size: 0.82rem;
+        color: var(--text);
+        font-style: italic;
+        line-height: 1.7;
+      }
+      .ncsc-attr {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        color: var(--text-dim);
+        margin-top: 6px;
+      }
 
-  /* Fear vs open grid */
-  .culture-compare { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-  .culture-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px 18px; border-top:2px solid var(--c, var(--red)); }
-  .culture-title { font-size:0.82rem; font-weight:600; margin-bottom:10px; display:flex; align-items:center; gap:6px; color:var(--text); }
-  .culture-list { display:flex; flex-direction:column; gap:5px; }
-  .culture-item { font-size:0.75rem; color:var(--text-muted); display:flex; gap:8px; line-height:1.5; }
-  .culture-item::before { content:'▸'; flex-shrink:0; margin-top:1px; color:var(--text-dim); }
+      /* Fear vs open grid */
+      .culture-compare {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .culture-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 16px 18px;
+        border-top: 2px solid var(--c, var(--red));
+      }
+      .culture-title {
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text);
+      }
+      .culture-list {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+      .culture-item {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        display: flex;
+        gap: 8px;
+        line-height: 1.5;
+      }
+      .culture-item::before {
+        content: "▸";
+        flex-shrink: 0;
+        margin-top: 1px;
+        color: var(--text-dim);
+      }
 
-  /* Outcomes */
-  .outcomes { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; }
-  .outcome { background:var(--surface); border:1px solid var(--border); border-top:2px solid var(--teal); border-radius:8px; padding:14px; text-align:center; }
-  .outcome-icon { font-size:1.2rem; margin-bottom:6px; }
-  .outcome-title { font-size:0.76rem; font-weight:600; color:var(--text); margin-bottom:4px; }
-  .outcome-desc { font-size:0.7rem; color:var(--text-muted); line-height:1.5; }
+      /* Outcomes */
+      .outcomes {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      .outcome {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--teal);
+        border-radius: 8px;
+        padding: 14px;
+        text-align: center;
+      }
+      .outcome-icon {
+        font-size: 1.2rem;
+        margin-bottom: 6px;
+      }
+      .outcome-title {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .outcome-desc {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
 
-  @media(max-width:640px) {
-    .stat-banner, .culture-compare, .outcomes { grid-template-columns:1fr; }
-    .pillar { grid-template-columns:1fr; }
-    .page-header { flex-direction:column; gap:12px; }
-  }
-</style>
-</head>
-<body>
-<div class="wrapper">
-
-  <div class="page-header">
-    <div>
-      <div class="breadcrumb">Study Notes / Understanding Business / <span>Culture &amp; Awareness</span></div>
-      <div class="page-title">Cybersecurity Culture & Awareness</div>
-      <div class="page-meta">People, behaviour, psychological safety, and the NCSC culture framework</div>
-    </div>
-    <div class="header-pill">Study Notes</div>
-  </div>
-
-  <div class="intro-card">
-    <strong>Core premise:</strong> Cybersecurity is fundamentally about <strong>people</strong>, not just technology. In hybrid and fast-evolving environments, human behaviour, trust, and communication determine how secure an organisation truly is. Effective defences require a strong, ethical culture — not just technical controls.
-  </div>
-
-  <!-- Stats -->
-  <div class="stat-banner">
-    <div class="stat-card" style="--c:#ef4444">
-      <div class="stat-num">95%</div>
-      <div class="stat-body">
-        <div class="stat-label">of cybersecurity breaches involve human error</div>
-        <div class="stat-source">TechRadar Pro, 2025 — employee behaviour is the leading cause of exploitation, especially in remote and hybrid settings</div>
+      @media (max-width: 640px) {
+        .stat-banner,
+        .culture-compare,
+        .outcomes {
+          grid-template-columns: 1fr;
+        }
+        .pillar {
+          grid-template-columns: 1fr;
+        }
+        .page-header {
+          flex-direction: column;
+          gap: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">
+            Study Notes / Understanding Business /
+            <span>Culture &amp; Awareness</span>
+          </div>
+          <div class="page-title">Cybersecurity Culture & Awareness</div>
+          <div class="page-meta">
+            People, behaviour, psychological safety, and the NCSC culture
+            framework
+          </div>
+        </div>
+        <div class="header-pill">Study Notes</div>
       </div>
-    </div>
-    <div class="stat-card" style="--c:#f97316">
-      <div class="stat-num">39%</div>
-      <div class="stat-body">
-        <div class="stat-label">of UK employees would not report a suspected cyberattack</div>
-        <div class="stat-source">IT Pro, 2025 — driven by fear of blame or reprisal; a culture of silence that leaves organisations exposed</div>
-      </div>
-    </div>
-  </div>
 
-  <!-- NCSC Principle -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">NCSC Cybersecurity Culture Framework</div>
-      <div class="section-meta">PRINCIPLE 2</div>
-    </div>
-    <div class="ncsc-card">
-      <div class="ncsc-label">NCSC · PRINCIPLE 2 · CYBERSECURITY CULTURE FRAMEWORK</div>
-      <div class="ncsc-quote">"Build the safety, trust and processes to encourage openness around security."</div>
-      <div class="ncsc-attr">National Cyber Security Centre (NCSC), 2024</div>
-    </div>
-    <div style="font-size:0.78rem; color:var(--text-muted); line-height:1.7; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px 18px;">
-      This means people must feel <strong style="color:var(--text)">psychologically safe</strong> to ask questions, report incidents, and admit mistakes — without fear of punishment or blame. Security should be presented as a <strong style="color:var(--text)">facilitator</strong>, not an obstacle, and must be integrated into daily behaviours rather than reduced to rules people ignore.
-    </div>
-  </div>
+      <div class="intro-card">
+        <strong>Core premise:</strong> Cybersecurity is fundamentally about
+        <strong>people</strong>, not just technology. In hybrid and
+        fast-evolving environments, human behaviour, trust, and communication
+        determine how secure an organisation truly is. Effective defences
+        require a strong, ethical culture — not just technical controls.
+      </div>
 
-  <!-- Building a secure open culture -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Building a Secure, Open Culture</div>
-      <div class="section-meta">5 PILLARS</div>
-    </div>
-    <div class="pillar-list">
-      <div class="pillar" style="--c:#3b82f6">
-        <div class="pillar-name">Psychological Safety</div>
-        <div class="pillar-desc">Employees must feel safe to report mistakes, ask questions, and raise concerns without fear of reprisal. Security is about protecting people and conversations — not just data. Without this, mistakes get hidden rather than fixed.</div>
-      </div>
-      <div class="pillar" style="--c:#10b981">
-        <div class="pillar-name">Easy Reporting Processes</div>
-        <div class="pillar-desc">Businesses should offer fast, accessible channels for reporting incidents or asking security questions. Friction-heavy processes reduce reporting. Incident investigations should be focused on learning, not blame.</div>
-      </div>
-      <div class="pillar" style="--c:#8b5cf6">
-        <div class="pillar-name">Learning Over Blame</div>
-        <div class="pillar-desc">In fear-driven environments, employees hide mistakes and fail to challenge others who break rules. A learning culture turns every incident into an opportunity to improve, rather than a liability to conceal.</div>
-      </div>
-      <div class="pillar" style="--c:#f59e0b">
-        <div class="pillar-name">Leadership-Led Security</div>
-        <div class="pillar-desc">Leaders must model secure behaviours and communicate openly about security. Security posture is shaped at the top — if leadership treats security as an afterthought, the rest of the organisation will too.</div>
-      </div>
-      <div class="pillar" style="--c:#14b8a6">
-        <div class="pillar-name">Security as an Enabler</div>
-        <div class="pillar-desc">Security must be framed as enabling the organisation's goals — not as a hindrance. Regular training and awareness help embed this framing and reinforce secure behaviours as normal, everyday practice.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Fear vs Open culture -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Culture of Fear vs Culture of Openness</div>
-      <div class="section-meta">CONTRAST</div>
-    </div>
-    <div class="culture-compare">
-      <div class="culture-card" style="--c:#ef4444">
-        <div class="culture-title">⚠ Culture of Fear & Silence</div>
-        <div class="culture-list">
-          <div class="culture-item">Employees hide mistakes to avoid punishment</div>
-          <div class="culture-item">Incidents go unreported — 39% of UK employees admit this</div>
-          <div class="culture-item">Rule-breaking by colleagues goes unchallenged</div>
-          <div class="culture-item">Security seen as policing and restriction</div>
-          <div class="culture-item">Breaches are covered up, compounding damage</div>
-          <div class="culture-item">Security is compliance theatre, not genuine practice</div>
+      <!-- Stats -->
+      <div class="stat-banner">
+        <div class="stat-card" style="--c: #ef4444">
+          <div class="stat-num">95%</div>
+          <div class="stat-body">
+            <div class="stat-label">
+              of cybersecurity breaches involve human error
+            </div>
+            <div class="stat-source">
+              TechRadar Pro, 2025 — employee behaviour is the leading cause of
+              exploitation, especially in remote and hybrid settings
+            </div>
+          </div>
+        </div>
+        <div class="stat-card" style="--c: #f97316">
+          <div class="stat-num">39%</div>
+          <div class="stat-body">
+            <div class="stat-label">
+              of UK employees would not report a suspected cyberattack
+            </div>
+            <div class="stat-source">
+              IT Pro, 2025 — driven by fear of blame or reprisal; a culture of
+              silence that leaves organisations exposed
+            </div>
+          </div>
         </div>
       </div>
-      <div class="culture-card" style="--c:#10b981">
-        <div class="culture-title">✅ Culture of Openness & Trust</div>
-        <div class="culture-list">
-          <div class="culture-item">Employees report incidents and near-misses early</div>
-          <div class="culture-item">Mistakes are admitted and learned from, not hidden</div>
-          <div class="culture-item">Rule-breaking is challenged constructively by peers</div>
-          <div class="culture-item">Security framed as enabling mission and protecting people</div>
-          <div class="culture-item">Investigations are blameless and improvement-focused</div>
-          <div class="culture-item">Security is a shared responsibility, not just IT's problem</div>
+
+      <!-- NCSC Principle -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">NCSC Cybersecurity Culture Framework</div>
+          <div class="section-meta">PRINCIPLE 2</div>
+        </div>
+        <div class="ncsc-card">
+          <div class="ncsc-label">
+            NCSC · PRINCIPLE 2 · CYBERSECURITY CULTURE FRAMEWORK
+          </div>
+          <div class="ncsc-quote">
+            "Build the safety, trust and processes to encourage openness around
+            security."
+          </div>
+          <div class="ncsc-attr">
+            National Cyber Security Centre (NCSC), 2024
+          </div>
+        </div>
+        <div
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 18px;
+          "
+        >
+          This means people must feel
+          <strong style="color: var(--text)">psychologically safe</strong> to
+          ask questions, report incidents, and admit mistakes — without fear of
+          punishment or blame. Security should be presented as a
+          <strong style="color: var(--text)">facilitator</strong>, not an
+          obstacle, and must be integrated into daily behaviours rather than
+          reduced to rules people ignore.
         </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Outcomes -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Outcomes of a Strong Security Culture</div>
-      <div class="section-meta">4 OUTCOMES</div>
-    </div>
-    <div class="outcomes">
-      <div class="outcome">
-        <div class="outcome-icon">🚨</div>
-        <div class="outcome-title">Early Reporting</div>
-        <div class="outcome-desc">Incidents are caught and contained faster when people feel safe to report them immediately.</div>
+      <!-- Building a secure open culture -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Building a Secure, Open Culture</div>
+          <div class="section-meta">5 PILLARS</div>
+        </div>
+        <div class="pillar-list">
+          <div class="pillar" style="--c: #3b82f6">
+            <div class="pillar-name">Psychological Safety</div>
+            <div class="pillar-desc">
+              Employees must feel safe to report mistakes, ask questions, and
+              raise concerns without fear of reprisal. Security is about
+              protecting people and conversations — not just data. Without this,
+              mistakes get hidden rather than fixed.
+            </div>
+          </div>
+          <div class="pillar" style="--c: #10b981">
+            <div class="pillar-name">Easy Reporting Processes</div>
+            <div class="pillar-desc">
+              Businesses should offer fast, accessible channels for reporting
+              incidents or asking security questions. Friction-heavy processes
+              reduce reporting. Incident investigations should be focused on
+              learning, not blame.
+            </div>
+          </div>
+          <div class="pillar" style="--c: #8b5cf6">
+            <div class="pillar-name">Learning Over Blame</div>
+            <div class="pillar-desc">
+              In fear-driven environments, employees hide mistakes and fail to
+              challenge others who break rules. A learning culture turns every
+              incident into an opportunity to improve, rather than a liability
+              to conceal.
+            </div>
+          </div>
+          <div class="pillar" style="--c: #f59e0b">
+            <div class="pillar-name">Leadership-Led Security</div>
+            <div class="pillar-desc">
+              Leaders must model secure behaviours and communicate openly about
+              security. Security posture is shaped at the top — if leadership
+              treats security as an afterthought, the rest of the organisation
+              will too.
+            </div>
+          </div>
+          <div class="pillar" style="--c: #14b8a6">
+            <div class="pillar-name">Security as an Enabler</div>
+            <div class="pillar-desc">
+              Security must be framed as enabling the organisation's goals — not
+              as a hindrance. Regular training and awareness help embed this
+              framing and reinforce secure behaviours as normal, everyday
+              practice.
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="outcome">
-        <div class="outcome-icon">📚</div>
-        <div class="outcome-title">Learning from Errors</div>
-        <div class="outcome-desc">Every mistake becomes a data point for improvement rather than a liability to be concealed.</div>
-      </div>
-      <div class="outcome">
-        <div class="outcome-icon">🤝</div>
-        <div class="outcome-title">Teamwork</div>
-        <div class="outcome-desc">Security becomes a shared, collective responsibility across all functions — not siloed in IT.</div>
-      </div>
-      <div class="outcome">
-        <div class="outcome-icon">🎯</div>
-        <div class="outcome-title">Collective Success</div>
-        <div class="outcome-desc">Security is viewed as contributing to business goals — a competitive advantage, not a cost centre.</div>
-      </div>
-    </div>
-  </div>
 
-</div>
-</body>
+      <!-- Fear vs Open culture -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">
+            Culture of Fear vs Culture of Openness
+          </div>
+          <div class="section-meta">CONTRAST</div>
+        </div>
+        <div class="culture-compare">
+          <div class="culture-card" style="--c: #ef4444">
+            <div class="culture-title">⚠ Culture of Fear & Silence</div>
+            <div class="culture-list">
+              <div class="culture-item">
+                Employees hide mistakes to avoid punishment
+              </div>
+              <div class="culture-item">
+                Incidents go unreported — 39% of UK employees admit this
+              </div>
+              <div class="culture-item">
+                Rule-breaking by colleagues goes unchallenged
+              </div>
+              <div class="culture-item">
+                Security seen as policing and restriction
+              </div>
+              <div class="culture-item">
+                Breaches are covered up, compounding damage
+              </div>
+              <div class="culture-item">
+                Security is compliance theatre, not genuine practice
+              </div>
+            </div>
+          </div>
+          <div class="culture-card" style="--c: #10b981">
+            <div class="culture-title">✅ Culture of Openness & Trust</div>
+            <div class="culture-list">
+              <div class="culture-item">
+                Employees report incidents and near-misses early
+              </div>
+              <div class="culture-item">
+                Mistakes are admitted and learned from, not hidden
+              </div>
+              <div class="culture-item">
+                Rule-breaking is challenged constructively by peers
+              </div>
+              <div class="culture-item">
+                Security framed as enabling mission and protecting people
+              </div>
+              <div class="culture-item">
+                Investigations are blameless and improvement-focused
+              </div>
+              <div class="culture-item">
+                Security is a shared responsibility, not just IT's problem
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Outcomes -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Outcomes of a Strong Security Culture</div>
+          <div class="section-meta">4 OUTCOMES</div>
+        </div>
+        <div class="outcomes">
+          <div class="outcome">
+            <div class="outcome-icon">🚨</div>
+            <div class="outcome-title">Early Reporting</div>
+            <div class="outcome-desc">
+              Incidents are caught and contained faster when people feel safe to
+              report them immediately.
+            </div>
+          </div>
+          <div class="outcome">
+            <div class="outcome-icon">📚</div>
+            <div class="outcome-title">Learning from Errors</div>
+            <div class="outcome-desc">
+              Every mistake becomes a data point for improvement rather than a
+              liability to be concealed.
+            </div>
+          </div>
+          <div class="outcome">
+            <div class="outcome-icon">🤝</div>
+            <div class="outcome-title">Teamwork</div>
+            <div class="outcome-desc">
+              Security becomes a shared, collective responsibility across all
+              functions — not siloed in IT.
+            </div>
+          </div>
+          <div class="outcome">
+            <div class="outcome-icon">🎯</div>
+            <div class="outcome-title">Collective Success</div>
+            <div class="outcome-desc">
+              Security is viewed as contributing to business goals — a
+              competitive advantage, not a cost centre.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quiz Section -->
+      <div class="section" style="margin-top: 40px">
+        <div class="section-header">
+          <div class="section-title">🎯 Test Your Knowledge</div>
+          <div class="section-meta">5 QUESTIONS</div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+    </div>
+
+    <script>
+      const quizQuestions = [
+        {
+          question:
+            "What does NCSC Principle 2 emphasize as essential for security culture?",
+          options: [
+            "Strong technical controls",
+            "Psychological safety and open reporting",
+            "Strict punishment for violations",
+            "Advanced encryption methods",
+          ],
+          correct: 1,
+          explanation:
+            "NCSC Principle 2 emphasizes psychological safety - people must feel safe to ask questions, report incidents, and admit mistakes without fear of blame.",
+        },
+        {
+          question:
+            "What is the main difference between fear-based and openness-based security cultures?",
+          options: [
+            "Fear-based cultures have stronger firewalls",
+            "Openness cultures have no security policies",
+            "Fear-based cultures suppress reporting; openness encourages it",
+            "There is no difference",
+          ],
+          correct: 2,
+          explanation:
+            "Fear-based cultures punish mistakes, leading to hidden incidents. Openness cultures encourage reporting and learning from errors.",
+        },
+        {
+          question:
+            "Why is a 'no-blame' approach important in security culture?",
+          options: [
+            "It eliminates all accountability",
+            "It encourages people to report incidents without fear",
+            "It removes the need for security policies",
+            "It makes security optional",
+          ],
+          correct: 1,
+          explanation:
+            "A no-blame approach focuses on understanding what went wrong rather than punishment, encouraging faster reporting and learning.",
+        },
+        {
+          question: "Which is an outcome of a strong security culture?",
+          options: [
+            "Incidents are concealed to avoid blame",
+            "Security is siloed in the IT department",
+            "Early reporting and faster incident containment",
+            "Employees ignore security policies",
+          ],
+          correct: 2,
+          explanation:
+            "In a strong security culture, incidents are caught and contained faster when people feel safe to report them immediately.",
+        },
+        {
+          question: "According to the material, security should be viewed as:",
+          options: [
+            "A cost centre to be minimized",
+            "IT's responsibility only",
+            "A competitive advantage contributing to business goals",
+            "A compliance checkbox",
+          ],
+          correct: 2,
+          explanation:
+            "Security should be viewed as contributing to business goals - a competitive advantage, not a cost centre.",
+        },
+      ];
+
+      function createQuiz() {
+        const container = document.getElementById("quiz-container");
+        let html = '<div style="display:flex;flex-direction:column;gap:16px;">';
+
+        quizQuestions.forEach((q, i) => {
+          html += `
+      <div class="quiz-card" id="q${i}" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;">
+        <div style="font-weight:600;color:var(--text);margin-bottom:14px;font-size:0.9rem;">
+          <span style="color:var(--blue);font-family:'JetBrains Mono',monospace;font-size:0.75rem;">Q${i + 1}</span> ${q.question}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${q.options
+            .map(
+              (opt, j) => `
+            <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:white;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all 0.2s;font-size:0.84rem;">
+              <input type="radio" name="q${i}" value="${j}" style="accent-color:var(--blue);">
+              <span>${opt}</span>
+            </label>
+          `,
+            )
+            .join("")}
+        </div>
+        <div id="result${i}" style="margin-top:14px;display:none;"></div>
+      </div>
+    `;
+        });
+
+        html += `</div>
+    <button onclick="checkAnswers()" style="margin-top:20px;padding:14px 28px;background:linear-gradient(135deg,var(--blue),var(--purple));color:white;border:none;border-radius:10px;font-weight:600;cursor:pointer;font-size:0.95rem;">Check Answers</button>
+    <div id="score" style="margin-top:16px;display:none;"></div>`;
+
+        container.innerHTML = html;
+      }
+
+      function checkAnswers() {
+        let score = 0;
+        quizQuestions.forEach((q, i) => {
+          const selected = document.querySelector(
+            `input[name="q${i}"]:checked`,
+          );
+          const resultDiv = document.getElementById(`result${i}`);
+          const card = document.getElementById(`q${i}`);
+
+          if (selected) {
+            const answer = parseInt(selected.value);
+            if (answer === q.correct) {
+              score++;
+              card.style.borderColor = "var(--green)";
+              card.style.background = "rgba(16,185,129,0.05)";
+              resultDiv.innerHTML = `<div style="color:var(--green);font-size:0.85rem;font-weight:500;">✓ Correct!</div><div style="color:var(--text-muted);font-size:0.8rem;margin-top:4px;">${q.explanation}</div>`;
+            } else {
+              card.style.borderColor = "var(--red)";
+              card.style.background = "rgba(239,68,68,0.05)";
+              resultDiv.innerHTML = `<div style="color:var(--red);font-size:0.85rem;font-weight:500;">✗ Incorrect</div><div style="color:var(--text-muted);font-size:0.8rem;margin-top:4px;">${q.explanation}</div>`;
+            }
+            resultDiv.style.display = "block";
+          }
+        });
+
+        const scoreDiv = document.getElementById("score");
+        const percentage = Math.round((score / quizQuestions.length) * 100);
+        const color = percentage >= 70 ? "var(--green)" : "var(--red)";
+        scoreDiv.innerHTML = `<div style="padding:16px 20px;background:var(--surface);border-radius:10px;border:1px solid var(--border);"><span style="font-size:1.1rem;font-weight:700;color:${color};">${score}/${quizQuestions.length}</span> <span style="color:var(--text-muted);font-size:0.9rem;">(${percentage}%) ${percentage >= 70 ? "🎉 Great job!" : "Keep studying!"}</span></div>`;
+        scoreDiv.style.display = "block";
+      }
+
+      document.addEventListener("DOMContentLoaded", createQuiz);
+    </script>
+  </body>
 </html>

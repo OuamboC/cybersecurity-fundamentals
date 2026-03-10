@@ -297,7 +297,7 @@
 
     <!-- Start Section -->
     <div class="start-section" id="start-section">
-      <h2>Select Topics to Include</h2>
+      <h2>Full Practice Exam</h2>
       <p>
         Choose which areas to include in your practice exam. Select all for a
         comprehensive test.
@@ -321,6 +321,121 @@
       <button class="btn-start-exam" onclick="startExam()">
         Start Practice Exam
       </button>
+
+      <!-- Section Exams -->
+      <div
+        style="
+          margin-top: 50px;
+          padding-top: 30px;
+          border-top: 1px solid var(--border);
+        "
+      >
+        <h3
+          style="
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--text-muted);
+          "
+        >
+          Or take a focused section exam:
+        </h3>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            text-align: left;
+          "
+        >
+          <a
+            href="exams/understanding-business-exam.html"
+            style="
+              display: block;
+              padding: 20px;
+              background: linear-gradient(
+                135deg,
+                rgba(99, 102, 241, 0.1),
+                rgba(20, 184, 166, 0.1)
+              );
+              border: 1px solid var(--border);
+              border-radius: 12px;
+              text-decoration: none;
+              transition: all 0.2s;
+            "
+          >
+            <div style="font-size: 1.5rem; margin-bottom: 8px">&#127970;</div>
+            <div
+              style="font-weight: 600; color: var(--text); margin-bottom: 4px"
+            >
+              Understanding Business
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted)">
+              20 questions &bull; 30 minutes
+            </div>
+            <div style="font-size: 0.75rem; color: #6366f1; margin-top: 8px">
+              Ethics, Risk, Culture &rarr;
+            </div>
+          </a>
+          <a
+            href="exams/security-by-design-exam.html"
+            style="
+              display: block;
+              padding: 20px;
+              background: linear-gradient(
+                135deg,
+                rgba(59, 130, 246, 0.1),
+                rgba(139, 92, 246, 0.1)
+              );
+              border: 1px solid var(--border);
+              border-radius: 12px;
+              text-decoration: none;
+              transition: all 0.2s;
+            "
+          >
+            <div style="font-size: 1.5rem; margin-bottom: 8px">&#128187;</div>
+            <div
+              style="font-weight: 600; color: var(--text); margin-bottom: 4px"
+            >
+              Security by Design
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted)">
+              25 questions &bull; 35 minutes
+            </div>
+            <div style="font-size: 0.75rem; color: #3b82f6; margin-top: 8px">
+              OS, Networking, Standards &rarr;
+            </div>
+          </a>
+          <a
+            href="exams/offensive-defensive-exam.html"
+            style="
+              display: block;
+              padding: 20px;
+              background: linear-gradient(
+                135deg,
+                rgba(249, 115, 22, 0.1),
+                rgba(239, 68, 68, 0.1)
+              );
+              border: 1px solid var(--border);
+              border-radius: 12px;
+              text-decoration: none;
+              transition: all 0.2s;
+            "
+          >
+            <div style="font-size: 1.5rem; margin-bottom: 8px">&#128737;</div>
+            <div
+              style="font-weight: 600; color: var(--text); margin-bottom: 4px"
+            >
+              Offensive & Defensive
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted)">
+              25 questions &bull; 35 minutes
+            </div>
+            <div style="font-size: 0.75rem; color: #f97316; margin-top: 8px">
+              SecArch, AppSec, PenTest &rarr;
+            </div>
+          </a>
+        </div>
+      </div>
     </div>
 
     <!-- Auth Prompt (shown when not logged in) -->

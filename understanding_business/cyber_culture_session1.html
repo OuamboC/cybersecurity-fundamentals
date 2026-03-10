@@ -1,307 +1,911 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cyber Culture — Session 1</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-  :root {
-    --bg:#ffffff;--surface:#f8f9fc;--surface2:#f1f4f8;--border:#e2e8f0;
-    --text:#0f172a;--text-muted:#475569;--text-dim:#94a3b8;
-    --blue:#3b82f6;--green:#10b981;--red:#ef4444;--amber:#f59e0b;
-    --purple:#8b5cf6;--teal:#14b8a6;--orange:#f97316;--indigo:#6366f1;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);min-height:100vh;padding:40px 24px;font-size:14px;line-height:1.6;}
-  .wrapper{max-width:1000px;margin:0 auto;}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cyber Culture — Session 1</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
 
-  .page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--border);}
-  .breadcrumb{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--text-dim);letter-spacing:0.05em;margin-bottom:8px;}
-  .breadcrumb span{color:var(--teal);}
-  .page-title{font-size:1.4rem;font-weight:700;color:var(--text);letter-spacing:-0.02em;}
-  .page-meta{font-size:0.78rem;color:var(--text-muted);margin-top:4px;}
-  .header-pill{font-family:'JetBrains Mono',monospace;font-size:0.7rem;padding:4px 12px;background:rgba(20,184,166,0.1);border:1px solid rgba(20,184,166,0.3);color:var(--teal);border-radius:4px;white-space:nowrap;margin-top:4px;}
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--teal);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(20, 184, 166, 0.1);
+        border: 1px solid rgba(20, 184, 166, 0.3);
+        color: var(--teal);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
 
-  .section{margin-bottom:32px;}
-  .section-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);}
-  .section-title{font-size:0.88rem;font-weight:600;color:var(--text);}
-  .section-num{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);padding:2px 7px;background:var(--surface2);border:1px solid var(--border);border-radius:3px;}
-  .section-meta{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);margin-left:auto;}
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
 
-  .intro{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:8px;padding:16px 20px;margin-bottom:32px;font-size:0.81rem;color:var(--text-muted);line-height:1.75;}
-  .intro strong{color:var(--text);}
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--teal);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
 
-  /* Culture Change traits */
-  .traits-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;}
-  .trait{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--c,var(--teal));border-radius:8px;padding:14px 16px;}
-  .trait-title{font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:5px;}
-  .trait-desc{font-size:0.73rem;color:var(--text-muted);line-height:1.6;}
+      /* Culture Change traits */
+      .traits-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .trait {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--c, var(--teal));
+        border-radius: 8px;
+        padding: 14px 16px;
+      }
+      .trait-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 5px;
+      }
+      .trait-desc {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
 
-  /* Definition card */
-  .def-card{background:rgba(20,184,166,0.04);border:1px solid rgba(20,184,166,0.2);border-left:3px solid var(--teal);border-radius:8px;padding:14px 18px;margin-bottom:14px;font-size:0.8rem;color:var(--text-muted);line-height:1.7;}
-  .def-card strong{color:var(--text);}
+      /* Definition card */
+      .def-card {
+        background: rgba(20, 184, 166, 0.04);
+        border: 1px solid rgba(20, 184, 166, 0.2);
+        border-left: 3px solid var(--teal);
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin-bottom: 14px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+      }
+      .def-card strong {
+        color: var(--text);
+      }
 
-  /* Maturity model */
-  .maturity-wrap{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px;margin-bottom:12px;overflow-x:auto;}
-  .maturity-track{display:flex;align-items:flex-start;gap:0;min-width:600px;}
-  .mat-stage{display:flex;flex-direction:column;align-items:center;flex:1;position:relative;}
-  .mat-stage:not(:last-child)::after{content:'';position:absolute;top:20px;right:-50%;width:100%;height:2px;background:var(--border);z-index:0;}
-  .mat-circle{width:40px;height:40px;border-radius:50%;border:2px solid var(--c,var(--border));display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',monospace;font-size:0.8rem;font-weight:600;color:var(--c,var(--text-dim));background:var(--bg);z-index:1;position:relative;margin-bottom:12px;}
-  .mat-label{font-size:0.75rem;font-weight:700;color:var(--c,var(--text-muted));text-align:center;margin-bottom:6px;padding:0 4px;}
-  .mat-desc{font-size:0.68rem;color:var(--text-muted);text-align:center;line-height:1.5;padding:0 4px;}
-  .mat-source{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--text-dim);margin-top:12px;text-align:center;}
+      /* Maturity model */
+      .maturity-wrap {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 12px;
+        overflow-x: auto;
+      }
+      .maturity-track {
+        display: flex;
+        align-items: flex-start;
+        gap: 0;
+        min-width: 600px;
+      }
+      .mat-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+        position: relative;
+      }
+      .mat-stage:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        top: 20px;
+        right: -50%;
+        width: 100%;
+        height: 2px;
+        background: var(--border);
+        z-index: 0;
+      }
+      .mat-circle {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 2px solid var(--c, var(--border));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--c, var(--text-dim));
+        background: var(--bg);
+        z-index: 1;
+        position: relative;
+        margin-bottom: 12px;
+      }
+      .mat-label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--c, var(--text-muted));
+        text-align: center;
+        margin-bottom: 6px;
+        padding: 0 4px;
+      }
+      .mat-desc {
+        font-size: 0.68rem;
+        color: var(--text-muted);
+        text-align: center;
+        line-height: 1.5;
+        padding: 0 4px;
+      }
+      .mat-source {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        color: var(--text-dim);
+        margin-top: 12px;
+        text-align: center;
+      }
 
-  /* Measuring — metric rows */
-  .metric-list{display:flex;flex-direction:column;gap:8px;}
-  .metric-row{display:grid;grid-template-columns:160px 1fr;align-items:start;gap:14px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--c,var(--teal));border-radius:8px;padding:12px 16px;}
-  .metric-label{font-size:0.78rem;font-weight:700;color:var(--text);}
-  .metric-desc{font-size:0.74rem;color:var(--text-muted);line-height:1.6;}
+      /* Measuring — metric rows */
+      .metric-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .metric-row {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        align-items: start;
+        gap: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--teal));
+        border-radius: 8px;
+        padding: 12px 16px;
+      }
+      .metric-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .metric-desc {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
 
-  /* Culture change plan steps */
-  .steps{display:flex;flex-direction:column;gap:0;}
-  .step{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
-  .step:last-child{border-bottom:none;}
-  .step-num{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:600;color:var(--teal);background:rgba(20,184,166,0.1);border:1px solid rgba(20,184,166,0.25);border-radius:50%;width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
-  .step-content{font-size:0.75rem;color:var(--text-muted);line-height:1.6;}
-  .step-content strong{color:var(--text);display:block;font-size:0.78rem;margin-bottom:3px;}
+      /* Culture change plan steps */
+      .steps {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .step {
+        display: grid;
+        grid-template-columns: 32px 1fr;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .step:last-child {
+        border-bottom: none;
+      }
+      .step-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--teal);
+        background: rgba(20, 184, 166, 0.1);
+        border: 1px solid rgba(20, 184, 166, 0.25);
+        border-radius: 50%;
+        width: 28px;
+        height: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 2px;
+      }
+      .step-content {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .step-content strong {
+        color: var(--text);
+        display: block;
+        font-size: 0.78rem;
+        margin-bottom: 3px;
+      }
 
-  /* Summary cards */
-  .summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
-  .sum-card{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--c,var(--teal));border-radius:8px;padding:14px 16px;}
-  .sum-title{font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:5px;}
-  .sum-desc{font-size:0.73rem;color:var(--text-muted);line-height:1.6;}
+      /* Summary cards */
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .sum-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--c, var(--teal));
+        border-radius: 8px;
+        padding: 14px 16px;
+      }
+      .sum-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 5px;
+      }
+      .sum-desc {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
 
-  .principle{background:rgba(20,184,166,0.04);border:1px solid rgba(20,184,166,0.2);border-radius:8px;padding:14px 18px;font-size:0.8rem;color:var(--text-muted);line-height:1.7;margin-top:12px;}
-  .principle strong{color:var(--text);}
+      .principle {
+        background: rgba(20, 184, 166, 0.04);
+        border: 1px solid rgba(20, 184, 166, 0.2);
+        border-radius: 8px;
+        padding: 14px 18px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin-top: 12px;
+      }
+      .principle strong {
+        color: var(--text);
+      }
 
-  @media(max-width:640px){
-    .traits-grid,.summary-grid{grid-template-columns:1fr;}
-    .metric-row{grid-template-columns:1fr;}
-    .page-header{flex-direction:column;gap:12px;}
-  }
-</style>
-</head>
-<body>
-<div class="wrapper">
-
-  <div class="page-header">
-    <div>
-      <div class="breadcrumb">Study Notes / Understanding Business / <span>Cyber Culture — Session 1</span></div>
-      <div class="page-title">Cyber Culture — Session 1</div>
-      <div class="page-meta">Culture change, the security awareness maturity model, measuring culture, and the PLUM change plan</div>
-    </div>
-    <div class="header-pill">Study Notes</div>
-  </div>
-
-  <div class="intro">
-    <strong>Core premise:</strong> Culture is the attitude to security within an organisation — rooted in perceptions, manifested in behaviour. It is the hardest element of security to change, and the most important. Technical controls can be bypassed by a poor security culture; a strong culture amplifies every other security investment.
-  </div>
-
-  <!-- SECTION 1: What is Cyber Culture -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <div class="section-title">What is Cyber Culture?</div>
-      <div class="section-meta">DEFINITION · CULTURE CHANGE</div>
-    </div>
-    <div class="def-card">
-      <strong>Cyber culture</strong> is the collective attitude toward security within an organisation. It is grounded in perceptions and beliefs, and ultimately manifests as observable behaviour — how people actually act when handling data, following policies, reporting incidents, or responding to threats.
-    </div>
-    <div class="traits-grid">
-      <div class="trait" style="--c:#14b8a6">
-        <div class="trait-title">Driven by Top Management</div>
-        <div class="trait-desc">Culture flows from leadership. What senior leaders prioritise, tolerate, and model becomes the norm for the rest of the organisation. Security culture cannot be delegated downward — it must be led from the top.</div>
-      </div>
-      <div class="trait" style="--c:#f59e0b">
-        <div class="trait-title">Difficult and Slow to Change</div>
-        <div class="trait-desc">Culture is deeply embedded in shared beliefs and habits. It resists rapid change — even well-designed programmes take months or years to produce measurable shifts in behaviour. Patience and persistence are essential.</div>
-      </div>
-      <div class="trait" style="--c:#8b5cf6">
-        <div class="trait-title">Requires Continuous Input</div>
-        <div class="trait-desc">Culture is not a one-time intervention. It requires sustained effort — ongoing training, reinforcement, communication, and visible leadership commitment — to maintain and improve over time.</div>
-      </div>
-      <div class="trait" style="--c:#3b82f6">
-        <div class="trait-title">Must Engage All Levels</div>
-        <div class="trait-desc">Effective culture change cannot target only frontline staff. It must engage every level of the organisation — board, management, technical teams, and operational staff — with messages tailored to each audience.</div>
-      </div>
-      <div class="trait" style="--c:#ef4444">
-        <div class="trait-title">Addresses People Risk</div>
-        <div class="trait-desc">The majority of security incidents involve a human element — phishing, mishandling data, ignoring policies. A strong security culture directly reduces these risks where technical controls cannot fully compensate.</div>
-      </div>
-      <div class="trait" style="--c:#10b981">
-        <div class="trait-title">Rooted in Perceptions</div>
-        <div class="trait-desc">Culture begins with how people perceive security — as a burden, an enabler, or simply irrelevant. Shifting perceptions through positive communication and visible leadership is often the first step in culture change.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 2: Maturity Model -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">02</span>
-      <div class="section-title">Security Culture Maturity Model</div>
-      <div class="section-meta">5 LEVELS · SANS-BASED</div>
-    </div>
-    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:14px;line-height:1.7;">A maturity model provides a structured way to assess where an organisation currently sits and what progress looks like. Knowing your current level is the prerequisite for measuring improvement. The model below is based on the SANS Security Awareness Maturity Model.</p>
-    <div class="maturity-wrap">
-      <div class="maturity-track">
-        <div class="mat-stage">
-          <div class="mat-circle" style="--c:#94a3b8">1</div>
-          <div class="mat-label" style="color:#94a3b8;">Nonexistent</div>
-          <div class="mat-desc">No programme exists. Employees have little or no security awareness and do not understand relevant policies.</div>
-        </div>
-        <div class="mat-stage">
-          <div class="mat-circle" style="--c:#f59e0b">2</div>
-          <div class="mat-label" style="color:#f59e0b;">Compliance-Focused</div>
-          <div class="mat-desc">Primarily meets compliance or audit requirements. Training is ad hoc. Employees are unsure of their specific security role.</div>
-        </div>
-        <div class="mat-stage">
-          <div class="mat-circle" style="--c:#3b82f6">3</div>
-          <div class="mat-label" style="color:#3b82f6;">Promoting Awareness &amp; Behaviour Change</div>
-          <div class="mat-desc">Programme identifies training topics for impact. Goes beyond annual training with continuous reinforcement. Content is engaging.</div>
-        </div>
-        <div class="mat-stage">
-          <div class="mat-circle" style="--c:#8b5cf6">4</div>
-          <div class="mat-label" style="color:#8b5cf6;">Long-term Sustainment &amp; Culture Change</div>
-          <div class="mat-desc">Programme has processes, resources and leadership support. Good security behaviour is established. Cultural acceptance is widespread.</div>
-        </div>
-        <div class="mat-stage">
-          <div class="mat-circle" style="--c:#10b981">5</div>
-          <div class="mat-label" style="color:#10b981;">Metrics Framework</div>
-          <div class="mat-desc">Programme is robust with metrics for behaviour and impact established. Continuous improvement is embedded.</div>
-        </div>
-      </div>
-      <div class="mat-source">Based on: SANS Security Awareness Maturity Model — sans.org/security-awareness-training</div>
-    </div>
-    <div style="background:rgba(59,130,246,0.04);border:1px solid rgba(59,130,246,0.2);border-radius:6px;padding:10px 14px;font-size:0.74rem;color:var(--text-muted);line-height:1.65;">
-      <strong style="color:var(--text);">Key principle:</strong> You must know where you currently are before you can measure progress. Most organisations sit at Level 2. The goal is sustained movement toward Level 4–5, not a one-time training push.
-    </div>
-  </div>
-
-  <!-- SECTION 3: Measuring Culture -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">03</span>
-      <div class="section-title">Measuring Culture — What to Track</div>
-      <div class="section-meta">METRICS · INDICATORS</div>
-    </div>
-    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">You can only manage what you measure. Culture is intangible — but its effects are observable. Effective measurement combines behavioural data, attitudinal surveys, and incident metrics to build a composite picture of cultural maturity.</p>
-    <div class="metric-list">
-      <div class="metric-row" style="--c:#14b8a6">
-        <div class="metric-label">Phishing Simulation Rates</div>
-        <div class="metric-desc">Track click rates, credential submission rates, and reporting rates across phishing simulations. Declining click rates and increasing report rates indicate improving security behaviour at scale.</div>
-      </div>
-      <div class="metric-row" style="--c:#3b82f6">
-        <div class="metric-label">Training Completion & Engagement</div>
-        <div class="metric-desc">Completion rates, assessment scores, and repeat engagement with training materials. High completion alone is insufficient — engagement quality and knowledge retention matter more.</div>
-      </div>
-      <div class="metric-row" style="--c:#8b5cf6">
-        <div class="metric-label">Incident Reporting Rate</div>
-        <div class="metric-desc">Frequency with which staff voluntarily report suspicious activity, policy violations, or potential incidents. A rising reporting rate indicates increasing psychological safety and security awareness.</div>
-      </div>
-      <div class="metric-row" style="--c:#f59e0b">
-        <div class="metric-label">Policy Compliance Rate</div>
-        <div class="metric-desc">Proportion of staff following security policies — e.g. clean desk, password hygiene, acceptable use. Measured through audits, spot checks, and system monitoring.</div>
-      </div>
-      <div class="metric-row" style="--c:#10b981">
-        <div class="metric-label">Culture Surveys</div>
-        <div class="metric-desc">Periodic attitudinal surveys assess how staff perceive security — as a burden, an enabler, or irrelevant. Survey results track perception shifts over time and identify teams or roles with elevated risk.</div>
-      </div>
-      <div class="metric-row" style="--c:#ef4444">
-        <div class="metric-label">Near-Miss & Incident Trends</div>
-        <div class="metric-desc">Track human-originated incidents over time — accidental data disclosures, misdelivered emails, device losses. A declining trend indicates cultural improvement; a rising trend signals intervention is needed.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 4: Culture Change Plan (PLUM) -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">04</span>
-      <div class="section-title">Culture Change Plan — PLUM Application Exercise</div>
-      <div class="section-meta">STEP-BY-STEP FRAMEWORK</div>
-    </div>
-    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">To improve cyber culture at PLUM, the management team needs an initial plan covering assessment, measurement, and change steps. The following framework provides a structured approach applicable to any organisation.</p>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 20px;">
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div class="step-content">
-            <strong>Assess Current Maturity</strong>
-            Use the 5-level Security Awareness Maturity Model to honestly evaluate where PLUM currently sits. Gather evidence — training records, incident logs, survey data — rather than relying on assumption. Current maturity is your baseline.
+      @media (max-width: 640px) {
+        .traits-grid,
+        .summary-grid {
+          grid-template-columns: 1fr;
+        }
+        .metric-row {
+          grid-template-columns: 1fr;
+        }
+        .page-header {
+          flex-direction: column;
+          gap: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">
+            Study Notes / Understanding Business /
+            <span>Cyber Culture — Session 1</span>
+          </div>
+          <div class="page-title">Cyber Culture — Session 1</div>
+          <div class="page-meta">
+            Culture change, the security awareness maturity model, measuring
+            culture, and the PLUM change plan
           </div>
         </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div class="step-content">
-            <strong>Define What "Good" Looks Like</strong>
-            Set a target maturity level — for most organisations, Level 3 or 4 is the realistic medium-term goal. Define specific, observable behaviours that would indicate the organisation has reached that level.
+        <div class="header-pill">Study Notes</div>
+      </div>
+
+      <div class="intro">
+        <strong>Core premise:</strong> Culture is the attitude to security
+        within an organisation — rooted in perceptions, manifested in behaviour.
+        It is the hardest element of security to change, and the most important.
+        Technical controls can be bypassed by a poor security culture; a strong
+        culture amplifies every other security investment.
+      </div>
+
+      <!-- SECTION 1: What is Cyber Culture -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <div class="section-title">What is Cyber Culture?</div>
+          <div class="section-meta">DEFINITION · CULTURE CHANGE</div>
+        </div>
+        <div class="def-card">
+          <strong>Cyber culture</strong> is the collective attitude toward
+          security within an organisation. It is grounded in perceptions and
+          beliefs, and ultimately manifests as observable behaviour — how people
+          actually act when handling data, following policies, reporting
+          incidents, or responding to threats.
+        </div>
+        <div class="traits-grid">
+          <div class="trait" style="--c: #14b8a6">
+            <div class="trait-title">Driven by Top Management</div>
+            <div class="trait-desc">
+              Culture flows from leadership. What senior leaders prioritise,
+              tolerate, and model becomes the norm for the rest of the
+              organisation. Security culture cannot be delegated downward — it
+              must be led from the top.
+            </div>
+          </div>
+          <div class="trait" style="--c: #f59e0b">
+            <div class="trait-title">Difficult and Slow to Change</div>
+            <div class="trait-desc">
+              Culture is deeply embedded in shared beliefs and habits. It
+              resists rapid change — even well-designed programmes take months
+              or years to produce measurable shifts in behaviour. Patience and
+              persistence are essential.
+            </div>
+          </div>
+          <div class="trait" style="--c: #8b5cf6">
+            <div class="trait-title">Requires Continuous Input</div>
+            <div class="trait-desc">
+              Culture is not a one-time intervention. It requires sustained
+              effort — ongoing training, reinforcement, communication, and
+              visible leadership commitment — to maintain and improve over time.
+            </div>
+          </div>
+          <div class="trait" style="--c: #3b82f6">
+            <div class="trait-title">Must Engage All Levels</div>
+            <div class="trait-desc">
+              Effective culture change cannot target only frontline staff. It
+              must engage every level of the organisation — board, management,
+              technical teams, and operational staff — with messages tailored to
+              each audience.
+            </div>
+          </div>
+          <div class="trait" style="--c: #ef4444">
+            <div class="trait-title">Addresses People Risk</div>
+            <div class="trait-desc">
+              The majority of security incidents involve a human element —
+              phishing, mishandling data, ignoring policies. A strong security
+              culture directly reduces these risks where technical controls
+              cannot fully compensate.
+            </div>
+          </div>
+          <div class="trait" style="--c: #10b981">
+            <div class="trait-title">Rooted in Perceptions</div>
+            <div class="trait-desc">
+              Culture begins with how people perceive security — as a burden, an
+              enabler, or simply irrelevant. Shifting perceptions through
+              positive communication and visible leadership is often the first
+              step in culture change.
+            </div>
           </div>
         </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div class="step-content">
-            <strong>Identify Metrics and Measurement Approach</strong>
-            Select metrics across people, process, and technology dimensions. Establish a baseline measurement before any intervention so improvement can be demonstrated. Consider: phishing simulation rates, reporting rates, training completion, and survey scores.
+      </div>
+
+      <!-- SECTION 2: Maturity Model -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <div class="section-title">Security Culture Maturity Model</div>
+          <div class="section-meta">5 LEVELS · SANS-BASED</div>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.7;
+          "
+        >
+          A maturity model provides a structured way to assess where an
+          organisation currently sits and what progress looks like. Knowing your
+          current level is the prerequisite for measuring improvement. The model
+          below is based on the SANS Security Awareness Maturity Model.
+        </p>
+        <div class="maturity-wrap">
+          <div class="maturity-track">
+            <div class="mat-stage">
+              <div class="mat-circle" style="--c: #94a3b8">1</div>
+              <div class="mat-label" style="color: #94a3b8">Nonexistent</div>
+              <div class="mat-desc">
+                No programme exists. Employees have little or no security
+                awareness and do not understand relevant policies.
+              </div>
+            </div>
+            <div class="mat-stage">
+              <div class="mat-circle" style="--c: #f59e0b">2</div>
+              <div class="mat-label" style="color: #f59e0b">
+                Compliance-Focused
+              </div>
+              <div class="mat-desc">
+                Primarily meets compliance or audit requirements. Training is ad
+                hoc. Employees are unsure of their specific security role.
+              </div>
+            </div>
+            <div class="mat-stage">
+              <div class="mat-circle" style="--c: #3b82f6">3</div>
+              <div class="mat-label" style="color: #3b82f6">
+                Promoting Awareness &amp; Behaviour Change
+              </div>
+              <div class="mat-desc">
+                Programme identifies training topics for impact. Goes beyond
+                annual training with continuous reinforcement. Content is
+                engaging.
+              </div>
+            </div>
+            <div class="mat-stage">
+              <div class="mat-circle" style="--c: #8b5cf6">4</div>
+              <div class="mat-label" style="color: #8b5cf6">
+                Long-term Sustainment &amp; Culture Change
+              </div>
+              <div class="mat-desc">
+                Programme has processes, resources and leadership support. Good
+                security behaviour is established. Cultural acceptance is
+                widespread.
+              </div>
+            </div>
+            <div class="mat-stage">
+              <div class="mat-circle" style="--c: #10b981">5</div>
+              <div class="mat-label" style="color: #10b981">
+                Metrics Framework
+              </div>
+              <div class="mat-desc">
+                Programme is robust with metrics for behaviour and impact
+                established. Continuous improvement is embedded.
+              </div>
+            </div>
+          </div>
+          <div class="mat-source">
+            Based on: SANS Security Awareness Maturity Model —
+            sans.org/security-awareness-training
           </div>
         </div>
-        <div class="step">
-          <div class="step-num">4</div>
-          <div class="step-content">
-            <strong>Secure Leadership Commitment</strong>
-            Present the case to senior management and the board. Culture change requires visible leadership endorsement, adequate resource allocation, and accountability at the top. Without this, any programme will stall.
+        <div
+          style="
+            background: rgba(59, 130, 246, 0.04);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+          "
+        >
+          <strong style="color: var(--text)">Key principle:</strong> You must
+          know where you currently are before you can measure progress. Most
+          organisations sit at Level 2. The goal is sustained movement toward
+          Level 4–5, not a one-time training push.
+        </div>
+      </div>
+
+      <!-- SECTION 3: Measuring Culture -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <div class="section-title">Measuring Culture — What to Track</div>
+          <div class="section-meta">METRICS · INDICATORS</div>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.7;
+          "
+        >
+          You can only manage what you measure. Culture is intangible — but its
+          effects are observable. Effective measurement combines behavioural
+          data, attitudinal surveys, and incident metrics to build a composite
+          picture of cultural maturity.
+        </p>
+        <div class="metric-list">
+          <div class="metric-row" style="--c: #14b8a6">
+            <div class="metric-label">Phishing Simulation Rates</div>
+            <div class="metric-desc">
+              Track click rates, credential submission rates, and reporting
+              rates across phishing simulations. Declining click rates and
+              increasing report rates indicate improving security behaviour at
+              scale.
+            </div>
+          </div>
+          <div class="metric-row" style="--c: #3b82f6">
+            <div class="metric-label">Training Completion & Engagement</div>
+            <div class="metric-desc">
+              Completion rates, assessment scores, and repeat engagement with
+              training materials. High completion alone is insufficient —
+              engagement quality and knowledge retention matter more.
+            </div>
+          </div>
+          <div class="metric-row" style="--c: #8b5cf6">
+            <div class="metric-label">Incident Reporting Rate</div>
+            <div class="metric-desc">
+              Frequency with which staff voluntarily report suspicious activity,
+              policy violations, or potential incidents. A rising reporting rate
+              indicates increasing psychological safety and security awareness.
+            </div>
+          </div>
+          <div class="metric-row" style="--c: #f59e0b">
+            <div class="metric-label">Policy Compliance Rate</div>
+            <div class="metric-desc">
+              Proportion of staff following security policies — e.g. clean desk,
+              password hygiene, acceptable use. Measured through audits, spot
+              checks, and system monitoring.
+            </div>
+          </div>
+          <div class="metric-row" style="--c: #10b981">
+            <div class="metric-label">Culture Surveys</div>
+            <div class="metric-desc">
+              Periodic attitudinal surveys assess how staff perceive security —
+              as a burden, an enabler, or irrelevant. Survey results track
+              perception shifts over time and identify teams or roles with
+              elevated risk.
+            </div>
+          </div>
+          <div class="metric-row" style="--c: #ef4444">
+            <div class="metric-label">Near-Miss & Incident Trends</div>
+            <div class="metric-desc">
+              Track human-originated incidents over time — accidental data
+              disclosures, misdelivered emails, device losses. A declining trend
+              indicates cultural improvement; a rising trend signals
+              intervention is needed.
+            </div>
           </div>
         </div>
-        <div class="step">
-          <div class="step-num">5</div>
-          <div class="step-content">
-            <strong>Design a Multi-Level Engagement Programme</strong>
-            Develop communications, training, and reinforcement activities tailored to each audience — board, management, technical staff, and operational staff. Annual training alone is insufficient; continuous reinforcement is required.
+      </div>
+
+      <!-- SECTION 4: Culture Change Plan (PLUM) -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <div class="section-title">
+            Culture Change Plan — PLUM Application Exercise
+          </div>
+          <div class="section-meta">STEP-BY-STEP FRAMEWORK</div>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.7;
+          "
+        >
+          To improve cyber culture at PLUM, the management team needs an initial
+          plan covering assessment, measurement, and change steps. The following
+          framework provides a structured approach applicable to any
+          organisation.
+        </p>
+        <div
+          style="
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px 20px;
+          "
+        >
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <strong>Assess Current Maturity</strong>
+                Use the 5-level Security Awareness Maturity Model to honestly
+                evaluate where PLUM currently sits. Gather evidence — training
+                records, incident logs, survey data — rather than relying on
+                assumption. Current maturity is your baseline.
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <strong>Define What "Good" Looks Like</strong>
+                Set a target maturity level — for most organisations, Level 3 or
+                4 is the realistic medium-term goal. Define specific, observable
+                behaviours that would indicate the organisation has reached that
+                level.
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <strong>Identify Metrics and Measurement Approach</strong>
+                Select metrics across people, process, and technology
+                dimensions. Establish a baseline measurement before any
+                intervention so improvement can be demonstrated. Consider:
+                phishing simulation rates, reporting rates, training completion,
+                and survey scores.
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <strong>Secure Leadership Commitment</strong>
+                Present the case to senior management and the board. Culture
+                change requires visible leadership endorsement, adequate
+                resource allocation, and accountability at the top. Without
+                this, any programme will stall.
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">5</div>
+              <div class="step-content">
+                <strong>Design a Multi-Level Engagement Programme</strong>
+                Develop communications, training, and reinforcement activities
+                tailored to each audience — board, management, technical staff,
+                and operational staff. Annual training alone is insufficient;
+                continuous reinforcement is required.
+              </div>
+            </div>
+            <div class="step">
+              <div class="step-num">6</div>
+              <div class="step-content">
+                <strong>Implement, Measure, and Review</strong>
+                Roll out the programme in phases. Measure outcomes at regular
+                intervals against the baseline. Review what is and is not
+                working. Culture change is a long-term programme — expect
+                progress to take 12–24 months before significant behavioural
+                shift is visible.
+              </div>
+            </div>
           </div>
         </div>
-        <div class="step">
-          <div class="step-num">6</div>
-          <div class="step-content">
-            <strong>Implement, Measure, and Review</strong>
-            Roll out the programme in phases. Measure outcomes at regular intervals against the baseline. Review what is and is not working. Culture change is a long-term programme — expect progress to take 12–24 months before significant behavioural shift is visible.
+      </div>
+
+      <!-- SECTION 5: Summary -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <div class="section-title">Summary</div>
+          <div class="section-meta">KEY TAKEAWAYS</div>
+        </div>
+        <div class="summary-grid">
+          <div class="sum-card" style="--c: #14b8a6">
+            <div class="sum-title">Know Where You Are</div>
+            <div class="sum-desc">
+              You must establish a baseline before any culture programme.
+              Without knowing your current maturity level, it is impossible to
+              measure whether interventions are working or not.
+            </div>
+          </div>
+          <div class="sum-card" style="--c: #f59e0b">
+            <div class="sum-title">Culture Change is Slow and Hard</div>
+            <div class="sum-desc">
+              It is a difficult and prolonged process. There are no shortcuts.
+              Quick-win training events may improve awareness temporarily but do
+              not shift the underlying culture without sustained effort.
+            </div>
+          </div>
+          <div class="sum-card" style="--c: #8b5cf6">
+            <div class="sum-title">
+              Training is Necessary But Not Sufficient
+            </div>
+            <div class="sum-desc">
+              Training and awareness form part of culture change — but
+              management modelling, resource commitment, policy clarity, and
+              leadership visibility are equally important factors.
+            </div>
+          </div>
+          <div class="sum-card" style="--c: #10b981">
+            <div class="sum-title">Culture Solves People Security</div>
+            <div class="sum-desc">
+              A strong security culture directly addresses the people element of
+              security — the hardest to manage technically. It reduces insider
+              risk, phishing susceptibility, and policy non-compliance at the
+              source.
+            </div>
           </div>
         </div>
+      </div>
+
+      <div class="principle">
+        <strong>Session 1 — Unifying Principle:</strong> Technology can be
+        patched; culture must be cultivated. Cybersecurity culture is not a
+        training event — it is the ongoing work of building an organisation
+        where security behaviour is the norm, not the exception. That requires
+        measurement, leadership, sustained investment, and engagement at every
+        level.
+      </div>
+
+      <!-- Quiz Section -->
+      <div class="section" style="margin-top: 40px">
+        <div class="section-header">
+          <div class="section-title">🎯 Test Your Knowledge</div>
+          <div class="section-meta">5 QUESTIONS</div>
+        </div>
+        <div id="quiz-container"></div>
       </div>
     </div>
-  </div>
 
-  <!-- SECTION 5: Summary -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">05</span>
-      <div class="section-title">Summary</div>
-      <div class="section-meta">KEY TAKEAWAYS</div>
-    </div>
-    <div class="summary-grid">
-      <div class="sum-card" style="--c:#14b8a6">
-        <div class="sum-title">Know Where You Are</div>
-        <div class="sum-desc">You must establish a baseline before any culture programme. Without knowing your current maturity level, it is impossible to measure whether interventions are working or not.</div>
-      </div>
-      <div class="sum-card" style="--c:#f59e0b">
-        <div class="sum-title">Culture Change is Slow and Hard</div>
-        <div class="sum-desc">It is a difficult and prolonged process. There are no shortcuts. Quick-win training events may improve awareness temporarily but do not shift the underlying culture without sustained effort.</div>
-      </div>
-      <div class="sum-card" style="--c:#8b5cf6">
-        <div class="sum-title">Training is Necessary But Not Sufficient</div>
-        <div class="sum-desc">Training and awareness form part of culture change — but management modelling, resource commitment, policy clarity, and leadership visibility are equally important factors.</div>
-      </div>
-      <div class="sum-card" style="--c:#10b981">
-        <div class="sum-title">Culture Solves People Security</div>
-        <div class="sum-desc">A strong security culture directly addresses the people element of security — the hardest to manage technically. It reduces insider risk, phishing susceptibility, and policy non-compliance at the source.</div>
-      </div>
-    </div>
-  </div>
+    <script>
+      const quizQuestions = [
+        {
+          question: "Why is culture change described as 'slow and hard'?",
+          options: [
+            "Technology prevents quick changes",
+            "Quick-win training events don't shift underlying culture without sustained effort",
+            "Employees resist all changes",
+            "Regulations make it slow",
+          ],
+          correct: 1,
+          explanation:
+            "Culture change is difficult and prolonged. There are no shortcuts. Quick-win training events may improve awareness temporarily but don't shift underlying culture without sustained effort.",
+        },
+        {
+          question:
+            "What is meant by 'Technology can be patched; culture must be cultivated'?",
+          options: [
+            "Technology is more important than culture",
+            "Culture requires ongoing, sustained effort unlike technical fixes",
+            "Culture cannot be changed",
+            "Technology and culture are the same",
+          ],
+          correct: 1,
+          explanation:
+            "Unlike technology that can be fixed with patches, culture requires continuous cultivation through measurement, leadership, sustained investment, and engagement.",
+        },
+        {
+          question:
+            "Why is training alone 'necessary but not sufficient' for culture change?",
+          options: [
+            "Training is too expensive",
+            "Management modelling, leadership visibility, and policy clarity are equally important",
+            "Employees don't attend training",
+            "Training only works for technical staff",
+          ],
+          correct: 1,
+          explanation:
+            "Training forms part of culture change, but management modelling, resource commitment, policy clarity, and leadership visibility are equally important factors.",
+        },
+        {
+          question:
+            "How does a strong security culture address 'people security'?",
+          options: [
+            "By installing more firewalls",
+            "By reducing insider risk, phishing susceptibility, and policy non-compliance at the source",
+            "By increasing technical monitoring",
+            "By hiring more security staff",
+          ],
+          correct: 1,
+          explanation:
+            "A strong security culture directly addresses the people element of security — the hardest to manage technically — reducing insider risk and phishing susceptibility at the source.",
+        },
+        {
+          question: "What is the goal of cybersecurity culture?",
+          options: [
+            "100% compliance with policies",
+            "Building an organisation where security behaviour is the norm, not the exception",
+            "Eliminating all security incidents",
+            "Automating all security processes",
+          ],
+          correct: 1,
+          explanation:
+            "Cybersecurity culture aims to build an organisation where security behaviour is the norm, not the exception.",
+        },
+      ];
 
-  <div class="principle">
-    <strong>Session 1 — Unifying Principle:</strong> Technology can be patched; culture must be cultivated. Cybersecurity culture is not a training event — it is the ongoing work of building an organisation where security behaviour is the norm, not the exception. That requires measurement, leadership, sustained investment, and engagement at every level.
-  </div>
+      function createQuiz() {
+        const container = document.getElementById("quiz-container");
+        let html = '<div style="display:flex;flex-direction:column;gap:16px;">';
+        quizQuestions.forEach((q, i) => {
+          html += `<div class="quiz-card" id="q${i}" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;"><div style="font-weight:600;color:var(--text);margin-bottom:14px;font-size:0.9rem;"><span style="color:var(--blue);font-family:'JetBrains Mono',monospace;font-size:0.75rem;">Q${i + 1}</span> ${q.question}</div><div style="display:flex;flex-direction:column;gap:8px;">${q.options.map((opt, j) => `<label style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:white;border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:0.84rem;"><input type="radio" name="q${i}" value="${j}" style="accent-color:var(--blue);"><span>${opt}</span></label>`).join("")}</div><div id="result${i}" style="margin-top:14px;display:none;"></div></div>`;
+        });
+        html +=
+          '</div><button onclick="checkAnswers()" style="margin-top:20px;padding:14px 28px;background:linear-gradient(135deg,var(--blue),var(--purple));color:white;border:none;border-radius:10px;font-weight:600;cursor:pointer;font-size:0.95rem;">Check Answers</button><div id="score" style="margin-top:16px;display:none;"></div>';
+        container.innerHTML = html;
+      }
 
-</div>
-</body>
+      function checkAnswers() {
+        let score = 0;
+        quizQuestions.forEach((q, i) => {
+          const selected = document.querySelector(
+            `input[name="q${i}"]:checked`,
+          );
+          const resultDiv = document.getElementById(`result${i}`);
+          const card = document.getElementById(`q${i}`);
+          if (selected) {
+            if (parseInt(selected.value) === q.correct) {
+              score++;
+              card.style.borderColor = "var(--green)";
+              card.style.background = "rgba(16,185,129,0.05)";
+              resultDiv.innerHTML = `<div style="color:var(--green);font-size:0.85rem;font-weight:500;">✓ Correct!</div><div style="color:var(--text-muted);font-size:0.8rem;margin-top:4px;">${q.explanation}</div>`;
+            } else {
+              card.style.borderColor = "var(--red)";
+              card.style.background = "rgba(239,68,68,0.05)";
+              resultDiv.innerHTML = `<div style="color:var(--red);font-size:0.85rem;font-weight:500;">✗ Incorrect</div><div style="color:var(--text-muted);font-size:0.8rem;margin-top:4px;">${q.explanation}</div>`;
+            }
+            resultDiv.style.display = "block";
+          }
+        });
+        const scoreDiv = document.getElementById("score");
+        const pct = Math.round((score / quizQuestions.length) * 100);
+        scoreDiv.innerHTML = `<div style="padding:16px 20px;background:var(--surface);border-radius:10px;border:1px solid var(--border);"><span style="font-size:1.1rem;font-weight:700;color:${pct >= 70 ? "var(--green)" : "var(--red)"};">${score}/${quizQuestions.length}</span> <span style="color:var(--text-muted);font-size:0.9rem;">(${pct}%) ${pct >= 70 ? "🎉 Great job!" : "Keep studying!"}</span></div>`;
+        scoreDiv.style.display = "block";
+      }
+
+      document.addEventListener("DOMContentLoaded", createQuiz);
+    </script>
+  </body>
 </html>

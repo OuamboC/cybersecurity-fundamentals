@@ -1,0 +1,1548 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Security Governance: Laws, Regulations &amp; ISO 27001 — Session 1
+    </title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      /* ── Header ── */
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--blue);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
+
+      /* ── Section ── */
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
+
+      /* ── Intro ── */
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
+
+      /* ── Info box ── */
+      .info-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .info-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .info-icon {
+        font-size: 1.1rem;
+      }
+      .info-content {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin-bottom: 12px;
+      }
+      .info-points {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .info-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .info-point::before {
+        content: "→";
+        color: var(--blue);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* ── Terminology def cards ── */
+      .def-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .def-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 16px;
+      }
+      .def-card-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--c, var(--blue));
+        margin-bottom: 6px;
+      }
+      .def-card-title {
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .def-card-body {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .def-card-sub {
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .def-card-sub-item {
+        font-size: 0.72rem;
+        color: var(--text-dim);
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .def-card-sub-item::before {
+        content: "›";
+        color: var(--c, var(--blue));
+        font-weight: 700;
+      }
+      .consequence-badge {
+        display: inline-block;
+        font-size: 0.62rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 3px;
+        margin-bottom: 8px;
+      }
+
+      /* ── Scenario cards ── */
+      .scenario-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .scenario-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+      .scenario-card strong {
+        color: var(--text);
+        display: block;
+        margin-bottom: 2px;
+      }
+
+      /* ── ISO 27001 detail box ── */
+      .iso-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .iso-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 14px 16px;
+      }
+      .iso-card-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.63rem;
+        font-weight: 700;
+        color: var(--c, var(--blue));
+        margin-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .iso-card-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .iso-card-body {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+
+      /* ── PDCA wheel ── */
+      .pdca-wrapper {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .pdca-card {
+        border-radius: 8px;
+        padding: 16px 18px;
+        border: 1px solid var(--border);
+      }
+      .pdca-letter {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+      }
+      .pdca-label {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .pdca-points {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .pdca-point {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .pdca-point::before {
+        content: "•";
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* ── Benefits / challenges table ── */
+      .bc-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.74rem;
+        margin-bottom: 14px;
+      }
+      .bc-table th {
+        padding: 10px 14px;
+        text-align: left;
+        font-size: 0.72rem;
+        font-weight: 700;
+      }
+      .bc-table th:first-child {
+        background: var(--teal);
+        color: #fff;
+        border-radius: 4px 0 0 0;
+      }
+      .bc-table th:last-child {
+        background: var(--red);
+        color: #fff;
+        border-radius: 0 4px 0 0;
+      }
+      .bc-table td {
+        padding: 9px 14px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        line-height: 1.5;
+      }
+      .bc-table tr:nth-child(even) td {
+        background: var(--surface);
+      }
+      .bc-table td:first-child {
+        color: var(--text);
+      }
+      .bc-table td:last-child {
+        color: var(--text-muted);
+      }
+
+      /* ── Scope list ── */
+      .scope-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .scope-pill {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .scope-pill::before {
+        content: "◈";
+        color: var(--blue);
+        font-size: 0.8rem;
+        flex-shrink: 0;
+      }
+
+      /* ── Scoping statement box ── */
+      .scope-statement {
+        background: rgba(59, 130, 246, 0.04);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 14px;
+      }
+      .scope-statement-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 10px;
+      }
+      .scope-statement-points {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .scope-statement-item {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        line-height: 1.5;
+      }
+      .scope-statement-item::before {
+        content: "→";
+        color: var(--blue);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* ── Certificate example ── */
+      .cert-box {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin-top: 12px;
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .cert-box-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        color: var(--text-dim);
+        font-weight: 700;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .cert-scope-text {
+        font-style: italic;
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        padding: 10px 12px;
+        margin-top: 8px;
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* ── Key list ── */
+      .key-list {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-top: 14px;
+      }
+      .key-item {
+        display: flex;
+        gap: 12px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .key-item:last-child {
+        border-bottom: none;
+      }
+      .key-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        min-width: 24px;
+        height: 24px;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .key-text strong {
+        color: var(--text);
+      }
+
+      /* ── Summary box ── */
+      .summary-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .summary-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .summary-item {
+        display: flex;
+        gap: 10px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin-bottom: 6px;
+      }
+      .summary-item::before {
+        content: "✓";
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      /* ── Resource cards grid ── */
+      .resource-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .resource-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 16px;
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        transition: box-shadow 0.15s;
+      }
+      .resource-card:hover {
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      }
+      .resource-card-type {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .resource-type-icon {
+        font-size: 1rem;
+      }
+      .resource-type-badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.6rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 3px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .resource-card-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.4;
+        flex: 1;
+      }
+      .resource-card-source {
+        font-size: 0.68rem;
+        color: var(--text-dim);
+        font-family: "JetBrains Mono", monospace;
+      }
+      .resource-card-arrow {
+        font-size: 0.72rem;
+        color: var(--c, var(--blue));
+        font-weight: 700;
+        margin-top: auto;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        color: var(--text-dim);
+        text-decoration: none;
+        margin-top: 32px;
+        padding: 8px 0;
+        border-top: 1px solid var(--border);
+        width: 100%;
+      }
+      .back-link:hover {
+        color: var(--blue);
+      }
+
+      @media (max-width: 768px) {
+        .def-grid,
+        .pdca-wrapper,
+        .scope-grid {
+          grid-template-columns: 1fr;
+        }
+        .scenario-grid,
+        .iso-grid {
+          grid-template-columns: 1fr;
+        }
+        .resource-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Header -->
+      <header class="page-header">
+        <div>
+          <div class="breadcrumb">
+            SECURITY BY DESIGN <span>→</span> LAWS, REGULATIONS &amp; STANDARDS
+          </div>
+          <h1 class="page-title">
+            Security Governance: Laws, Regulations &amp; ISO 27001 — Session 1
+          </h1>
+          <p class="page-meta">
+            Consideration of regulations, Law vs Regulation vs Standard, ISO
+            27001 PDCA, ISMS scope
+          </p>
+        </div>
+        <span class="header-pill">FT-PA2-T05-S01</span>
+      </header>
+
+      <!-- Intro -->
+      <div class="intro">
+        <strong>Session Focus:</strong> All businesses operate within a legal
+        and regulatory environment — understanding <strong>why</strong> laws and
+        regulations apply, the distinction between
+        <strong>Law, Regulation, and Standard</strong>, and how
+        <strong>ISO/IEC 27001:2022</strong> provides a structured ISMS
+        methodology. This session moves from the macro (PESTLE) to the
+        <strong>operational level</strong> — how daily business activities are
+        governed and constrained by specific legal and technical obligations.
+      </div>
+
+      <!-- Section 1: Consideration of Regulations -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <span class="section-title">Consideration of Regulations</span>
+          <span class="section-meta">MINI LECTURE</span>
+        </div>
+        <div class="info-box" style="--c: var(--blue)">
+          <div class="info-title">
+            <span class="info-icon">⚖️</span>Laws and regulations need to be
+            taken into account
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              All businesses are bound by a range of laws and regulations —
+              Employment Law, Health &amp; Safety, Use of Technology
+            </div>
+            <div class="info-point">
+              Already considered the bigger picture via
+              <strong>PESTLE analysis</strong> — now need to consider at an
+              <strong>operational level</strong>
+            </div>
+            <div class="info-point">
+              Key question:
+              <em
+                >How are the business' daily/routine activities governed or
+                restricted by laws and regulations?</em
+              >
+            </div>
+          </div>
+        </div>
+
+        <div
+          style="
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 10px;
+          "
+        >
+          Operational Scenarios — Questions to Consider
+        </div>
+        <div class="scenario-grid">
+          <div class="scenario-card" style="--c: var(--blue)">
+            <strong>🍯 Honeypots</strong>
+            Can we use a honeypot? What legal constraints apply to deliberate
+            deception of attackers?
+          </div>
+          <div class="scenario-card" style="--c: var(--amber)">
+            <strong>📧 Email &amp; Internet Monitoring</strong>
+            What do we need to consider when monitoring employee emails and
+            internet use? (RIPA, GDPR)
+          </div>
+          <div class="scenario-card" style="--c: var(--purple)">
+            <strong>🕳️ Sinkholes</strong>
+            Are sinkholes legal? Redirecting malicious traffic — what
+            authorisation is required?
+          </div>
+          <div class="scenario-card" style="--c: var(--orange)">
+            <strong>📦 Product Export</strong>
+            Is our product legal for export? Cryptographic export controls,
+            dual-use regulations
+          </div>
+          <div class="scenario-card" style="--c: var(--teal)">
+            <strong>🏭 Sector Legislation</strong>
+            Do we have sector-specific legislation? (e.g. FCA for financial
+            services, NIS for CNI)
+          </div>
+          <div class="scenario-card" style="--c: var(--red)">
+            <strong>🔓 Breach Implications</strong>
+            Legal implications following a breach — are civil actions a
+            possibility? Mandatory reporting?
+          </div>
+          <div
+            class="scenario-card"
+            style="--c: var(--indigo)"
+            style="grid-column: span 2"
+          >
+            <strong>🚪 Law Enforcement Backdoors</strong>
+            Are there legal requirements to implement a backdoor for law
+            enforcement to enter IT systems? (IPA 2016)
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Law vs Regulation vs Standard -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <span class="section-title"
+            >Law, Regulation, or Standard — Terminology</span
+          >
+          <span class="section-meta">MINI LECTURE</span>
+        </div>
+        <div class="def-grid">
+          <div class="def-card" style="--c: #ef4444">
+            <div class="def-card-label">LAW</div>
+            <div class="def-card-title">Piece of Legislation</div>
+            <div
+              class="consequence-badge"
+              style="
+                background: rgba(239, 68, 68, 0.1);
+                border: 1px solid rgba(239, 68, 68, 0.3);
+                color: var(--red);
+              "
+            >
+              ⚠ Criminal Proceedings
+            </div>
+            <div class="def-card-body">
+              Set out by the government of the land — statutory requirements
+              that all must follow.
+            </div>
+            <div class="def-card-sub">
+              <div class="def-card-sub-item">Computer Misuse Act</div>
+              <div class="def-card-sub-item">Investigatory Powers Act 2016</div>
+              <div class="def-card-sub-item">
+                UK GDPR / Data Protection Act 2018
+              </div>
+            </div>
+          </div>
+          <div class="def-card" style="--c: #f59e0b">
+            <div class="def-card-label">REGULATION</div>
+            <div class="def-card-title">Rules by a Governing Body</div>
+            <div
+              class="consequence-badge"
+              style="
+                background: rgba(245, 158, 11, 0.1);
+                border: 1px solid rgba(245, 158, 11, 0.3);
+                color: var(--amber);
+              "
+            >
+              ⚠ Fines / Sanctions
+            </div>
+            <div class="def-card-body">
+              A set of rules laid out by a governing or trade body —
+              non-observance could lead to fines or other sanctions.
+            </div>
+            <div class="def-card-sub">
+              <div class="def-card-sub-item">
+                Financial Conduct Authority (FCA)
+              </div>
+              <div class="def-card-sub-item">General Medical Council (GMC)</div>
+              <div class="def-card-sub-item">NIS Regulations 2018</div>
+            </div>
+          </div>
+          <div class="def-card" style="--c: #10b981">
+            <div class="def-card-label">STANDARD</div>
+            <div class="def-card-title">Best Practices by a Specific Body</div>
+            <div
+              class="consequence-badge"
+              style="
+                background: rgba(16, 185, 129, 0.1);
+                border: 1px solid rgba(16, 185, 129, 0.3);
+                color: var(--green);
+              "
+            >
+              ⚠ Certification Removed
+            </div>
+            <div class="def-card-body">
+              A set of rules or best practices laid down by a specific body,
+              organisation, or group — non-compliance may lead to
+              certification/accreditation being removed.
+            </div>
+            <div class="def-card-sub">
+              <div class="def-card-sub-item">ISO/IEC 27001</div>
+              <div class="def-card-sub-item">PCI DSS</div>
+              <div class="def-card-sub-item">Cyber Essentials</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: ISO 27001 The Standard -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <span class="section-title">ISO 27001 — The Standard</span>
+          <span class="section-meta">MINI LECTURE</span>
+        </div>
+        <div class="info-box" style="--c: var(--green); margin-bottom: 14px">
+          <div class="info-title">
+            <span class="info-icon">🏅</span>ISO 27001 and ISO 27002
+          </div>
+          <div class="info-content">
+            <strong>ISO 27001</strong> is the standard itself —
+            <strong>ISO 27002</strong> is the implementation guide. ISO/IEC
+            27001:2022 has <strong>10 clauses</strong> and an
+            <strong>Annex with 93 controls</strong>.
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              Better to implement with a methodology, but doesn't always happen
+              in practice
+            </div>
+            <div class="info-point">
+              Implementation sequence: Assemble Team → Generate Plan → Define
+              Scope → Conduct Risk Process → Measure and Monitor
+            </div>
+            <div class="info-point">
+              The biggest indicator of size and complexity of implementation is
+              the <strong>scope of the ISMS</strong>
+            </div>
+            <div class="info-point">
+              ISO 27001 compliance is based on
+              <strong>evidencing controls</strong>
+            </div>
+            <div class="info-point">
+              <strong>Clauses 4–10</strong> are mandated using 'shall'
+              statements — these controls are mandatory (N.B. Section 4.3 is the
+              Scope)
+            </div>
+            <div class="info-point">
+              <strong>Annex A5–A8</strong> used to create the Statement of
+              Applicability (SoA) — controls can be included
+              <em>or</em> excluded
+            </div>
+          </div>
+        </div>
+        <div class="iso-grid">
+          <div class="iso-card" style="--c: var(--blue)">
+            <div class="iso-card-label">10 CLAUSES (Mandatory)</div>
+            <div class="iso-card-title">Clauses 4–10: 'Shall' Statements</div>
+            <div class="iso-card-body">
+              Clauses 4–10 are mandatory. Section 4.3 defines the Scope. All
+              'shall' requirements must be implemented and evidenced for
+              certification.
+            </div>
+          </div>
+          <div class="iso-card" style="--c: var(--green)">
+            <div class="iso-card-label">93 CONTROLS (Annex A)</div>
+            <div class="iso-card-title">
+              Annex A5–A8: Statement of Applicability
+            </div>
+            <div class="iso-card-body">
+              Controls are drawn from Annex A to create the SoA. Each control
+              can be included or excluded, with documented justification. The
+              SoA is a key certification artefact.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: ISO 27001 Methodology — PDCA -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <span class="section-title"
+            >ISO 27001 Methodology — Plan, Do, Check, Act</span
+          >
+          <span class="section-meta">MINI LECTURE</span>
+        </div>
+        <div class="pdca-wrapper">
+          <div
+            class="pdca-card"
+            style="
+              background: rgba(59, 130, 246, 0.05);
+              border-color: rgba(59, 130, 246, 0.25);
+            "
+          >
+            <div class="pdca-letter" style="color: var(--blue)">P</div>
+            <div class="pdca-label">Plan</div>
+            <div class="pdca-points">
+              <div class="pdca-point" style="--c: var(--blue)">
+                Background, mission and vision
+              </div>
+              <div class="pdca-point">Gap analysis</div>
+              <div class="pdca-point">Initial Scope</div>
+              <div class="pdca-point">Approval</div>
+            </div>
+          </div>
+          <div
+            class="pdca-card"
+            style="
+              background: rgba(16, 185, 129, 0.05);
+              border-color: rgba(16, 185, 129, 0.25);
+            "
+          >
+            <div class="pdca-letter" style="color: var(--green)">D</div>
+            <div class="pdca-label">Do</div>
+            <div class="pdca-points">
+              <div class="pdca-point">Scope (finalise)</div>
+              <div class="pdca-point">Design Controls</div>
+              <div class="pdca-point">Implement</div>
+              <div class="pdca-point">Awareness / Training</div>
+            </div>
+          </div>
+          <div
+            class="pdca-card"
+            style="
+              background: rgba(245, 158, 11, 0.05);
+              border-color: rgba(245, 158, 11, 0.25);
+            "
+          >
+            <div class="pdca-letter" style="color: var(--amber)">C</div>
+            <div class="pdca-label">Check</div>
+            <div class="pdca-points">
+              <div class="pdca-point">Audit</div>
+              <div class="pdca-point">Monitor</div>
+            </div>
+          </div>
+          <div
+            class="pdca-card"
+            style="
+              background: rgba(139, 92, 246, 0.05);
+              border-color: rgba(139, 92, 246, 0.25);
+            "
+          >
+            <div class="pdca-letter" style="color: var(--purple)">A</div>
+            <div class="pdca-label">Act</div>
+            <div class="pdca-points">
+              <div class="pdca-point">Non-Conformities</div>
+              <div class="pdca-point">Continual improvement</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: ISO 27001 Business Benefits & Challenges -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <span class="section-title"
+            >ISO 27001 — Business Benefits &amp; Challenges</span
+          >
+          <span class="section-meta">MINI LECTURE</span>
+        </div>
+        <table class="bc-table">
+          <thead>
+            <tr>
+              <th>✅ Benefits</th>
+              <th>⚠️ Challenges</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Compliance with 3rd party contracts</td>
+              <td>Defining the Scope</td>
+            </tr>
+            <tr>
+              <td>Protect and enhance reputation</td>
+              <td>Risk assessments can be difficult to conduct</td>
+            </tr>
+            <tr>
+              <td>Comply with legal and regulatory requirements</td>
+              <td>Lack of or limited stakeholder investment and endorsement</td>
+            </tr>
+            <tr>
+              <td>
+                Reduce the likelihood of financial penalties associated with
+                data breaches
+              </td>
+              <td>Lack of or limited stakeholder investment and endorsement</td>
+            </tr>
+            <tr>
+              <td>Improve security structure and increase oversight</td>
+              <td>Difficulty of project planning</td>
+            </tr>
+            <tr>
+              <td>Win new business and develop a competitive edge</td>
+              <td>Gap Analysis can be difficult</td>
+            </tr>
+            <tr>
+              <td>—</td>
+              <td>
+                On-going maintenance, audit focus and continual improvements
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section 6: Scope of an ISMS -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <span class="section-title">Scope of an ISMS</span>
+          <span class="section-meta">MINI LECTURE</span>
+        </div>
+        <div
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.65;
+          "
+        >
+          What should businesses consider when developing the Scope?
+        </div>
+        <div class="scope-grid">
+          <div class="scope-pill">Organisational structure</div>
+          <div class="scope-pill">Business function</div>
+          <div class="scope-pill">Geographical location</div>
+          <div class="scope-pill">Organisational boundary</div>
+          <div class="scope-pill">Outsourced processes</div>
+          <div class="scope-pill">
+            Products and services (by type rather than specifics)
+          </div>
+          <div class="scope-pill">Activities</div>
+          <div class="scope-pill">Design</div>
+          <div class="scope-pill">Development</div>
+          <div class="scope-pill">Maintenance</div>
+          <div class="scope-pill">Exclusions</div>
+        </div>
+      </section>
+
+      <!-- Section 7: Scoping Statement -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <span class="section-title">Scoping Statement</span>
+          <span class="section-meta">MINI LECTURE</span>
+        </div>
+        <div class="scope-statement">
+          <div class="scope-statement-title">What is a Scoping Statement?</div>
+          <div class="scope-statement-points">
+            <div class="scope-statement-item">
+              A (usually short) statement articulating what exactly is
+              <strong>'In Scope'</strong> for certification
+            </div>
+            <div class="scope-statement-item">
+              Appears on the ISO 27001 certificate itself
+            </div>
+            <div class="scope-statement-item">
+              Refers to the <strong>Statement of Applicability (SoA)</strong>
+            </div>
+            <div class="scope-statement-item">
+              Example inclusions:
+              <strong
+                >Employees, Locations, Technology and data assets, Business
+                processes</strong
+              >
+            </div>
+          </div>
+        </div>
+        <div class="cert-box">
+          <div class="cert-box-label">
+            📄 Real Example — CAPSLOCK Education Ltd (BSI Certificate IS 777088)
+          </div>
+          <div
+            style="
+              font-size: 0.74rem;
+              color: var(--text-muted);
+              margin-top: 4px;
+            "
+          >
+            Certified to ISO/IEC 27001:2013 by BSI Group. Scoping statement
+            reads:
+          </div>
+          <div class="cert-scope-text">
+            "The information security management system of all CAPSLOCK
+            Education Ltd business functions and all company-owned end user
+            devices, approved employee-personal devices and approved software
+            applications used to process CAPSLOCK data. This is in accordance
+            with the Statement of Applicability version v1.2 dated 17/04/2023."
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 8: Session Summary -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <span class="section-title">Session Summary</span>
+          <span class="section-meta">KEY TAKEAWAYS</span>
+        </div>
+        <div class="summary-box">
+          <div class="summary-title">
+            Laws, Regulations &amp; ISO 27001 — Session 1 Overview
+          </div>
+          <div class="summary-item">
+            Regulations must be considered at an operational level — how daily
+            activities are governed or restricted
+          </div>
+          <div class="summary-item">
+            Law = legislation (criminal risk) · Regulation = governing body
+            rules (fines) · Standard = best practice body (certification
+            removed)
+          </div>
+          <div class="summary-item">
+            ISO 27001:2022 has 10 mandatory clauses and 93 Annex A controls;
+            compliance is based on evidencing
+          </div>
+          <div class="summary-item">
+            PDCA cycle: Plan (gap analysis) → Do (implement) → Check (audit) →
+            Act (improve)
+          </div>
+          <div class="summary-item">
+            ISMS scope is the biggest determinant of implementation complexity —
+            scope definition is a key challenge
+          </div>
+          <div class="summary-item">
+            Scoping statement appears on the ISO certificate and references the
+            Statement of Applicability (SoA)
+          </div>
+        </div>
+        <div class="key-list">
+          <div class="key-item">
+            <span class="key-num">1</span>
+            <span class="key-text"
+              ><strong>Law</strong> — statutory legislation; criminal
+              proceedings if broken (e.g. Computer Misuse Act)</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">2</span>
+            <span class="key-text"
+              ><strong>Regulation</strong> — governing body rules;
+              fines/sanctions for non-observance (e.g. FCA, GMC)</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">3</span>
+            <span class="key-text"
+              ><strong>Standard</strong> — best practice framework;
+              certification removed for non-compliance (e.g. ISO 27001)</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">4</span>
+            <span class="key-text"
+              ><strong>ISO 27001:2022</strong> — 10 clauses (mandatory, Clauses
+              4–10) + Annex A (93 controls for SoA)</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">5</span>
+            <span class="key-text"
+              ><strong>PDCA</strong> — Plan (gap analysis, approval) → Do
+              (scope, controls, training) → Check (audit, monitor) → Act
+              (non-conformities, improvement)</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">6</span>
+            <span class="key-text"
+              ><strong>ISMS Scope</strong> — defines what is covered; appears on
+              certificate; biggest driver of implementation complexity</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 9: Additional Resources -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">09</span>
+          <span class="section-title">Additional Resources</span>
+          <span class="section-meta">FURTHER READING &amp; PRACTICE</span>
+        </div>
+        <div class="resource-grid">
+          <a
+            href="https://www.youtube.com/watch?v=io6w3Yw4q9w"
+            target="_blank"
+            class="resource-card"
+            style="--c: #ef4444"
+          >
+            <div class="resource-card-type">
+              <span class="resource-type-icon">▶️</span>
+              <span
+                class="resource-type-badge"
+                style="
+                  background: rgba(239, 68, 68, 0.1);
+                  border: 1px solid rgba(239, 68, 68, 0.25);
+                  color: var(--red);
+                "
+                >Video</span
+              >
+            </div>
+            <div class="resource-card-title">
+              What is ISO 27001? A Brief Summary of the Standard
+            </div>
+            <div class="resource-card-source">YouTube</div>
+            <div class="resource-card-arrow">Watch →</div>
+          </a>
+
+          <a
+            href="https://www.nqa.com/en-gb/certification/standards/iso-27001/implementation"
+            target="_blank"
+            class="resource-card"
+            style="--c: var(--blue)"
+          >
+            <div class="resource-card-type">
+              <span class="resource-type-icon">📘</span>
+              <span
+                class="resource-type-badge"
+                style="
+                  background: rgba(59, 130, 246, 0.1);
+                  border: 1px solid rgba(59, 130, 246, 0.25);
+                  color: var(--blue);
+                "
+                >Reading</span
+              >
+            </div>
+            <div class="resource-card-title">
+              Your Guide to Implementing ISO 27001
+            </div>
+            <div class="resource-card-source">NQA</div>
+            <div class="resource-card-arrow">Read →</div>
+          </a>
+
+          <a
+            href="https://kirkpatrickprice.com/blog/iso-27001-2022/"
+            target="_blank"
+            class="resource-card"
+            style="--c: var(--blue)"
+          >
+            <div class="resource-card-type">
+              <span class="resource-type-icon">📘</span>
+              <span
+                class="resource-type-badge"
+                style="
+                  background: rgba(59, 130, 246, 0.1);
+                  border: 1px solid rgba(59, 130, 246, 0.25);
+                  color: var(--blue);
+                "
+                >Reading</span
+              >
+            </div>
+            <div class="resource-card-title">
+              ISO 27001:2022 Updates — What Is Changing and Why?
+            </div>
+            <div class="resource-card-source">KirkpatrickPrice</div>
+            <div class="resource-card-arrow">Read →</div>
+          </a>
+
+          <a
+            href="https://iso9001mgtsystem.wordpress.com/wp-content/uploads/2017/01/clause_by_clause_explanation_of_iso_27001_en-1.pdf"
+            target="_blank"
+            class="resource-card"
+            style="--c: var(--amber)"
+          >
+            <div class="resource-card-type">
+              <span class="resource-type-icon">📄</span>
+              <span
+                class="resource-type-badge"
+                style="
+                  background: rgba(245, 158, 11, 0.1);
+                  border: 1px solid rgba(245, 158, 11, 0.25);
+                  color: var(--amber);
+                "
+                >PDF</span
+              >
+            </div>
+            <div class="resource-card-title">
+              ISO 27001 — Clause by Clause Explanation
+            </div>
+            <div class="resource-card-source">ISO9001 Mgmt System</div>
+            <div class="resource-card-arrow">Open →</div>
+          </a>
+
+          <a
+            href="https://advisera.com/27001academy/knowledgebase/how-to-define-the-isms-scope/"
+            target="_blank"
+            class="resource-card"
+            style="--c: var(--blue)"
+          >
+            <div class="resource-card-type">
+              <span class="resource-type-icon">📘</span>
+              <span
+                class="resource-type-badge"
+                style="
+                  background: rgba(59, 130, 246, 0.1);
+                  border: 1px solid rgba(59, 130, 246, 0.25);
+                  color: var(--blue);
+                "
+                >Reading</span
+              >
+            </div>
+            <div class="resource-card-title">
+              ISO 27001 — How to Set the Scope of Your ISMS
+            </div>
+            <div class="resource-card-source">Advisera</div>
+            <div class="resource-card-arrow">Read →</div>
+          </a>
+
+          <a
+            href="https://www.27000.org/iso-27001.htm"
+            target="_blank"
+            class="resource-card"
+            style="--c: var(--blue)"
+          >
+            <div class="resource-card-type">
+              <span class="resource-type-icon">📘</span>
+              <span
+                class="resource-type-badge"
+                style="
+                  background: rgba(59, 130, 246, 0.1);
+                  border: 1px solid rgba(59, 130, 246, 0.25);
+                  color: var(--blue);
+                "
+                >Reference</span
+              >
+            </div>
+            <div class="resource-card-title">
+              Introduction to the ISO 27001 Family
+            </div>
+            <div class="resource-card-source">27000.org</div>
+            <div class="resource-card-arrow">Read →</div>
+          </a>
+
+          <a
+            href="https://www.ncsc.gov.uk/cyberessentials/overview"
+            target="_blank"
+            class="resource-card"
+            style="--c: var(--teal)"
+          >
+            <div class="resource-card-type">
+              <span class="resource-type-icon">🛡️</span>
+              <span
+                class="resource-type-badge"
+                style="
+                  background: rgba(20, 184, 166, 0.1);
+                  border: 1px solid rgba(20, 184, 166, 0.25);
+                  color: var(--teal);
+                "
+                >NCSC</span
+              >
+            </div>
+            <div class="resource-card-title">NCSC — About Cyber Essentials</div>
+            <div class="resource-card-source">ncsc.gov.uk</div>
+            <div class="resource-card-arrow">Read →</div>
+          </a>
+
+          <a
+            href="https://www.iso.org/obp/ui/#iso:std:iso:22301:ed-2:v1:en"
+            target="_blank"
+            class="resource-card"
+            style="--c: var(--green)"
+          >
+            <div class="resource-card-type">
+              <span class="resource-type-icon">📗</span>
+              <span
+                class="resource-type-badge"
+                style="
+                  background: rgba(16, 185, 129, 0.1);
+                  border: 1px solid rgba(16, 185, 129, 0.25);
+                  color: var(--green);
+                "
+                >Standard</span
+              >
+            </div>
+            <div class="resource-card-title">
+              ISO 22301:2019 — Business Continuity Management
+            </div>
+            <div class="resource-card-source">ISO.org</div>
+            <div class="resource-card-arrow">Open →</div>
+          </a>
+        </div>
+      </section>
+
+      <a href="../index.html" class="back-link">&#8592; Back to Index</a>
+
+      <!-- Quiz Section -->
+      <div class="section" style="margin-top: 40px">
+        <div class="section-header">
+          <div class="section-title">🎯 Test Your Knowledge</div>
+          <div class="section-meta">5 QUESTIONS</div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+
+      <script>
+        const quizQuestions = [
+          {
+            question: "How many mandatory clauses does ISO 27001:2022 have?",
+            options: [
+              "5 clauses",
+              "10 clauses (Clauses 4-10 are mandatory)",
+              "93 clauses",
+              "15 clauses",
+            ],
+            correct: 1,
+            explanation:
+              "ISO 27001:2022 has 10 clauses with Clauses 4-10 being mandatory; Annex A contains 93 controls.",
+          },
+          {
+            question: "What does PDCA stand for in ISO 27001 implementation?",
+            options: [
+              "Plan, Deploy, Control, Assess",
+              "Plan, Do, Check, Act",
+              "Prepare, Design, Certify, Audit",
+              "Process, Document, Certify, Archive",
+            ],
+            correct: 1,
+            explanation:
+              "PDCA is Plan (gap analysis), Do (implement), Check (audit/monitor), Act (improve).",
+          },
+          {
+            question:
+              "What is the biggest determinant of ISO 27001 implementation complexity?",
+            options: [
+              "Number of employees",
+              "ISMS scope definition",
+              "Annual revenue",
+              "Industry sector",
+            ],
+            correct: 1,
+            explanation:
+              "ISMS scope is the biggest determinant of implementation complexity and appears on the ISO certificate.",
+          },
+          {
+            question: "What does SoA stand for in ISO 27001?",
+            options: [
+              "Standards of Application",
+              "Statement of Applicability",
+              "System of Authorization",
+              "Security of Assets",
+            ],
+            correct: 1,
+            explanation:
+              "The Statement of Applicability (SoA) documents which Annex A controls apply to the organization.",
+          },
+          {
+            question: "What is the 'Plan' phase in ISO 27001 PDCA?",
+            options: [
+              "Implementing security controls",
+              "Gap analysis, risk assessment, and obtaining approval",
+              "Conducting internal audits",
+              "Addressing non-conformities",
+            ],
+            correct: 1,
+            explanation:
+              "The Plan phase involves gap analysis, risk assessment, and getting management approval for the ISMS.",
+          },
+        ];
+
+        function createQuiz() {
+          const container = document.getElementById("quiz-container");
+          let html =
+            '<div style="display:flex;flex-direction:column;gap:20px;">';
+          quizQuestions.forEach((q, i) => {
+            html += `<div class="quiz-question" style="background:rgba(99,102,241,0.03);border:1px solid rgba(99,102,241,0.15);border-radius:8px;padding:20px;">
+              <div style="font-weight:600;color:var(--text);margin-bottom:15px;">${i + 1}. ${q.question}</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">`;
+            q.options.forEach((opt, j) => {
+              html += `<label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;border-radius:6px;border:1px solid rgba(99,102,241,0.1);transition:all 0.2s;">
+                <input type="radio" name="q${i}" value="${j}" style="accent-color:var(--purple);">
+                <span style="color:var(--text-muted);">${opt}</span>
+              </label>`;
+            });
+            html += `</div><div class="feedback" style="display:none;margin-top:15px;padding:12px;border-radius:6px;"></div></div>`;
+          });
+          html +=
+            '</div><button onclick="checkAnswers()" style="margin-top:25px;padding:15px 30px;background:linear-gradient(135deg,var(--purple),var(--blue));color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;width:100%;">Check Answers</button>';
+          html +=
+            '<div id="quiz-result" style="display:none;margin-top:20px;padding:20px;border-radius:8px;text-align:center;"></div>';
+          container.innerHTML = html;
+        }
+
+        function checkAnswers() {
+          let score = 0;
+          quizQuestions.forEach((q, i) => {
+            const selected = document.querySelector(
+              `input[name="q${i}"]:checked`,
+            );
+            const feedback = document.querySelectorAll(".feedback")[i];
+            const questionDiv = document.querySelectorAll(".quiz-question")[i];
+            if (selected && parseInt(selected.value) === q.correct) {
+              score++;
+              feedback.innerHTML = `<span style="color:#10b981;">✓ Correct!</span> ${q.explanation}`;
+              feedback.style.background = "rgba(16,185,129,0.1)";
+              questionDiv.style.borderColor = "#10b981";
+            } else {
+              feedback.innerHTML = `<span style="color:#ef4444;">✗ Incorrect.</span> ${q.explanation}`;
+              feedback.style.background = "rgba(239,68,68,0.1)";
+              questionDiv.style.borderColor = "#ef4444";
+            }
+            feedback.style.display = "block";
+          });
+          const result = document.getElementById("quiz-result");
+          const percentage = (score / quizQuestions.length) * 100;
+          result.style.display = "block";
+          result.style.background =
+            percentage >= 70 ? "rgba(16,185,129,0.1)" : "rgba(239,68,68,0.1)";
+          result.innerHTML = `<div style="font-size:1.5rem;font-weight:700;color:${percentage >= 70 ? "#10b981" : "#ef4444"};">${score}/${quizQuestions.length}</div><div style="color:var(--text-muted);">You scored ${percentage}%</div>`;
+        }
+
+        createQuiz();
+      </script>
+    </div>
+  </body>
+</html>

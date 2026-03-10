@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Understanding Business Exam | Cybersecurity Fundamentals</title>
+    <link rel="stylesheet" href="../css/quiz-styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js" defer></script>
+    <script src="../js/quiz-engine.js" defer></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .exam-header {
+        background: linear-gradient(135deg, #6366f1, #14b8a6);
+        color: white;
+        padding: 30px 24px;
+        text-align: center;
+        position: relative;
+      }
+      .exam-header h1 {
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+      }
+      .exam-header p {
+        font-size: 0.95rem;
+        opacity: 0.9;
+      }
+      .back-link {
+        position: absolute;
+        top: 20px;
+        left: 24px;
+        color: white;
+        text-decoration: none;
+        font-size: 0.9rem;
+        opacity: 0.8;
+        transition: opacity 0.2s;
+      }
+      .back-link:hover {
+        opacity: 1;
+      }
+      .exam-info {
+        max-width: 800px;
+        margin: -20px auto 0;
+        padding: 0 24px;
+        position: relative;
+        z-index: 10;
+      }
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+      }
+      .info-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      }
+      .info-card-icon {
+        font-size: 1.5rem;
+        margin-bottom: 6px;
+      }
+      .info-card-value {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+      .info-card-label {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+      }
+      .start-section {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 0 24px;
+        text-align: center;
+      }
+      .topic-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin: 20px 0;
+      }
+      .topic-tag {
+        padding: 8px 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+      .btn-start {
+        padding: 14px 40px;
+        background: linear-gradient(135deg, #6366f1, #14b8a6);
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        color: white;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+      }
+      .btn-start:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+      }
+      .exam-area {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px 24px 60px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="exam-header">
+      <a href="../exam.html" class="back-link">&larr; All Exams</a>
+      <h1>&#127970; Understanding Business</h1>
+      <p>Ethics, Risk Management, Culture & Human Factors</p>
+    </header>
+
+    <div class="exam-info">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-icon">&#128221;</div>
+          <div class="info-card-value">20</div>
+          <div class="info-card-label">Questions</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">&#9202;</div>
+          <div class="info-card-value">30 min</div>
+          <div class="info-card-label">Time Limit</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">&#127942;</div>
+          <div class="info-card-value">70%</div>
+          <div class="info-card-label">Pass Mark</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="start-section" id="start-section">
+      <h2>Topics Covered</h2>
+      <div class="topic-list">
+        <span class="topic-tag">Cybersecurity Ethics</span>
+        <span class="topic-tag">Risk Management</span>
+        <span class="topic-tag">Culture & Awareness</span>
+        <span class="topic-tag">Human Factors</span>
+        <span class="topic-tag">Social Engineering</span>
+        <span class="topic-tag">Business Alignment</span>
+      </div>
+      <button class="btn-start" onclick="startExam()">Start Exam</button>
+    </div>
+
+    <div class="exam-area" id="exam-container" style="display: none"></div>
+
+    <script>
+      const examQuestions = [
+        {
+          id: "ub-1",
+          question: "The CIA triad stands for:",
+          options: [
+            "Central Intelligence Agency",
+            "Confidentiality, Integrity, Availability",
+            "Control, Integrity, Access",
+            "Compliance, Integration, Authentication",
+          ],
+          correct: 1,
+          explanation:
+            "CIA stands for Confidentiality, Integrity, and Availability - core security principles.",
+        },
+        {
+          id: "ub-2",
+          question: "Risk is calculated as:",
+          options: [
+            "Threat x Asset",
+            "Threat x Vulnerability (or Impact x Likelihood)",
+            "Cost x Time",
+            "Impact x Control",
+          ],
+          correct: 1,
+          explanation:
+            "Risk is commonly calculated as Threat x Vulnerability or Impact x Likelihood.",
+        },
+        {
+          id: "ub-3",
+          question: "What does risk acceptance mean?",
+          options: [
+            "Ignoring all risks",
+            "Acknowledging risk and choosing to live with it",
+            "Transferring risk to another party",
+            "Eliminating all risks",
+          ],
+          correct: 1,
+          explanation:
+            "Risk acceptance means acknowledging a risk exists and deciding the organization can tolerate it.",
+        },
+        {
+          id: "ub-4",
+          question: "Security awareness training is an example of:",
+          options: [
+            "Technical control",
+            "Physical control",
+            "Administrative control",
+            "Compensating control",
+          ],
+          correct: 2,
+          explanation:
+            "Security awareness training is an administrative/management control.",
+        },
+        {
+          id: "ub-5",
+          question:
+            "Which risk treatment option involves purchasing insurance?",
+          options: [
+            "Risk avoidance",
+            "Risk mitigation",
+            "Risk transfer",
+            "Risk acceptance",
+          ],
+          correct: 2,
+          explanation:
+            "Risk transfer involves shifting the risk to another party, such as through insurance.",
+        },
+        {
+          id: "ub-6",
+          question: "What is the purpose of a risk register?",
+          options: [
+            "To store passwords",
+            "To document and track identified risks",
+            "To train employees",
+            "To encrypt data",
+          ],
+          correct: 1,
+          explanation:
+            "A risk register documents identified risks, their assessment, and treatment plans.",
+        },
+        {
+          id: "ub-7",
+          question: "Social engineering primarily exploits:",
+          options: [
+            "Software vulnerabilities",
+            "Hardware weaknesses",
+            "Human psychology",
+            "Network protocols",
+          ],
+          correct: 2,
+          explanation:
+            "Social engineering exploits human psychology to manipulate people into revealing information.",
+        },
+        {
+          id: "ub-8",
+          question: "Phishing attacks typically arrive via:",
+          options: [
+            "Physical mail",
+            "Email or messages",
+            "Telephone only",
+            "In-person visits",
+          ],
+          correct: 1,
+          explanation:
+            "Phishing attacks commonly arrive via email or electronic messages.",
+        },
+        {
+          id: "ub-9",
+          question: "What is pretexting?",
+          options: [
+            "Writing code comments",
+            "Creating a false scenario to gain trust",
+            "Testing software",
+            "Encrypting messages",
+          ],
+          correct: 1,
+          explanation:
+            "Pretexting involves creating a fabricated scenario to manipulate victims into revealing information.",
+        },
+        {
+          id: "ub-10",
+          question: "Tailgating is a form of:",
+          options: [
+            "Cyber attack",
+            "Physical security breach",
+            "Malware",
+            "DDoS attack",
+          ],
+          correct: 1,
+          explanation:
+            "Tailgating is a physical security breach where an unauthorized person follows an authorized person into a secured area.",
+        },
+        {
+          id: "ub-11",
+          question: "A security culture promotes:",
+          options: [
+            "Fear-based compliance",
+            "Shared responsibility for security",
+            "Individual blame",
+            "Ignoring policies",
+          ],
+          correct: 1,
+          explanation:
+            "A positive security culture promotes shared responsibility where everyone contributes to security.",
+        },
+        {
+          id: "ub-12",
+          question: "What does NCSC Principle 2 emphasize?",
+          options: [
+            "Encryption standards",
+            "Psychological safety and reporting culture",
+            "Network segmentation",
+            "Password complexity",
+          ],
+          correct: 1,
+          explanation:
+            "NCSC Principle 2 emphasizes creating an environment where people feel safe to report security concerns.",
+        },
+        {
+          id: "ub-13",
+          question: "Risk appetite is:",
+          options: [
+            "The total amount of risk",
+            "The level of risk an organization is willing to accept",
+            "The cost of security controls",
+            "The number of threats",
+          ],
+          correct: 1,
+          explanation:
+            "Risk appetite defines how much risk an organization is willing to accept to achieve its objectives.",
+        },
+        {
+          id: "ub-14",
+          question: "Which ethical principle requires truthfulness?",
+          options: [
+            "Confidentiality",
+            "Honesty",
+            "Availability",
+            "Non-repudiation",
+          ],
+          correct: 1,
+          explanation:
+            "Honesty requires truthfulness and transparency in security practices.",
+        },
+        {
+          id: "ub-15",
+          question: "Business continuity planning addresses:",
+          options: [
+            "Marketing strategies",
+            "Maintaining operations during disruptions",
+            "Employee recruitment",
+            "Product development",
+          ],
+          correct: 1,
+          explanation:
+            "Business continuity planning ensures critical operations can continue during and after disruptions.",
+        },
+        {
+          id: "ub-16",
+          question: "Vishing is phishing conducted via:",
+          options: [
+            "Video calls",
+            "Voice/telephone",
+            "Visual media",
+            "Virtual reality",
+          ],
+          correct: 1,
+          explanation:
+            "Vishing (voice phishing) uses telephone calls to deceive victims.",
+        },
+        {
+          id: "ub-17",
+          question: "What is the Three Lines Model used for?",
+          options: [
+            "Network topology",
+            "Risk management and governance",
+            "Software development",
+            "Hardware configuration",
+          ],
+          correct: 1,
+          explanation:
+            "The Three Lines Model provides a framework for organizational governance and risk management.",
+        },
+        {
+          id: "ub-18",
+          question: "Spear phishing targets:",
+          options: [
+            "Random individuals",
+            "Specific individuals or organizations",
+            "Only IT staff",
+            "Only executives",
+          ],
+          correct: 1,
+          explanation:
+            "Spear phishing is targeted at specific individuals or organizations with personalized messages.",
+        },
+        {
+          id: "ub-19",
+          question: "What is the purpose of a security policy?",
+          options: [
+            "To encrypt data",
+            "To define rules and expectations for security",
+            "To detect malware",
+            "To monitor networks",
+          ],
+          correct: 1,
+          explanation:
+            "Security policies define rules, expectations, and guidelines for protecting organizational assets.",
+        },
+        {
+          id: "ub-20",
+          question: "OCTAVE is a methodology for:",
+          options: [
+            "Software testing",
+            "Risk assessment",
+            "Network monitoring",
+            "Encryption",
+          ],
+          correct: 1,
+          explanation:
+            "OCTAVE (Operationally Critical Threat, Asset, and Vulnerability Evaluation) is a risk assessment methodology.",
+        },
+      ];
+
+      function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function startExam() {
+        const questions = shuffleArray(examQuestions);
+        document.getElementById("start-section").style.display = "none";
+        document.getElementById("exam-container").style.display = "block";
+
+        if (typeof createExamUI === "function") {
+          createExamUI("exam-container", questions, 30);
+        } else {
+          document.getElementById("exam-container").innerHTML =
+            '<p style="text-align:center;padding:40px;">Loading exam...</p>';
+          setTimeout(() => startExam(), 500);
+        }
+      }
+    </script>
+  </body>
+</html>

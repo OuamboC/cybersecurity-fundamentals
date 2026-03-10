@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Offensive & Defensive Security Exam | Cybersecurity Fundamentals
+    </title>
+    <link rel="stylesheet" href="../css/quiz-styles.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-config.js" defer></script>
+    <script src="../js/quiz-engine.js" defer></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --purple: #8b5cf6;
+        --orange: #f97316;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .exam-header {
+        background: linear-gradient(135deg, #f97316, #ef4444);
+        color: white;
+        padding: 30px 24px;
+        text-align: center;
+        position: relative;
+      }
+      .exam-header h1 {
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+      }
+      .exam-header p {
+        font-size: 0.95rem;
+        opacity: 0.9;
+      }
+      .back-link {
+        position: absolute;
+        top: 20px;
+        left: 24px;
+        color: white;
+        text-decoration: none;
+        font-size: 0.9rem;
+        opacity: 0.8;
+        transition: opacity 0.2s;
+      }
+      .back-link:hover {
+        opacity: 1;
+      }
+      .exam-info {
+        max-width: 800px;
+        margin: -20px auto 0;
+        padding: 0 24px;
+        position: relative;
+        z-index: 10;
+      }
+      .info-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 12px;
+      }
+      .info-card {
+        background: white;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 16px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      }
+      .info-card-icon {
+        font-size: 1.5rem;
+        margin-bottom: 6px;
+      }
+      .info-card-value {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+      .info-card-label {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+      }
+      .start-section {
+        max-width: 800px;
+        margin: 30px auto;
+        padding: 0 24px;
+        text-align: center;
+      }
+      .topic-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin: 20px 0;
+      }
+      .topic-tag {
+        padding: 8px 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+      .btn-start {
+        padding: 14px 40px;
+        background: linear-gradient(135deg, #f97316, #ef4444);
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        font-weight: 600;
+        color: white;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 4px 12px rgba(249, 115, 22, 0.3);
+      }
+      .btn-start:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(249, 115, 22, 0.4);
+      }
+      .exam-area {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px 24px 60px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="exam-header">
+      <a href="../exam.html" class="back-link">&larr; All Exams</a>
+      <h1>&#128737; Offensive & Defensive Security</h1>
+      <p>Security Architecture, AppSec & Penetration Testing</p>
+    </header>
+
+    <div class="exam-info">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card-icon">&#128221;</div>
+          <div class="info-card-value">25</div>
+          <div class="info-card-label">Questions</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">&#9202;</div>
+          <div class="info-card-value">35 min</div>
+          <div class="info-card-label">Time Limit</div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-icon">&#127942;</div>
+          <div class="info-card-value">70%</div>
+          <div class="info-card-label">Pass Mark</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="start-section" id="start-section">
+      <h2>Topics Covered</h2>
+      <div class="topic-list">
+        <span class="topic-tag">Security Architecture</span>
+        <span class="topic-tag">Application Security</span>
+        <span class="topic-tag">Threat Modelling</span>
+        <span class="topic-tag">Penetration Testing</span>
+        <span class="topic-tag">OWASP Top 10</span>
+        <span class="topic-tag">Security Controls</span>
+      </div>
+      <button class="btn-start" onclick="startExam()">Start Exam</button>
+    </div>
+
+    <div class="exam-area" id="exam-container" style="display: none"></div>
+
+    <script>
+      const examQuestions = [
+        // Security Architecture
+        {
+          id: "od-sa-1",
+          question: "What is the NCSC definition of security architecture?",
+          options: [
+            "Physical security measures",
+            "The practice of designing computer systems to achieve security goals",
+            "Network firewall configuration",
+            "Antivirus software deployment",
+          ],
+          correct: 1,
+          explanation:
+            "NCSC defines security architecture as the practice of designing computer systems to achieve security goals.",
+        },
+        {
+          id: "od-sa-2",
+          question:
+            "Which security model follows 'Never trust, always verify'?",
+          options: [
+            "Castle & Moat",
+            "Defence in Depth",
+            "Zero Trust",
+            "Perimeter Security",
+          ],
+          correct: 2,
+          explanation:
+            "Zero Trust operates on the principle that no device should be trusted by default.",
+        },
+        {
+          id: "od-sa-3",
+          question: "Defence in Depth is compared to which object?",
+          options: ["A castle", "An onion", "A moat", "A wall"],
+          correct: 1,
+          explanation:
+            "Like an onion, Defence in Depth has multiple layers of protection.",
+        },
+        {
+          id: "od-sa-4",
+          question:
+            "What are the four key components of security architecture (PPTD)?",
+          options: [
+            "People, Processes, Technology, Data",
+            "Planning, Prevention, Testing, Detection",
+            "Policies, Procedures, Training, Documentation",
+            "Protection, Prevention, Threats, Defence",
+          ],
+          correct: 0,
+          explanation:
+            "PPTD stands for People, Processes, Technology, and Data.",
+        },
+        {
+          id: "od-sa-5",
+          question: "Preventive security controls are designed to:",
+          options: [
+            "Identify attacks in progress",
+            "Stop attacks before they happen",
+            "Recover from incidents",
+            "Document security events",
+          ],
+          correct: 1,
+          explanation:
+            "Preventive controls (MFA, firewalls, encryption) stop attacks before they happen.",
+        },
+        {
+          id: "od-sa-6",
+          question: "SIEM and IDS are examples of which control type?",
+          options: ["Preventive", "Detective", "Corrective", "Administrative"],
+          correct: 1,
+          explanation:
+            "Detective controls identify and alert on attacks in progress.",
+        },
+        {
+          id: "od-sa-7",
+          question: "Network segmentation limits:",
+          options: [
+            "Network speed",
+            "Lateral movement by attackers",
+            "Number of users",
+            "Data storage",
+          ],
+          correct: 1,
+          explanation:
+            "Network segmentation limits lateral movement - if one segment is compromised, others remain protected.",
+        },
+        {
+          id: "od-sa-8",
+          question: "Corrective controls include:",
+          options: [
+            "Firewalls",
+            "Backups and incident response plans",
+            "Security policies",
+            "Access badges",
+          ],
+          correct: 1,
+          explanation:
+            "Corrective controls respond to and recover from incidents.",
+        },
+        // Application Security
+        {
+          id: "od-as-1",
+          question: "What does SDLC stand for?",
+          options: [
+            "Secure Development Lifecycle Control",
+            "Software Development Life Cycle",
+            "System Design and Logistics Center",
+            "Software Deployment and Launch Criteria",
+          ],
+          correct: 1,
+          explanation: "SDLC stands for Software Development Life Cycle.",
+        },
+        {
+          id: "od-as-2",
+          question: "In the SSDLC, security activities occur:",
+          options: [
+            "Only at the end",
+            "Only at the beginning",
+            "Throughout all phases",
+            "Only during testing",
+          ],
+          correct: 2,
+          explanation:
+            "In Secure SDLC, security is integrated throughout all phases of development.",
+        },
+        {
+          id: "od-as-3",
+          question: "OWASP Top 10 is a list of:",
+          options: [
+            "Security certifications",
+            "Most critical web application security risks",
+            "Security tools",
+            "Best programming languages",
+          ],
+          correct: 1,
+          explanation:
+            "OWASP Top 10 lists the most critical web application security risks.",
+        },
+        {
+          id: "od-as-4",
+          question: "SAST analyzes code:",
+          options: [
+            "While the application is running",
+            "Without executing the application",
+            "Only in production",
+            "Only in user browsers",
+          ],
+          correct: 1,
+          explanation:
+            "Static Application Security Testing (SAST) analyzes source code without execution.",
+        },
+        {
+          id: "od-as-5",
+          question: "DAST testing is performed:",
+          options: [
+            "On source code",
+            "While the application is running",
+            "Before coding begins",
+            "Only on documentation",
+          ],
+          correct: 1,
+          explanation:
+            "Dynamic Application Security Testing (DAST) tests running applications.",
+        },
+        {
+          id: "od-as-6",
+          question: "The first question of threat modelling is:",
+          options: [
+            "What can go wrong?",
+            "What are we working on?",
+            "What are we going to do about it?",
+            "Did we do a good job?",
+          ],
+          correct: 1,
+          explanation:
+            "The first question in threat modelling is 'What are we working on?'",
+        },
+        {
+          id: "od-as-7",
+          question: "IAST combines features of:",
+          options: [
+            "Firewalls and IDS",
+            "SAST and DAST",
+            "Encryption and hashing",
+            "Authentication and authorization",
+          ],
+          correct: 1,
+          explanation:
+            "Interactive AST combines static and dynamic testing approaches.",
+        },
+        {
+          id: "od-as-8",
+          question: "SQL injection exploits:",
+          options: [
+            "Network vulnerabilities",
+            "Database query handling flaws",
+            "File system permissions",
+            "Encryption weaknesses",
+          ],
+          correct: 1,
+          explanation:
+            "SQL injection exploits improper handling of user input in database queries.",
+        },
+        {
+          id: "od-as-9",
+          question: "Cross-Site Scripting (XSS) allows attackers to:",
+          options: [
+            "Delete databases",
+            "Inject malicious scripts into web pages",
+            "Encrypt files",
+            "Modify server hardware",
+          ],
+          correct: 1,
+          explanation:
+            "XSS allows injection of malicious scripts that execute in users' browsers.",
+        },
+        // Penetration Testing
+        {
+          id: "od-pt-1",
+          question: "In black box testing, the tester has:",
+          options: [
+            "Full system knowledge",
+            "No prior knowledge of the system",
+            "Partial knowledge",
+            "Only documentation",
+          ],
+          correct: 1,
+          explanation:
+            "Black box testing simulates an external attacker with no prior knowledge.",
+        },
+        {
+          id: "od-pt-2",
+          question: "White box testing provides the tester with:",
+          options: [
+            "No information",
+            "Full access to source code and documentation",
+            "Only network diagrams",
+            "User credentials only",
+          ],
+          correct: 1,
+          explanation:
+            "White box testing gives testers full knowledge including source code and architecture.",
+        },
+        {
+          id: "od-pt-3",
+          question: "Grey box testing combines:",
+          options: [
+            "Automated and manual testing",
+            "Partial knowledge (some insider info)",
+            "Physical and cyber testing",
+            "Development and operations",
+          ],
+          correct: 1,
+          explanation:
+            "Grey box testing provides partial knowledge, simulating an insider or compromised account.",
+        },
+        {
+          id: "od-pt-4",
+          question: "Red teaming focuses on:",
+          options: [
+            "Fixing vulnerabilities",
+            "Simulating real-world attack scenarios",
+            "Writing security policies",
+            "Training developers",
+          ],
+          correct: 1,
+          explanation:
+            "Red teaming simulates realistic adversary attacks to test defences.",
+        },
+        {
+          id: "od-pt-5",
+          question: "Blue team responsibilities include:",
+          options: [
+            "Attacking systems",
+            "Defending and monitoring systems",
+            "Writing exploits",
+            "Social engineering",
+          ],
+          correct: 1,
+          explanation:
+            "Blue teams are responsible for defending, monitoring, and responding to threats.",
+        },
+        {
+          id: "od-pt-6",
+          question: "What is the purpose of a penetration test report?",
+          options: [
+            "To exploit systems",
+            "To document findings and recommendations",
+            "To install security tools",
+            "To train users",
+          ],
+          correct: 1,
+          explanation:
+            "Penetration test reports document vulnerabilities found and provide remediation recommendations.",
+        },
+        {
+          id: "od-pt-7",
+          question: "STRIDE is a methodology for:",
+          options: [
+            "Network monitoring",
+            "Threat modelling",
+            "Encryption",
+            "Access control",
+          ],
+          correct: 1,
+          explanation:
+            "STRIDE (Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege) is a threat modelling framework.",
+        },
+      ];
+
+      function shuffleArray(array) {
+        const arr = [...array];
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+      }
+
+      function startExam() {
+        const questions = shuffleArray(examQuestions);
+        document.getElementById("start-section").style.display = "none";
+        document.getElementById("exam-container").style.display = "block";
+
+        if (typeof createExamUI === "function") {
+          createExamUI("exam-container", questions, 35);
+        } else {
+          document.getElementById("exam-container").innerHTML =
+            '<p style="text-align:center;padding:40px;">Loading exam...</p>';
+          setTimeout(() => startExam(), 500);
+        }
+      }
+    </script>
+  </body>
+</html>

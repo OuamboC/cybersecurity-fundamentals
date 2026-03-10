@@ -1,239 +1,793 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cybersecurity Ethics</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-  :root {
-    --bg: #ffffff; --surface: #f8f9fc; --surface2: #f1f4f8;
-    --border: #e2e8f0; --border-hover: #cbd5e1;
-    --text: #0f172a; --text-muted: #475569; --text-dim: #94a3b8;
-    --blue: #3b82f6; --green: #10b981; --red: #ef4444;
-    --amber: #f59e0b; --purple: #8b5cf6; --teal: #14b8a6;
-    --orange: #f97316; --pink: #ec4899;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { background:var(--bg); font-family:'Inter',sans-serif; color:var(--text); min-height:100vh; padding:40px 24px; font-size:14px; line-height:1.6; }
-  .wrapper { max-width:1000px; margin:0 auto; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cybersecurity Ethics</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --border-hover: #cbd5e1;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --pink: #ec4899;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
 
-  .page-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:36px; padding-bottom:24px; border-bottom:1px solid var(--border); }
-  .breadcrumb { font-family:'JetBrains Mono',monospace; font-size:0.7rem; color:var(--text-dim); letter-spacing:0.05em; margin-bottom:8px; }
-  .breadcrumb span { color:var(--blue); }
-  .page-title { font-size:1.4rem; font-weight:700; color:var(--text); letter-spacing:-0.02em; }
-  .page-meta { font-size:0.78rem; color:var(--text-muted); margin-top:4px; }
-  .header-pill { font-family:'JetBrains Mono',monospace; font-size:0.7rem; padding:4px 12px; background:rgba(59,130,246,0.1); border:1px solid rgba(59,130,246,0.3); color:var(--blue); border-radius:4px; white-space:nowrap; margin-top:4px; }
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--blue);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
 
-  .section { margin-bottom:32px; }
-  .section-header { display:flex; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border); }
-  .section-title { font-size:0.88rem; font-weight:600; color:var(--text); }
-  .section-meta { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--text-dim); margin-left:auto; }
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
 
-  .intro-card { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--blue); border-radius:8px; padding:18px 20px; margin-bottom:32px; font-size:0.82rem; color:var(--text-muted); line-height:1.75; }
-  .intro-card strong { color:var(--text); font-weight:600; }
+      .intro-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 32px;
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro-card strong {
+        color: var(--text);
+        font-weight: 600;
+      }
 
-  /* Three pillars */
-  .pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-  .pillar-card { background:var(--surface); border:1px solid var(--border); border-top:2px solid var(--c, var(--blue)); border-radius:8px; padding:18px; transition:box-shadow 0.2s; }
-  .pillar-card:hover { box-shadow:0 4px 16px rgba(0,0,0,0.08); }
-  .pillar-num { font-family:'JetBrains Mono',monospace; font-size:0.62rem; color:var(--text-dim); margin-bottom:6px; }
-  .pillar-icon { font-size:1.3rem; margin-bottom:8px; }
-  .pillar-title { font-size:0.88rem; font-weight:700; color:var(--text); margin-bottom:6px; }
-  .pillar-subtitle { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--c, var(--blue)); margin-bottom:10px; }
-  .pillar-desc { font-size:0.76rem; color:var(--text-muted); line-height:1.65; }
+      /* Three pillars */
+      .pillars {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .pillar-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 18px;
+        transition: box-shadow 0.2s;
+      }
+      .pillar-card:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+      }
+      .pillar-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        color: var(--text-dim);
+        margin-bottom: 6px;
+      }
+      .pillar-icon {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+      }
+      .pillar-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .pillar-subtitle {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--c, var(--blue));
+        margin-bottom: 10px;
+      }
+      .pillar-desc {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.65;
+      }
 
-  /* SolarWinds case */
-  .case-card { background:rgba(239,68,68,0.04); border:1px solid rgba(239,68,68,0.2); border-left:3px solid var(--red); border-radius:8px; padding:16px 20px; margin-bottom:12px; }
-  .case-label { font-family:'JetBrains Mono',monospace; font-size:0.65rem; color:var(--red); margin-bottom:8px; letter-spacing:0.05em; }
-  .case-title { font-size:0.84rem; font-weight:600; color:var(--text); margin-bottom:6px; }
-  .case-desc { font-size:0.76rem; color:var(--text-muted); line-height:1.65; }
-  .case-lesson { margin-top:10px; padding:8px 12px; background:rgba(239,68,68,0.06); border-radius:5px; font-size:0.74rem; color:var(--text-muted); }
-  .case-lesson strong { color:var(--text); }
+      /* SolarWinds case */
+      .case-card {
+        background: rgba(239, 68, 68, 0.04);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        border-left: 3px solid var(--red);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+      }
+      .case-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--red);
+        margin-bottom: 8px;
+        letter-spacing: 0.05em;
+      }
+      .case-title {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .case-desc {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.65;
+      }
+      .case-lesson {
+        margin-top: 10px;
+        padding: 8px 12px;
+        background: rgba(239, 68, 68, 0.06);
+        border-radius: 5px;
+        font-size: 0.74rem;
+        color: var(--text-muted);
+      }
+      .case-lesson strong {
+        color: var(--text);
+      }
 
-  /* Responsibility rows */
-  .resp-list { display:flex; flex-direction:column; gap:8px; }
-  .resp { display:grid; grid-template-columns:130px 1fr; align-items:start; gap:14px; background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--c, var(--purple)); border-radius:8px; padding:13px 16px; }
-  .resp-role { font-size:0.78rem; font-weight:600; color:var(--text); padding-top:1px; }
-  .resp-duty { font-size:0.75rem; color:var(--text-muted); line-height:1.6; }
+      /* Responsibility rows */
+      .resp-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .resp {
+        display: grid;
+        grid-template-columns: 130px 1fr;
+        align-items: start;
+        gap: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--purple));
+        border-radius: 8px;
+        padding: 13px 16px;
+      }
+      .resp-role {
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--text);
+        padding-top: 1px;
+      }
+      .resp-duty {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
 
-  /* AI ethics principles */
-  .ai-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
-  .ai-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px 16px; border-left:3px solid var(--c, var(--purple)); }
-  .ai-title { font-size:0.8rem; font-weight:600; color:var(--text); margin-bottom:5px; display:flex; align-items:center; gap:6px; }
-  .ai-title::before { content:''; width:8px; height:8px; border-radius:50%; background:var(--c, var(--purple)); flex-shrink:0; }
-  .ai-desc { font-size:0.74rem; color:var(--text-muted); line-height:1.6; }
+      /* AI ethics principles */
+      .ai-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .ai-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px 16px;
+        border-left: 3px solid var(--c, var(--purple));
+      }
+      .ai-title {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .ai-title::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--c, var(--purple));
+        flex-shrink: 0;
+      }
+      .ai-desc {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
 
-  /* Trust triangle */
-  .trust-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
-  .trust-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:16px 18px; border-top:2px solid var(--c, var(--teal)); text-align:center; }
-  .trust-icon { font-size:1.3rem; margin-bottom:8px; }
-  .trust-pillar { font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:var(--c, var(--teal)); margin-bottom:4px; }
-  .trust-title { font-size:0.82rem; font-weight:600; color:var(--text); margin-bottom:5px; }
-  .trust-desc { font-size:0.73rem; color:var(--text-muted); line-height:1.55; }
+      /* Trust triangle */
+      .trust-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      .trust-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 16px 18px;
+        border-top: 2px solid var(--c, var(--teal));
+        text-align: center;
+      }
+      .trust-icon {
+        font-size: 1.3rem;
+        margin-bottom: 8px;
+      }
+      .trust-pillar {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        color: var(--c, var(--teal));
+        margin-bottom: 4px;
+      }
+      .trust-title {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 5px;
+      }
+      .trust-desc {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
 
-  /* Conclusion */
-  .conclusion { background:var(--surface); border:1px solid var(--border); border-left:3px solid var(--blue); border-radius:8px; padding:18px 20px; font-size:0.8rem; color:var(--text-muted); line-height:1.8; }
-  .conclusion strong { color:var(--text); }
+      /* Conclusion */
+      .conclusion {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 18px 20px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        line-height: 1.8;
+      }
+      .conclusion strong {
+        color: var(--text);
+      }
 
-  @media(max-width:640px) {
-    .pillars, .trust-grid, .ai-grid { grid-template-columns:1fr; }
-    .resp { grid-template-columns:1fr; }
-    .page-header { flex-direction:column; gap:12px; }
-  }
-</style>
-</head>
-<body>
-<div class="wrapper">
-
-  <div class="page-header">
-    <div>
-      <div class="breadcrumb">Study Notes / Understanding Business / <span>Ethics</span></div>
-      <div class="page-title">Cybersecurity Ethics</div>
-      <div class="page-meta">Honesty, responsibility culture, ethical AI, and trust as the foundation of security</div>
-    </div>
-    <div class="header-pill">Study Notes</div>
-  </div>
-
-  <div class="intro-card">
-    <strong>Core premise:</strong> Cybersecurity is not just about technology — it is about <strong>people, trust, and responsibility</strong>. Every decision around data, networks, and AI carries ethical weight. Three key themes define this: <strong>honesty in communication</strong>, <strong>a culture of shared responsibility</strong>, and <strong>ethical use of AI</strong>. Together, they form the foundation of trust — without which even the best technology will eventually fail.
-  </div>
-
-  <!-- Three pillars overview -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Three Pillars of Cybersecurity Ethics</div>
-      <div class="section-meta">3 THEMES</div>
-    </div>
-    <div class="pillars">
-      <div class="pillar-card" style="--c:#3b82f6">
-        <div class="pillar-num">PILLAR 01</div>
-        <div class="pillar-icon">🗣️</div>
-        <div class="pillar-title">Honesty & Transparency</div>
-        <div class="pillar-subtitle">COMMUNICATION · TRUST</div>
-        <div class="pillar-desc">Organisations must be truthful about their security posture. Overstating strength creates false confidence. When systems fail, hidden vulnerabilities destroy trust far more than the breach itself.</div>
+      @media (max-width: 640px) {
+        .pillars,
+        .trust-grid,
+        .ai-grid {
+          grid-template-columns: 1fr;
+        }
+        .resp {
+          grid-template-columns: 1fr;
+        }
+        .page-header {
+          flex-direction: column;
+          gap: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">
+            Study Notes / Understanding Business / <span>Ethics</span>
+          </div>
+          <div class="page-title">Cybersecurity Ethics</div>
+          <div class="page-meta">
+            Honesty, responsibility culture, ethical AI, and trust as the
+            foundation of security
+          </div>
+        </div>
+        <div class="header-pill">Study Notes</div>
       </div>
-      <div class="pillar-card" style="--c:#8b5cf6">
-        <div class="pillar-num">PILLAR 02</div>
-        <div class="pillar-icon">🏛️</div>
-        <div class="pillar-title">Culture of Responsibility</div>
-        <div class="pillar-subtitle">SHARED OWNERSHIP · BEYOND COMPLIANCE</div>
-        <div class="pillar-desc">Compliance alone does not guarantee security. A checklist approach creates a false sense of safety. Everyone — from the boardroom to the front line — must understand their role in keeping systems secure.</div>
-      </div>
-      <div class="pillar-card" style="--c:#14b8a6">
-        <div class="pillar-num">PILLAR 03</div>
-        <div class="pillar-icon">🤖</div>
-        <div class="pillar-title">Ethical Use of AI</div>
-        <div class="pillar-subtitle">FAIRNESS · ACCOUNTABILITY · PRIVACY</div>
-        <div class="pillar-desc">AI automates threat detection at machine speed — but poorly managed AI introduces biased decisions, over-surveillance, and eroded trust. New technology must always be weighed against its impact on people.</div>
-      </div>
-    </div>
-  </div>
 
-  <!-- SolarWinds Case -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Honesty in Practice — SolarWinds Case Study</div>
-      <div class="section-meta">2025 · SEC CHARGES</div>
-    </div>
-    <div class="case-card">
-      <div class="case-label">REAL-WORLD CASE · 2025</div>
-      <div class="case-title">SEC Charges Against SolarWinds</div>
-      <div class="case-desc">The U.S. Securities and Exchange Commission brought charges against SolarWinds, arguing the company misled investors by making overly optimistic statements about its cybersecurity practices — concealing known vulnerabilities while projecting strength to the market.</div>
-      <div class="case-lesson"><strong>Ethical lesson:</strong> Failing to be transparent about vulnerabilities is not just bad ethics — it carries serious legal consequences. Honesty about security posture is a professional and legal obligation, not optional.</div>
-    </div>
-    <div style="background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px 18px; font-size:0.76rem; color:var(--text-muted); line-height:1.65;">
-      For those entering cybersecurity: <strong style="color:var(--text)">always report issues honestly, even when the news is bad.</strong> Pretending to be stronger than you are destroys trust when systems inevitably fail — and makes recovery far harder.
-    </div>
-  </div>
+      <div class="intro-card">
+        <strong>Core premise:</strong> Cybersecurity is not just about
+        technology — it is about
+        <strong>people, trust, and responsibility</strong>. Every decision
+        around data, networks, and AI carries ethical weight. Three key themes
+        define this: <strong>honesty in communication</strong>,
+        <strong>a culture of shared responsibility</strong>, and
+        <strong>ethical use of AI</strong>. Together, they form the foundation
+        of trust — without which even the best technology will eventually fail.
+      </div>
 
-  <!-- Responsibility -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Culture of Responsibility — Roles & Duties</div>
-      <div class="section-meta">3 STAKEHOLDERS</div>
-    </div>
-    <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px; line-height:1.65; background:rgba(245,158,11,0.05); border:1px solid rgba(245,158,11,0.2); border-radius:6px; padding:10px 14px;">
-      Compliance on paper does not guarantee protection in practice. A checklist approach creates a <strong style="color:var(--text)">false sense of safety</strong>. Cybersecurity is not the IT department's job alone — it is a <strong style="color:var(--text)">shared responsibility</strong> woven into the values and culture of the entire organisation.
-    </div>
-    <div class="resp-list">
-      <div class="resp" style="--c:#3b82f6">
-        <div class="resp-role">Leaders</div>
-        <div class="resp-duty">Must prioritise cybersecurity as part of overall business strategy. Promote open communication about security and present it as a facilitator of goals — not an obstacle. Security behaviours must start at the top.</div>
+      <!-- Three pillars overview -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Three Pillars of Cybersecurity Ethics</div>
+          <div class="section-meta">3 THEMES</div>
+        </div>
+        <div class="pillars">
+          <div class="pillar-card" style="--c: #3b82f6">
+            <div class="pillar-num">PILLAR 01</div>
+            <div class="pillar-icon">🗣️</div>
+            <div class="pillar-title">Honesty & Transparency</div>
+            <div class="pillar-subtitle">COMMUNICATION · TRUST</div>
+            <div class="pillar-desc">
+              Organisations must be truthful about their security posture.
+              Overstating strength creates false confidence. When systems fail,
+              hidden vulnerabilities destroy trust far more than the breach
+              itself.
+            </div>
+          </div>
+          <div class="pillar-card" style="--c: #8b5cf6">
+            <div class="pillar-num">PILLAR 02</div>
+            <div class="pillar-icon">🏛️</div>
+            <div class="pillar-title">Culture of Responsibility</div>
+            <div class="pillar-subtitle">
+              SHARED OWNERSHIP · BEYOND COMPLIANCE
+            </div>
+            <div class="pillar-desc">
+              Compliance alone does not guarantee security. A checklist approach
+              creates a false sense of safety. Everyone — from the boardroom to
+              the front line — must understand their role in keeping systems
+              secure.
+            </div>
+          </div>
+          <div class="pillar-card" style="--c: #14b8a6">
+            <div class="pillar-num">PILLAR 03</div>
+            <div class="pillar-icon">🤖</div>
+            <div class="pillar-title">Ethical Use of AI</div>
+            <div class="pillar-subtitle">
+              FAIRNESS · ACCOUNTABILITY · PRIVACY
+            </div>
+            <div class="pillar-desc">
+              AI automates threat detection at machine speed — but poorly
+              managed AI introduces biased decisions, over-surveillance, and
+              eroded trust. New technology must always be weighed against its
+              impact on people.
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="resp" style="--c:#8b5cf6">
-        <div class="resp-role">Employees</div>
-        <div class="resp-duty">Must follow secure practices — using strong passwords, reporting suspicious activity, and challenging colleagues who break rules. Every individual is a line of defence.</div>
-      </div>
-      <div class="resp" style="--c:#10b981">
-        <div class="resp-role">Organisations</div>
-        <div class="resp-duty">Must support staff with training, clear policies, and adequate resources. Security culture requires investment — not just mandates. Regular training and awareness programmes embed ethical behaviour as a norm.</div>
-      </div>
-    </div>
-  </div>
 
-  <!-- AI Ethics -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Ethical Use of AI in Cybersecurity</div>
-      <div class="section-meta">4 PRINCIPLES</div>
-    </div>
-    <div style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px; line-height:1.65; background:rgba(20,184,166,0.05); border:1px solid rgba(20,184,166,0.2); border-radius:6px; padding:10px 14px;">
-      AI automates threat detection, analyses massive datasets, and responds at machine speed. But poorly managed AI creates <strong style="color:var(--text)">biased decision-making, over-surveillance, and lack of accountability</strong>. Embracing AI requires weighting its impact on people alongside its security benefits.
-    </div>
-    <div class="ai-grid">
-      <div class="ai-card" style="--c:#3b82f6">
-        <div class="ai-title">Transparency</div>
-        <div class="ai-desc">AI systems must be able to explain how they reach decisions. Black-box systems that flag individuals without justification undermine due process and accountability.</div>
+      <!-- SolarWinds Case -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">
+            Honesty in Practice — SolarWinds Case Study
+          </div>
+          <div class="section-meta">2025 · SEC CHARGES</div>
+        </div>
+        <div class="case-card">
+          <div class="case-label">REAL-WORLD CASE · 2025</div>
+          <div class="case-title">SEC Charges Against SolarWinds</div>
+          <div class="case-desc">
+            The U.S. Securities and Exchange Commission brought charges against
+            SolarWinds, arguing the company misled investors by making overly
+            optimistic statements about its cybersecurity practices — concealing
+            known vulnerabilities while projecting strength to the market.
+          </div>
+          <div class="case-lesson">
+            <strong>Ethical lesson:</strong> Failing to be transparent about
+            vulnerabilities is not just bad ethics — it carries serious legal
+            consequences. Honesty about security posture is a professional and
+            legal obligation, not optional.
+          </div>
+        </div>
+        <div
+          style="
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px 18px;
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+          "
+        >
+          For those entering cybersecurity:
+          <strong style="color: var(--text)"
+            >always report issues honestly, even when the news is bad.</strong
+          >
+          Pretending to be stronger than you are destroys trust when systems
+          inevitably fail — and makes recovery far harder.
+        </div>
       </div>
-      <div class="ai-card" style="--c:#ef4444">
-        <div class="ai-title">Accountability</div>
-        <div class="ai-desc">Humans must remain responsible for outcomes — not machines. If an AI system makes a harmful decision, a person must be accountable. Responsibility cannot be delegated to an algorithm.</div>
-      </div>
-      <div class="ai-card" style="--c:#f59e0b">
-        <div class="ai-title">Fairness</div>
-        <div class="ai-desc">If AI unfairly flags certain individuals as security risks due to biased training data, that is an ethical failure — not just a technical error. AI must not discriminate or unfairly target groups.</div>
-      </div>
-      <div class="ai-card" style="--c:#8b5cf6">
-        <div class="ai-title">Respect for Privacy</div>
-        <div class="ai-desc">Using AI to monitor employees without their knowledge or consent erodes trust. Security tools must balance protection with individual rights and transparency about what is being monitored.</div>
-      </div>
-    </div>
-  </div>
 
-  <!-- Trust as foundation -->
-  <div class="section">
-    <div class="section-header">
-      <div class="section-title">Ethics as the Foundation of Trust</div>
-      <div class="section-meta">3 OUTCOMES</div>
-    </div>
-    <div class="trust-grid">
-      <div class="trust-card" style="--c:#3b82f6">
-        <div class="trust-icon">🗣️</div>
-        <div class="trust-pillar">HONESTY</div>
-        <div class="trust-title">Builds External Trust</div>
-        <div class="trust-desc">Transparency with customers, investors, and the public. When security failures occur, honest communication limits reputational damage and maintains confidence.</div>
+      <!-- Responsibility -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">
+            Culture of Responsibility — Roles & Duties
+          </div>
+          <div class="section-meta">3 STAKEHOLDERS</div>
+        </div>
+        <div
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.65;
+            background: rgba(245, 158, 11, 0.05);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 6px;
+            padding: 10px 14px;
+          "
+        >
+          Compliance on paper does not guarantee protection in practice. A
+          checklist approach creates a
+          <strong style="color: var(--text)">false sense of safety</strong>.
+          Cybersecurity is not the IT department's job alone — it is a
+          <strong style="color: var(--text)">shared responsibility</strong>
+          woven into the values and culture of the entire organisation.
+        </div>
+        <div class="resp-list">
+          <div class="resp" style="--c: #3b82f6">
+            <div class="resp-role">Leaders</div>
+            <div class="resp-duty">
+              Must prioritise cybersecurity as part of overall business
+              strategy. Promote open communication about security and present it
+              as a facilitator of goals — not an obstacle. Security behaviours
+              must start at the top.
+            </div>
+          </div>
+          <div class="resp" style="--c: #8b5cf6">
+            <div class="resp-role">Employees</div>
+            <div class="resp-duty">
+              Must follow secure practices — using strong passwords, reporting
+              suspicious activity, and challenging colleagues who break rules.
+              Every individual is a line of defence.
+            </div>
+          </div>
+          <div class="resp" style="--c: #10b981">
+            <div class="resp-role">Organisations</div>
+            <div class="resp-duty">
+              Must support staff with training, clear policies, and adequate
+              resources. Security culture requires investment — not just
+              mandates. Regular training and awareness programmes embed ethical
+              behaviour as a norm.
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="trust-card" style="--c:#8b5cf6">
-        <div class="trust-icon">🏛️</div>
-        <div class="trust-pillar">CULTURE</div>
-        <div class="trust-title">Builds Internal Trust</div>
-        <div class="trust-desc">A strong ethical culture empowers every person to play a role in defence. Employees who trust the organisation report incidents rather than concealing them.</div>
-      </div>
-      <div class="trust-card" style="--c:#14b8a6">
-        <div class="trust-icon">🤖</div>
-        <div class="trust-pillar">ETHICAL AI</div>
-        <div class="trust-title">Preserves Trust as Tech Evolves</div>
-        <div class="trust-desc">Responsible AI ensures that advances in automation do not come at the cost of fairness, privacy, or accountability — keeping trust intact as capabilities expand.</div>
-      </div>
-    </div>
-  </div>
 
-  <!-- Conclusion -->
-  <div class="conclusion">
-    <strong>Conclusion —</strong> Cybersecurity is one of the most critical — and most human — fields of the 21st century. Behind every firewall, every password policy, and every AI tool are decisions that affect people's privacy, safety, and confidence in digital systems. <strong>Ethics is not a constraint on good security; it is the foundation of it.</strong> Without honesty, shared responsibility, and fairness in technology, even the best technical defences will eventually fail. Ethical cybersecurity is not just good practice — it is essential for trust, resilience, and long-term success.
-  </div>
+      <!-- AI Ethics -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Ethical Use of AI in Cybersecurity</div>
+          <div class="section-meta">4 PRINCIPLES</div>
+        </div>
+        <div
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.65;
+            background: rgba(20, 184, 166, 0.05);
+            border: 1px solid rgba(20, 184, 166, 0.2);
+            border-radius: 6px;
+            padding: 10px 14px;
+          "
+        >
+          AI automates threat detection, analyses massive datasets, and responds
+          at machine speed. But poorly managed AI creates
+          <strong style="color: var(--text)"
+            >biased decision-making, over-surveillance, and lack of
+            accountability</strong
+          >. Embracing AI requires weighting its impact on people alongside its
+          security benefits.
+        </div>
+        <div class="ai-grid">
+          <div class="ai-card" style="--c: #3b82f6">
+            <div class="ai-title">Transparency</div>
+            <div class="ai-desc">
+              AI systems must be able to explain how they reach decisions.
+              Black-box systems that flag individuals without justification
+              undermine due process and accountability.
+            </div>
+          </div>
+          <div class="ai-card" style="--c: #ef4444">
+            <div class="ai-title">Accountability</div>
+            <div class="ai-desc">
+              Humans must remain responsible for outcomes — not machines. If an
+              AI system makes a harmful decision, a person must be accountable.
+              Responsibility cannot be delegated to an algorithm.
+            </div>
+          </div>
+          <div class="ai-card" style="--c: #f59e0b">
+            <div class="ai-title">Fairness</div>
+            <div class="ai-desc">
+              If AI unfairly flags certain individuals as security risks due to
+              biased training data, that is an ethical failure — not just a
+              technical error. AI must not discriminate or unfairly target
+              groups.
+            </div>
+          </div>
+          <div class="ai-card" style="--c: #8b5cf6">
+            <div class="ai-title">Respect for Privacy</div>
+            <div class="ai-desc">
+              Using AI to monitor employees without their knowledge or consent
+              erodes trust. Security tools must balance protection with
+              individual rights and transparency about what is being monitored.
+            </div>
+          </div>
+        </div>
+      </div>
 
-</div>
-</body>
+      <!-- Trust as foundation -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-title">Ethics as the Foundation of Trust</div>
+          <div class="section-meta">3 OUTCOMES</div>
+        </div>
+        <div class="trust-grid">
+          <div class="trust-card" style="--c: #3b82f6">
+            <div class="trust-icon">🗣️</div>
+            <div class="trust-pillar">HONESTY</div>
+            <div class="trust-title">Builds External Trust</div>
+            <div class="trust-desc">
+              Transparency with customers, investors, and the public. When
+              security failures occur, honest communication limits reputational
+              damage and maintains confidence.
+            </div>
+          </div>
+          <div class="trust-card" style="--c: #8b5cf6">
+            <div class="trust-icon">🏛️</div>
+            <div class="trust-pillar">CULTURE</div>
+            <div class="trust-title">Builds Internal Trust</div>
+            <div class="trust-desc">
+              A strong ethical culture empowers every person to play a role in
+              defence. Employees who trust the organisation report incidents
+              rather than concealing them.
+            </div>
+          </div>
+          <div class="trust-card" style="--c: #14b8a6">
+            <div class="trust-icon">🤖</div>
+            <div class="trust-pillar">ETHICAL AI</div>
+            <div class="trust-title">Preserves Trust as Tech Evolves</div>
+            <div class="trust-desc">
+              Responsible AI ensures that advances in automation do not come at
+              the cost of fairness, privacy, or accountability — keeping trust
+              intact as capabilities expand.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Conclusion -->
+      <div class="conclusion">
+        <strong>Conclusion —</strong> Cybersecurity is one of the most critical
+        — and most human — fields of the 21st century. Behind every firewall,
+        every password policy, and every AI tool are decisions that affect
+        people's privacy, safety, and confidence in digital systems.
+        <strong
+          >Ethics is not a constraint on good security; it is the foundation of
+          it.</strong
+        >
+        Without honesty, shared responsibility, and fairness in technology, even
+        the best technical defences will eventually fail. Ethical cybersecurity
+        is not just good practice — it is essential for trust, resilience, and
+        long-term success.
+      </div>
+
+      <!-- Quiz Section -->
+      <div class="section" style="margin-top: 40px">
+        <div class="section-header">
+          <div class="section-title">🎯 Test Your Knowledge</div>
+          <div class="section-meta">5 QUESTIONS</div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+    </div>
+
+    <script>
+      const quizQuestions = [
+        {
+          question:
+            "What are the three key themes that define cybersecurity ethics?",
+          options: [
+            "Encryption, Authentication, Authorization",
+            "Honesty, Culture of Responsibility, Ethical AI",
+            "Firewalls, Antivirus, IDS",
+            "Risk, Threat, Vulnerability",
+          ],
+          correct: 1,
+          explanation:
+            "The three pillars of cybersecurity ethics are Honesty in communication, a Culture of shared responsibility, and Ethical use of AI.",
+        },
+        {
+          question:
+            "What lesson does the SolarWinds breach teach about ethics?",
+          options: [
+            "Technical solutions are sufficient",
+            "Honesty alone prevents all attacks",
+            "Senior leadership accountability is critical to ethical security",
+            "AI can prevent all breaches",
+          ],
+          correct: 2,
+          explanation:
+            "The SolarWinds case highlights that senior leadership must be held accountable for security culture and practices.",
+        },
+        {
+          question:
+            "Which of these is NOT a principle of Ethical AI in cybersecurity?",
+          options: [
+            "Fairness - avoiding bias in detection",
+            "Privacy - respecting data rights",
+            "Opacity - hiding how AI makes decisions",
+            "Accountability - clear ownership of outcomes",
+          ],
+          correct: 2,
+          explanation:
+            "Ethical AI requires Transparency (not opacity), meaning AI decisions should be explainable and decisions should not be hidden.",
+        },
+        {
+          question:
+            "According to the trust framework, what happens when organizations prioritize honesty?",
+          options: [
+            "They lose competitive advantage",
+            "Breaches never occur",
+            "Users feel confident systems are secure and responsibly managed",
+            "Compliance becomes unnecessary",
+          ],
+          correct: 2,
+          explanation:
+            "Honesty builds external trust - users feel confident that systems are secure and responsibly managed.",
+        },
+        {
+          question:
+            "What is the relationship between ethics and security according to the conclusion?",
+          options: [
+            "Ethics constrains good security",
+            "Ethics is optional for technical teams",
+            "Ethics is the foundation of security",
+            "Ethics only applies to AI systems",
+          ],
+          correct: 2,
+          explanation:
+            "Ethics is not a constraint on good security; it is the foundation of it. Without it, even the best technical defences will fail.",
+        },
+      ];
+
+      function createQuiz() {
+        const container = document.getElementById("quiz-container");
+        let html = '<div style="display:flex;flex-direction:column;gap:16px;">';
+
+        quizQuestions.forEach((q, i) => {
+          html += `
+      <div class="quiz-card" id="q${i}" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;">
+        <div style="font-weight:600;color:var(--text);margin-bottom:14px;font-size:0.9rem;">
+          <span style="color:var(--blue);font-family:'JetBrains Mono',monospace;font-size:0.75rem;">Q${i + 1}</span> ${q.question}
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${q.options
+            .map(
+              (opt, j) => `
+            <label style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:white;border:1px solid var(--border);border-radius:8px;cursor:pointer;transition:all 0.2s;font-size:0.84rem;" 
+                   onmouseover="this.style.borderColor='var(--blue)'" 
+                   onmouseout="this.style.borderColor='var(--border)'">
+              <input type="radio" name="q${i}" value="${j}" style="accent-color:var(--blue);">
+              <span>${opt}</span>
+            </label>
+          `,
+            )
+            .join("")}
+        </div>
+        <div id="result${i}" style="margin-top:14px;display:none;"></div>
+      </div>
+    `;
+        });
+
+        html += `</div>
+    <button onclick="checkAnswers()" style="margin-top:20px;padding:14px 28px;background:linear-gradient(135deg,var(--blue),var(--purple));color:white;border:none;border-radius:10px;font-weight:600;cursor:pointer;font-size:0.95rem;transition:transform 0.2s,box-shadow 0.2s;" 
+            onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 4px 12px rgba(59,130,246,0.4)'"
+            onmouseout="this.style.transform='none';this.style.boxShadow='none'">
+      Check Answers
+    </button>
+    <div id="score" style="margin-top:16px;display:none;"></div>`;
+
+        container.innerHTML = html;
+      }
+
+      function checkAnswers() {
+        let score = 0;
+        quizQuestions.forEach((q, i) => {
+          const selected = document.querySelector(
+            `input[name="q${i}"]:checked`,
+          );
+          const resultDiv = document.getElementById(`result${i}`);
+          const card = document.getElementById(`q${i}`);
+
+          if (selected) {
+            const answer = parseInt(selected.value);
+            if (answer === q.correct) {
+              score++;
+              card.style.borderColor = "var(--green)";
+              card.style.background = "rgba(16,185,129,0.05)";
+              resultDiv.innerHTML = `<div style="color:var(--green);font-size:0.85rem;font-weight:500;">✓ Correct!</div><div style="color:var(--text-muted);font-size:0.8rem;margin-top:4px;">${q.explanation}</div>`;
+            } else {
+              card.style.borderColor = "var(--red)";
+              card.style.background = "rgba(239,68,68,0.05)";
+              resultDiv.innerHTML = `<div style="color:var(--red);font-size:0.85rem;font-weight:500;">✗ Incorrect</div><div style="color:var(--text-muted);font-size:0.8rem;margin-top:4px;">${q.explanation}</div>`;
+            }
+            resultDiv.style.display = "block";
+          }
+        });
+
+        const scoreDiv = document.getElementById("score");
+        const percentage = Math.round((score / quizQuestions.length) * 100);
+        const color = percentage >= 70 ? "var(--green)" : "var(--red)";
+        scoreDiv.innerHTML = `<div style="padding:16px 20px;background:var(--surface);border-radius:10px;border:1px solid var(--border);"><span style="font-size:1.1rem;font-weight:700;color:${color};">${score}/${quizQuestions.length}</span> <span style="color:var(--text-muted);font-size:0.9rem;">(${percentage}%) ${percentage >= 70 ? "🎉 Great job!" : "Keep studying!"}</span></div>`;
+        scoreDiv.style.display = "block";
+      }
+
+      document.addEventListener("DOMContentLoaded", createQuiz);
+    </script>
+  </body>
 </html>

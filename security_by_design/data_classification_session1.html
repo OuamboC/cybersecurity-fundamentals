@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Governance: Data Classification — Session 1</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      /* ── Header ── */
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--blue);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
+
+      /* ── Section ── */
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
+
+      /* ── Intro ── */
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
+
+      /* ── Info box ── */
+      .info-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .info-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .info-icon {
+        font-size: 1.1rem;
+      }
+      .info-content {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin-bottom: 12px;
+      }
+      .info-points {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .info-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .info-point::before {
+        content: "→";
+        color: var(--blue);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* ── Why grid (benefit cards) ── */
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .why-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 14px 16px;
+      }
+      .why-card-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 5px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .why-card-icon {
+        font-size: 0.95rem;
+      }
+      .why-card-desc {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+
+      /* ── Classification scheme table ── */
+      .scheme-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .scheme-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 12px 14px;
+        text-align: center;
+      }
+      .scheme-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--c, var(--blue));
+        margin-bottom: 4px;
+      }
+      .scheme-name {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .scheme-row {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .scheme-row-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .scheme-row-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        font-weight: 700;
+        color: var(--text-dim);
+        min-width: 90px;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .scheme-row-tags {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .tag {
+        font-size: 0.68rem;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 3px;
+        border: 1px solid;
+      }
+
+      /* ── Classification type cards ── */
+      .type-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .type-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 16px;
+      }
+      .type-card-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        font-weight: 700;
+        color: var(--c, var(--blue));
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 4px;
+      }
+      .type-card-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .type-card-body {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+
+      /* ── Process pipeline ── */
+      .pipeline {
+        display: flex;
+        align-items: center;
+        gap: 0;
+        margin-bottom: 14px;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .pipeline-step {
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .pipeline-box {
+        background: var(--blue);
+        color: #fff;
+        font-size: 0.72rem;
+        font-weight: 600;
+        padding: 10px 16px;
+        border-radius: 4px;
+        text-align: center;
+        min-width: 110px;
+        line-height: 1.3;
+        position: relative;
+      }
+      .pipeline-arrow {
+        width: 0;
+        height: 0;
+        border-top: 20px solid transparent;
+        border-bottom: 20px solid transparent;
+        border-left: 14px solid var(--blue);
+        flex-shrink: 0;
+      }
+      .pipeline-step:nth-child(2) .pipeline-box {
+        background: #2563eb;
+      }
+      .pipeline-step:nth-child(3) .pipeline-box {
+        background: #1d4ed8;
+      }
+      .pipeline-step:nth-child(4) .pipeline-box {
+        background: #1e40af;
+      }
+      .pipeline-step:nth-child(5) .pipeline-box {
+        background: #1e3a8a;
+      }
+      .pipeline-step:nth-child(6) .pipeline-box {
+        background: #172554;
+      }
+      .pipeline-step:nth-child(2) .pipeline-arrow {
+        border-left-color: #2563eb;
+      }
+      .pipeline-step:nth-child(3) .pipeline-arrow {
+        border-left-color: #1d4ed8;
+      }
+      .pipeline-step:nth-child(4) .pipeline-arrow {
+        border-left-color: #1e40af;
+      }
+      .pipeline-step:nth-child(5) .pipeline-arrow {
+        border-left-color: #1e3a8a;
+      }
+
+      /* ── Lifecycle cascade ── */
+      .lifecycle-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+      .lifecycle-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .lifecycle-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        font-weight: 700;
+        color: var(--c, var(--blue));
+      }
+      .lifecycle-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .lifecycle-points {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        margin-top: 2px;
+      }
+      .lifecycle-point {
+        font-size: 0.71rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+        display: flex;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .lifecycle-point::before {
+        content: "•";
+        color: var(--c, var(--blue));
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* ── Stretch exercise box ── */
+      .stretch-box {
+        background: rgba(99, 102, 241, 0.04);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        border-left: 3px solid var(--indigo);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .stretch-title {
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: var(--indigo);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .stretch-body {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+      }
+      .stretch-body a {
+        color: var(--indigo);
+        font-weight: 600;
+      }
+      .stretch-body strong {
+        color: var(--text);
+      }
+
+      /* ── Key list ── */
+      .key-list {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-top: 14px;
+      }
+      .key-item {
+        display: flex;
+        gap: 12px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .key-item:last-child {
+        border-bottom: none;
+      }
+      .key-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        min-width: 24px;
+        height: 24px;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .key-text strong {
+        color: var(--text);
+      }
+
+      /* ── Summary ── */
+      .summary-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .summary-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .summary-item {
+        display: flex;
+        gap: 10px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin-bottom: 6px;
+      }
+      .summary-item::before {
+        content: "✓";
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      /* ── Resource card grid ── */
+      .resource-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .resource-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 16px;
+        text-decoration: none;
+        color: inherit;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        transition: box-shadow 0.15s;
+      }
+      .resource-card:hover {
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+      }
+      .resource-card-type {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .resource-type-icon {
+        font-size: 1rem;
+      }
+      .resource-type-badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.6rem;
+        font-weight: 700;
+        padding: 2px 7px;
+        border-radius: 3px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+      .resource-card-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text);
+        line-height: 1.4;
+        flex: 1;
+      }
+      .resource-card-source {
+        font-size: 0.68rem;
+        color: var(--text-dim);
+        font-family: "JetBrains Mono", monospace;
+      }
+      .resource-card-arrow {
+        font-size: 0.72rem;
+        color: var(--c, var(--blue));
+        font-weight: 700;
+        margin-top: auto;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        color: var(--text-dim);
+        text-decoration: none;
+        margin-top: 32px;
+        padding: 8px 0;
+        border-top: 1px solid var(--border);
+        width: 100%;
+      }
+      .back-link:hover {
+        color: var(--blue);
+      }
+
+      @media (max-width: 900px) {
+        .why-grid,
+        .type-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .scheme-grid,
+        .lifecycle-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .resource-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 600px) {
+        .why-grid,
+        .type-grid,
+        .scheme-grid,
+        .lifecycle-grid,
+        .resource-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Header -->
+      <header class="page-header">
+        <div>
+          <div class="breadcrumb">
+            SECURITY BY DESIGN <span>→</span> LAWS, REGULATIONS &amp; STANDARDS
+          </div>
+          <h1 class="page-title">
+            Security Governance: Data Classification — Session 1
+          </h1>
+          <p class="page-meta">
+            Data classification importance, classification schemes, process
+            types, and data management lifecycle
+          </p>
+        </div>
+        <span class="header-pill">FT-PA2-T06-S01</span>
+      </header>
+
+      <!-- Intro -->
+      <div class="intro">
+        <strong>Session Focus:</strong> Effective
+        <strong>data classification</strong> is fundamental to compliance, risk
+        management, and security governance. This session covers why
+        organisations classify data, the different
+        <strong>classification schemes</strong> in use (including HMG), the
+        <strong>three types</strong> of classification approaches, the
+        step-by-step <strong>classification process</strong>, and how data
+        should be managed throughout its full <strong>lifecycle</strong> — from
+        creation to secure destruction.
+      </div>
+
+      <!-- Section 1: Why Data Classification Matters -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <span class="section-title"
+            >Data Classification — Why It Matters</span
+          >
+          <span class="section-meta">MINI LECTURE</span>
+        </div>
+        <div class="info-box" style="--c: var(--blue); margin-bottom: 14px">
+          <div class="info-title">
+            <span class="info-icon">🗂️</span>Data management is important for
+            compliance
+          </div>
+          <div class="info-content">
+            Data classification is the process of
+            <strong>organising data into categories</strong> based on
+            sensitivity, value, and criticality. As data volumes grow,
+            classification becomes essential for managing risk and meeting legal
+            obligations.
+          </div>
+        </div>
+        <div class="why-grid">
+          <div class="why-card" style="--c: var(--blue)">
+            <div class="why-card-title">
+              <span class="why-card-icon">📊</span>Manages Large Data Volumes
+            </div>
+            <div class="why-card-desc">
+              Provides structure to organise and manage large volumes of data
+              across the organisation efficiently.
+            </div>
+          </div>
+          <div class="why-card" style="--c: var(--purple)">
+            <div class="why-card-title">
+              <span class="why-card-icon">⚖️</span>Informs Risk &amp; Compliance
+            </div>
+            <div class="why-card-desc">
+              Informs risk management decisions and supports legal and
+              regulatory compliance obligations.
+            </div>
+          </div>
+          <div class="why-card" style="--c: var(--amber)">
+            <div class="why-card-title">
+              <span class="why-card-icon">🔍</span>Locates Sensitive Data
+            </div>
+            <div class="why-card-desc">
+              Helps in understanding where sensitive data is stored — critical
+              for access control and incident response.
+            </div>
+          </div>
+          <div class="why-card" style="--c: var(--green)">
+            <div class="why-card-title">
+              <span class="why-card-icon">⚡</span>Improves Productivity
+            </div>
+            <div class="why-card-desc">
+              Improves productivity and decision-making by ensuring the right
+              people can access the right data quickly.
+            </div>
+          </div>
+          <div class="why-card" style="--c: var(--teal)">
+            <div class="why-card-title">
+              <span class="why-card-icon">💰</span>Reduces Storage Costs
+            </div>
+            <div class="why-card-desc">
+              Reduces unnecessary storage and associated costs by enabling
+              tiered retention policies.
+            </div>
+          </div>
+          <div class="why-card" style="--c: var(--indigo)">
+            <div class="why-card-title">
+              <span class="why-card-icon">🏷️</span>Organises into Categories
+            </div>
+            <div class="why-card-desc">
+              Structures data into defined categories — forming the foundation
+              for security controls, policies, and access decisions.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Classification Schemes -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <span class="section-title">Classification Schemes</span>
+          <span class="section-meta">CATEGORIES &amp; EXAMPLES</span>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.6;
+          "
+        >
+          Different organisations and governments use different classification
+          schemes. The scheme chosen should reflect the organisation's risk
+          profile, regulatory environment, and client base.
+        </p>
+
+        <div class="scheme-row">
+          <div class="scheme-row-item">
+            <span class="scheme-row-label">Generic</span>
+            <div class="scheme-row-tags">
+              <span
+                class="tag"
+                style="
+                  background: rgba(16, 185, 129, 0.08);
+                  border-color: rgba(16, 185, 129, 0.3);
+                  color: var(--green);
+                "
+                >Public</span
+              >
+              <span
+                class="tag"
+                style="
+                  background: rgba(245, 158, 11, 0.08);
+                  border-color: rgba(245, 158, 11, 0.3);
+                  color: var(--amber);
+                "
+                >Confidential</span
+              >
+              <span
+                class="tag"
+                style="
+                  background: rgba(239, 68, 68, 0.08);
+                  border-color: rgba(239, 68, 68, 0.3);
+                  color: var(--red);
+                "
+                >Sensitive</span
+              >
+              <span
+                class="tag"
+                style="
+                  background: rgba(139, 92, 246, 0.08);
+                  border-color: rgba(139, 92, 246, 0.3);
+                  color: var(--purple);
+                "
+                >Personal</span
+              >
+            </div>
+          </div>
+          <div class="scheme-row-item">
+            <span class="scheme-row-label">Business</span>
+            <div class="scheme-row-tags">
+              <span
+                class="tag"
+                style="
+                  background: rgba(16, 185, 129, 0.08);
+                  border-color: rgba(16, 185, 129, 0.3);
+                  color: var(--green);
+                "
+                >Public</span
+              >
+              <span
+                class="tag"
+                style="
+                  background: rgba(245, 158, 11, 0.08);
+                  border-color: rgba(245, 158, 11, 0.3);
+                  color: var(--amber);
+                "
+                >Private</span
+              >
+              <span
+                class="tag"
+                style="
+                  background: rgba(239, 68, 68, 0.08);
+                  border-color: rgba(239, 68, 68, 0.3);
+                  color: var(--red);
+                "
+                >Restricted</span
+              >
+            </div>
+          </div>
+          <div class="scheme-row-item">
+            <span class="scheme-row-label">HMG / MoD</span>
+            <div class="scheme-row-tags">
+              <span
+                class="tag"
+                style="
+                  background: rgba(16, 185, 129, 0.08);
+                  border-color: rgba(16, 185, 129, 0.3);
+                  color: var(--green);
+                "
+                >Official</span
+              >
+              <span
+                class="tag"
+                style="
+                  background: rgba(245, 158, 11, 0.08);
+                  border-color: rgba(245, 158, 11, 0.3);
+                  color: var(--amber);
+                "
+                >Official Sensitive</span
+              >
+              <span
+                class="tag"
+                style="
+                  background: rgba(239, 68, 68, 0.08);
+                  border-color: rgba(239, 68, 68, 0.3);
+                  color: var(--red);
+                "
+                >Secret</span
+              >
+              <span
+                class="tag"
+                style="
+                  background: rgba(127, 0, 0, 0.1);
+                  border-color: rgba(127, 0, 0, 0.3);
+                  color: #7f0000;
+                "
+                >Top Secret</span
+              >
+            </div>
+          </div>
+          <div class="scheme-row-item">
+            <span class="scheme-row-label">Alternative</span>
+            <div class="scheme-row-tags">
+              <span
+                class="tag"
+                style="
+                  background: rgba(59, 130, 246, 0.08);
+                  border-color: rgba(59, 130, 246, 0.3);
+                  color: var(--blue);
+                "
+                >External</span
+              >
+              <span
+                class="tag"
+                style="
+                  background: rgba(245, 158, 11, 0.08);
+                  border-color: rgba(245, 158, 11, 0.3);
+                  color: var(--amber);
+                "
+                >Internal</span
+              >
+              <span
+                class="tag"
+                style="
+                  background: rgba(239, 68, 68, 0.08);
+                  border-color: rgba(239, 68, 68, 0.3);
+                  color: var(--red);
+                "
+                >Internal Sensitive</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Types of Data Classification -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <span class="section-title">Types of Data Classification</span>
+          <span class="section-meta">MINI LECTURE</span>
+        </div>
+        <div class="type-grid">
+          <div class="type-card" style="--c: var(--blue)">
+            <div class="type-card-label">Content Based</div>
+            <div class="type-card-title">Identify Sensitivity</div>
+            <div class="type-card-body">
+              Scans and inspects the <strong>content</strong> of data directly
+              to determine its sensitivity level. Looks at what the data
+              actually contains — e.g. PII, financial records, health data.
+            </div>
+          </div>
+          <div class="type-card" style="--c: var(--purple)">
+            <div class="type-card-label">Context Based</div>
+            <div class="type-card-title">Location, App, Creator</div>
+            <div class="type-card-body">
+              Classifies data based on <strong>context</strong> — where it
+              lives, which application created it, who created it, and how it
+              was generated. Does not inspect content directly.
+            </div>
+          </div>
+          <div class="type-card" style="--c: var(--teal)">
+            <div class="type-card-label">User Based</div>
+            <div class="type-card-title">Manual Selection</div>
+            <div class="type-card-body">
+              Relies on <strong>human judgement</strong> — the user manually
+              assigns a classification label based on their knowledge of the
+              data. Dependent on training and awareness.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Classification Process -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <span class="section-title">Data Classification Process</span>
+          <span class="section-meta">MINI LECTURE</span>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.6;
+          "
+        >
+          Classification is not a one-off activity — it follows a repeatable
+          process from initial risk assessment through to ongoing monitoring and
+          maintenance.
+        </p>
+        <div class="pipeline">
+          <div class="pipeline-step">
+            <div class="pipeline-box">Risk<br />Assessment</div>
+            <div class="pipeline-arrow"></div>
+          </div>
+          <div class="pipeline-step">
+            <div class="pipeline-box">Classification<br />Policy</div>
+            <div class="pipeline-arrow"></div>
+          </div>
+          <div class="pipeline-step">
+            <div class="pipeline-box">Discover<br />Data</div>
+            <div class="pipeline-arrow"></div>
+          </div>
+          <div class="pipeline-step">
+            <div class="pipeline-box">Classify<br />Data</div>
+            <div class="pipeline-arrow"></div>
+          </div>
+          <div class="pipeline-step">
+            <div class="pipeline-box">Security<br />Controls</div>
+            <div class="pipeline-arrow"></div>
+          </div>
+          <div class="pipeline-step">
+            <div class="pipeline-box">Monitor &amp;<br />Maintain</div>
+          </div>
+        </div>
+        <div class="info-box" style="--c: var(--blue); margin-top: 4px">
+          <div class="info-title">
+            <span class="info-icon">💡</span>Process Notes
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              <strong>Risk Assessment</strong> — identify what data exists and
+              its potential impact if compromised
+            </div>
+            <div class="info-point">
+              <strong>Classification Policy</strong> — define the scheme,
+              categories, and rules for handling each level
+            </div>
+            <div class="info-point">
+              <strong>Discover Data</strong> — locate data across systems,
+              storage, and endpoints
+            </div>
+            <div class="info-point">
+              <strong>Classify Data</strong> — apply labels using content,
+              context, or user-based methods
+            </div>
+            <div class="info-point">
+              <strong>Security Controls</strong> — apply appropriate controls
+              (encryption, access, DLP) per classification
+            </div>
+            <div class="info-point">
+              <strong>Monitor &amp; Maintain</strong> — continuously review,
+              re-classify as needed, and audit compliance
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Data Management Lifecycle -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <span class="section-title">Data Management Lifecycle</span>
+          <span class="section-meta">MINI LECTURE</span>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.6;
+          "
+        >
+          Data must be managed and protected at <strong>every stage</strong> of
+          its lifecycle — security controls, classification labels, and
+          retention policies must follow the data from creation to destruction.
+        </p>
+        <div class="lifecycle-grid">
+          <div class="lifecycle-card" style="--c: var(--blue)">
+            <div class="lifecycle-num">01 — CREATION</div>
+            <div class="lifecycle-title">🆕 Creation</div>
+            <div class="lifecycle-points">
+              <div class="lifecycle-point">
+                Data can be created manually or via systems and devices
+              </div>
+              <div class="lifecycle-point">May also be acquired externally</div>
+            </div>
+          </div>
+          <div class="lifecycle-card" style="--c: var(--indigo)">
+            <div class="lifecycle-num">02 — STORAGE</div>
+            <div class="lifecycle-title">🗄️ Storage</div>
+            <div class="lifecycle-points">
+              <div class="lifecycle-point">
+                Backup and recovery needs considering
+              </div>
+              <div class="lifecycle-point">
+                Security controls are important at rest
+              </div>
+            </div>
+          </div>
+          <div class="lifecycle-card" style="--c: var(--purple)">
+            <div class="lifecycle-num">03 — USAGE</div>
+            <div class="lifecycle-title">⚙️ Usage</div>
+            <div class="lifecycle-points">
+              <div class="lifecycle-point">
+                Sharing and duplication is possible
+              </div>
+              <div class="lifecycle-point">
+                Processing and modification takes place
+              </div>
+            </div>
+          </div>
+          <div class="lifecycle-card" style="--c: var(--amber)">
+            <div class="lifecycle-num">04 — ARCHIVAL</div>
+            <div class="lifecycle-title">📦 Archival</div>
+            <div class="lifecycle-points">
+              <div class="lifecycle-point">
+                Available for use but not currently active
+              </div>
+              <div class="lifecycle-point">Retention policies apply</div>
+            </div>
+          </div>
+          <div class="lifecycle-card" style="--c: var(--red)">
+            <div class="lifecycle-num">05 — DESTRUCTION</div>
+            <div class="lifecycle-title">🗑️ Destruction</div>
+            <div class="lifecycle-points">
+              <div class="lifecycle-point">
+                Data is permanently purged and no longer recoverable
+              </div>
+              <div class="lifecycle-point">
+                Secure deletion / physical destruction required
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Session Summary -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <span class="section-title">Session Summary</span>
+          <span class="section-meta">KEY TAKEAWAYS</span>
+        </div>
+        <div class="summary-box">
+          <div class="summary-title">Data Classification — So Far:</div>
+          <div class="summary-item">
+            Data classification provides many organisational benefits —
+            compliance, risk reduction, productivity, cost savings
+          </div>
+          <div class="summary-item">
+            Data should be managed and protected throughout its full lifecycle —
+            Creation → Storage → Usage → Archival → Destruction
+          </div>
+          <div class="summary-item">
+            Risk is fundamental to the management of data — classification
+            informs risk-based controls
+          </div>
+          <div class="summary-item">
+            Security controls are applied throughout data management — not just
+            at storage
+          </div>
+          <div class="summary-item">
+            Tools can automate the classification process — but it must remain
+            policy driven
+          </div>
+        </div>
+        <div class="key-list">
+          <div class="key-item">
+            <span class="key-num">1</span>
+            <span class="key-text"
+              ><strong>Data Classification</strong> — organising data into
+              categories; informs risk, compliance, access control, and cost
+              management</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">2</span>
+            <span class="key-text"
+              ><strong>HMG Scheme</strong> — Official / Official Sensitive /
+              Secret / Top Secret (used by PLUM Ltd and UK MoD clients)</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">3</span>
+            <span class="key-text"
+              ><strong>Classification Types</strong> — Content-based (what) ·
+              Context-based (where/who) · User-based (manual)</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">4</span>
+            <span class="key-text"
+              ><strong>Classification Process</strong> — Risk Assessment →
+              Policy → Discover → Classify → Controls → Monitor</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">5</span>
+            <span class="key-text"
+              ><strong>Data Lifecycle</strong> — Creation → Storage → Usage →
+              Archival → Destruction; controls must follow data at every
+              stage</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">6</span>
+            <span class="key-text"
+              ><strong>Policy driven</strong> — automation tools support
+              classification, but the classification scheme and rules must be
+              policy-defined</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 7: Stretch Exercise -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <span class="section-title">Stretch Exercise</span>
+          <span class="section-meta">APPLIED PRACTICE</span>
+        </div>
+        <div class="stretch-box">
+          <div class="stretch-title">
+            🎯 WengHR — Information Asset Classification Exercise
+          </div>
+          <div class="stretch-body">
+            Visit
+            <a href="https://www.wenghr.me/" target="_blank">wenghr.me</a> and
+            identify further examples of
+            <strong>key information assets</strong> from across the business for
+            each classification level in your chosen scheme. Consider assets
+            across the full data lifecycle: what data is created, stored, used,
+            archived, and destroyed — and what classification label applies at
+            each stage. Think about both
+            <strong>technical assets</strong> (databases, files, logs) and
+            <strong>non-technical assets</strong>
+            (printed records, conversations, credentials).
+          </div>
+        </div>
+      </section>
+
+      <a href="../index.html" class="back-link">&#8592; Back to Index</a>
+
+      <!-- Quiz Section -->
+      <div class="section" style="margin-top: 40px">
+        <div class="section-header">
+          <div class="section-title">🎯 Test Your Knowledge</div>
+          <div class="section-meta">5 QUESTIONS</div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+
+      <script>
+        const quizQuestions = [
+          {
+            question: "What is the primary purpose of data classification?",
+            options: [
+              "To reduce storage costs",
+              "To determine how data should be handled and protected based on sensitivity",
+              "To organize files alphabetically",
+              "To speed up data processing",
+            ],
+            correct: 1,
+            explanation:
+              "Data classification determines the appropriate level of protection and handling procedures based on the sensitivity and value of information.",
+          },
+          {
+            question:
+              "Which classification level typically applies to trade secrets and personal data?",
+            options: ["Public", "Internal", "Confidential", "Top Secret"],
+            correct: 2,
+            explanation:
+              "Confidential classification typically covers sensitive business information, trade secrets, and personal data requiring protection.",
+          },
+          {
+            question:
+              "What role does policy play in data classification automation?",
+            options: [
+              "Policy is optional for automation",
+              "Automation tools define the policy automatically",
+              "Policy defines the classification scheme and rules that automation implements",
+              "Policy is only needed for manual classification",
+            ],
+            correct: 2,
+            explanation:
+              "Automation tools support classification, but the classification scheme and rules must be policy-defined first.",
+          },
+          {
+            question:
+              "What should be considered across the full data lifecycle?",
+            options: [
+              "Only data creation",
+              "Creation, storage, use, archival, and destruction",
+              "Only active data",
+              "Only data backups",
+            ],
+            correct: 1,
+            explanation:
+              "Classification applies throughout the data lifecycle: creation, storage, use, archival, and destruction.",
+          },
+          {
+            question: "What are examples of non-technical information assets?",
+            options: [
+              "Databases and log files only",
+              "Printed records, conversations, and credentials",
+              "Only digital documents",
+              "Cloud storage only",
+            ],
+            correct: 1,
+            explanation:
+              "Non-technical assets include printed records, verbal conversations, and physical credentials, not just digital assets.",
+          },
+        ];
+
+        function createQuiz() {
+          const container = document.getElementById("quiz-container");
+          let html =
+            '<div style="display:flex;flex-direction:column;gap:20px;">';
+          quizQuestions.forEach((q, i) => {
+            html += `<div class="quiz-question" style="background:rgba(99,102,241,0.03);border:1px solid rgba(99,102,241,0.15);border-radius:8px;padding:20px;">
+              <div style="font-weight:600;color:var(--text);margin-bottom:15px;">${i + 1}. ${q.question}</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">`;
+            q.options.forEach((opt, j) => {
+              html += `<label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;border-radius:6px;border:1px solid rgba(99,102,241,0.1);transition:all 0.2s;">
+                <input type="radio" name="q${i}" value="${j}" style="accent-color:var(--purple);">
+                <span style="color:var(--text-muted);">${opt}</span>
+              </label>`;
+            });
+            html += `</div><div class="feedback" style="display:none;margin-top:15px;padding:12px;border-radius:6px;"></div></div>`;
+          });
+          html +=
+            '</div><button onclick="checkAnswers()" style="margin-top:25px;padding:15px 30px;background:linear-gradient(135deg,var(--purple),var(--blue));color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;width:100%;">Check Answers</button>';
+          html +=
+            '<div id="quiz-result" style="display:none;margin-top:20px;padding:20px;border-radius:8px;text-align:center;"></div>';
+          container.innerHTML = html;
+        }
+
+        function checkAnswers() {
+          let score = 0;
+          quizQuestions.forEach((q, i) => {
+            const selected = document.querySelector(
+              `input[name="q${i}"]:checked`,
+            );
+            const feedback = document.querySelectorAll(".feedback")[i];
+            const questionDiv = document.querySelectorAll(".quiz-question")[i];
+            if (selected && parseInt(selected.value) === q.correct) {
+              score++;
+              feedback.innerHTML = `<span style="color:#10b981;">✓ Correct!</span> ${q.explanation}`;
+              feedback.style.background = "rgba(16,185,129,0.1)";
+              questionDiv.style.borderColor = "#10b981";
+            } else {
+              feedback.innerHTML = `<span style="color:#ef4444;">✗ Incorrect.</span> ${q.explanation}`;
+              feedback.style.background = "rgba(239,68,68,0.1)";
+              questionDiv.style.borderColor = "#ef4444";
+            }
+            feedback.style.display = "block";
+          });
+          const result = document.getElementById("quiz-result");
+          const percentage = (score / quizQuestions.length) * 100;
+          result.style.display = "block";
+          result.style.background =
+            percentage >= 70 ? "rgba(16,185,129,0.1)" : "rgba(239,68,68,0.1)";
+          result.innerHTML = `<div style="font-size:1.5rem;font-weight:700;color:${percentage >= 70 ? "#10b981" : "#ef4444"};">${score}/${quizQuestions.length}</div><div style="color:var(--text-muted);">You scored ${percentage}%</div>`;
+        }
+
+        createQuiz();
+      </script>
+    </div>
+  </body>
+</html>

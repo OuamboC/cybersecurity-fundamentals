@@ -1,384 +1,1366 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ethics — Session 1</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-  :root {
-    --bg:#ffffff;--surface:#f8f9fc;--surface2:#f1f4f8;--border:#e2e8f0;
-    --text:#0f172a;--text-muted:#475569;--text-dim:#94a3b8;
-    --blue:#3b82f6;--green:#10b981;--red:#ef4444;--amber:#f59e0b;
-    --purple:#8b5cf6;--teal:#14b8a6;--orange:#f97316;--pink:#ec4899;
-    --indigo:#6366f1;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);min-height:100vh;padding:40px 24px;font-size:14px;line-height:1.6;}
-  .wrapper{max-width:1000px;margin:0 auto;}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ethics — Session 1</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --pink: #ec4899;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
 
-  .page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--border);}
-  .breadcrumb{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--text-dim);letter-spacing:0.05em;margin-bottom:8px;}
-  .breadcrumb span{color:var(--indigo);}
-  .page-title{font-size:1.4rem;font-weight:700;color:var(--text);letter-spacing:-0.02em;}
-  .page-meta{font-size:0.78rem;color:var(--text-muted);margin-top:4px;}
-  .header-pill{font-family:'JetBrains Mono',monospace;font-size:0.7rem;padding:4px 12px;background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.3);color:var(--indigo);border-radius:4px;white-space:nowrap;margin-top:4px;}
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--indigo);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(99, 102, 241, 0.1);
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        color: var(--indigo);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
 
-  .section{margin-bottom:32px;}
-  .section-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);}
-  .section-title{font-size:0.88rem;font-weight:600;color:var(--text);}
-  .section-num{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);padding:2px 7px;background:var(--surface2);border:1px solid var(--border);border-radius:3px;}
-  .section-meta{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);margin-left:auto;}
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
 
-  .intro{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--indigo);border-radius:8px;padding:16px 20px;margin-bottom:32px;font-size:0.81rem;color:var(--text-muted);line-height:1.75;}
-  .intro strong{color:var(--text);}
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--indigo);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
 
-  /* Terms grid */
-  .terms-list{display:flex;flex-direction:column;gap:8px;}
-  .term-row{display:grid;grid-template-columns:140px 1fr;align-items:start;gap:14px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--c,var(--indigo));border-radius:8px;padding:12px 16px;}
-  .term-label{font-size:0.8rem;font-weight:700;color:var(--text);}
-  .term-desc{font-size:0.75rem;color:var(--text-muted);line-height:1.6;}
+      /* Terms grid */
+      .terms-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .term-row {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        align-items: start;
+        gap: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--indigo));
+        border-radius: 8px;
+        padding: 12px 16px;
+      }
+      .term-label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .term-desc {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
 
-  /* Ethical theories flow */
-  .theories-wrap{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px;margin-bottom:12px;}
-  .flow{display:flex;align-items:flex-start;gap:0;}
-  .flow-node{background:var(--indigo);color:#fff;font-size:0.75rem;font-weight:600;padding:12px 16px;border-radius:6px;text-align:center;min-width:120px;flex-shrink:0;line-height:1.4;}
-  .flow-arrow{display:flex;align-items:center;padding:0 8px;color:var(--text-dim);font-size:1rem;flex-shrink:0;margin-top:16px;}
-  .flow-branches{display:flex;flex-direction:column;gap:8px;flex:1;}
-  .flow-branch{display:flex;align-items:flex-start;gap:0;}
-  .branch-node{background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.3);color:var(--indigo);font-size:0.73rem;font-weight:500;padding:10px 14px;border-radius:6px;flex:1;line-height:1.4;}
-  .flow-sub-branches{display:flex;flex-direction:column;gap:6px;flex:1.4;margin-left:8px;}
-  .sub-arrow{display:flex;align-items:center;padding:0 6px;color:var(--text-dim);font-size:0.8rem;flex-shrink:0;margin-top:12px;}
-  .sub-node{background:var(--surface2);border:1px solid var(--border);font-size:0.71rem;color:var(--text-muted);padding:9px 12px;border-radius:6px;flex:1;line-height:1.4;}
-  .sub-node strong{color:var(--text);display:block;font-size:0.72rem;margin-bottom:2px;}
+      /* Ethical theories flow */
+      .theories-wrap {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 12px;
+      }
+      .flow {
+        display: flex;
+        align-items: flex-start;
+        gap: 0;
+      }
+      .flow-node {
+        background: var(--indigo);
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 12px 16px;
+        border-radius: 6px;
+        text-align: center;
+        min-width: 120px;
+        flex-shrink: 0;
+        line-height: 1.4;
+      }
+      .flow-arrow {
+        display: flex;
+        align-items: center;
+        padding: 0 8px;
+        color: var(--text-dim);
+        font-size: 1rem;
+        flex-shrink: 0;
+        margin-top: 16px;
+      }
+      .flow-branches {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        flex: 1;
+      }
+      .flow-branch {
+        display: flex;
+        align-items: flex-start;
+        gap: 0;
+      }
+      .branch-node {
+        background: rgba(99, 102, 241, 0.12);
+        border: 1px solid rgba(99, 102, 241, 0.3);
+        color: var(--indigo);
+        font-size: 0.73rem;
+        font-weight: 500;
+        padding: 10px 14px;
+        border-radius: 6px;
+        flex: 1;
+        line-height: 1.4;
+      }
+      .flow-sub-branches {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1.4;
+        margin-left: 8px;
+      }
+      .sub-arrow {
+        display: flex;
+        align-items: center;
+        padding: 0 6px;
+        color: var(--text-dim);
+        font-size: 0.8rem;
+        flex-shrink: 0;
+        margin-top: 12px;
+      }
+      .sub-node {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        font-size: 0.71rem;
+        color: var(--text-muted);
+        padding: 9px 12px;
+        border-radius: 6px;
+        flex: 1;
+        line-height: 1.4;
+      }
+      .sub-node strong {
+        color: var(--text);
+        display: block;
+        font-size: 0.72rem;
+        margin-bottom: 2px;
+      }
 
-  /* Ethics & cyber rows */
-  .cyber-list{display:flex;flex-direction:column;gap:8px;}
-  .cyber-row{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--c,var(--blue));border-radius:8px;padding:13px 16px;}
-  .cyber-title{font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:5px;}
-  .cyber-desc{font-size:0.74rem;color:var(--text-muted);line-height:1.6;}
+      /* Ethics & cyber rows */
+      .cyber-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .cyber-row {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 13px 16px;
+      }
+      .cyber-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 5px;
+      }
+      .cyber-desc {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
 
-  /* Nachi case */
-  .case-wrap{background:rgba(239,68,68,0.04);border:1px solid rgba(239,68,68,0.2);border-left:3px solid var(--red);border-radius:8px;padding:16px 20px;}
-  .case-label{font-family:'JetBrains Mono',monospace;font-size:0.63rem;color:var(--red);margin-bottom:8px;letter-spacing:0.05em;}
-  .case-title{font-size:0.85rem;font-weight:700;color:var(--text);margin-bottom:10px;}
-  .timeline{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;}
-  .tl-item{display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:0.74rem;color:var(--text-muted);line-height:1.55;}
-  .tl-dot{width:8px;height:8px;border-radius:50%;background:var(--red);margin-top:5px;flex-shrink:0;}
-  .case-question{margin-top:12px;background:rgba(239,68,68,0.06);border-radius:5px;padding:10px 14px;font-size:0.75rem;color:var(--text-muted);font-style:italic;}
-  .case-question strong{font-style:normal;color:var(--text);}
+      /* Nachi case */
+      .case-wrap {
+        background: rgba(239, 68, 68, 0.04);
+        border: 1px solid rgba(239, 68, 68, 0.2);
+        border-left: 3px solid var(--red);
+        border-radius: 8px;
+        padding: 16px 20px;
+      }
+      .case-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.63rem;
+        color: var(--red);
+        margin-bottom: 8px;
+        letter-spacing: 0.05em;
+      }
+      .case-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 10px;
+      }
+      .timeline {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        margin-bottom: 12px;
+      }
+      .tl-item {
+        display: grid;
+        grid-template-columns: 14px 1fr;
+        gap: 10px;
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+      .tl-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--red);
+        margin-top: 5px;
+        flex-shrink: 0;
+      }
+      .case-question {
+        margin-top: 12px;
+        background: rgba(239, 68, 68, 0.06);
+        border-radius: 5px;
+        padding: 10px 14px;
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        font-style: italic;
+      }
+      .case-question strong {
+        font-style: normal;
+        color: var(--text);
+      }
 
-  /* AI dilemma */
-  .scenario-wrap{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:18px 20px;margin-bottom:10px;}
-  .scenario-title{font-size:0.82rem;font-weight:700;color:var(--text);margin-bottom:8px;}
-  .scenario-facts{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;}
-  .fact{font-size:0.74rem;color:var(--text-muted);padding-left:14px;position:relative;line-height:1.55;}
-  .fact::before{content:'·';position:absolute;left:0;color:var(--blue);font-weight:700;}
-  .options-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;}
-  .option{border:1px solid var(--border);border-top:2px solid var(--c,var(--blue));border-radius:7px;padding:12px 14px;background:var(--surface2);}
-  .option-num{font-family:'JetBrains Mono',monospace;font-size:0.63rem;color:var(--c,var(--blue));margin-bottom:4px;}
-  .option-title{font-size:0.76rem;font-weight:600;color:var(--text);margin-bottom:4px;}
-  .option-desc{font-size:0.71rem;color:var(--text-muted);line-height:1.5;}
+      /* AI dilemma */
+      .scenario-wrap {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 10px;
+      }
+      .scenario-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .scenario-facts {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin-bottom: 12px;
+      }
+      .fact {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        padding-left: 14px;
+        position: relative;
+        line-height: 1.55;
+      }
+      .fact::before {
+        content: "·";
+        position: absolute;
+        left: 0;
+        color: var(--blue);
+        font-weight: 700;
+      }
+      .options-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 10px;
+      }
+      .option {
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--c, var(--blue));
+        border-radius: 7px;
+        padding: 12px 14px;
+        background: var(--surface2);
+      }
+      .option-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.63rem;
+        color: var(--c, var(--blue));
+        margin-bottom: 4px;
+      }
+      .option-title {
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .option-desc {
+        font-size: 0.71rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
 
-  /* Ethical considerations */
-  .considerations-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
-  .con-card{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--c,var(--indigo));border-radius:8px;padding:14px 16px;}
-  .con-title{font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:6px;}
-  .con-desc{font-size:0.74rem;color:var(--text-muted);line-height:1.6;}
+      /* Ethical considerations */
+      .considerations-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .con-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--c, var(--indigo));
+        border-radius: 8px;
+        padding: 14px 16px;
+      }
+      .con-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .con-desc {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
 
-  /* Cyber issues */
-  .issues-list{display:flex;flex-direction:column;gap:7px;}
-  .issue{display:grid;grid-template-columns:18px 1fr;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:11px 14px;}
-  .issue-q{font-size:0.73rem;font-weight:600;color:var(--text);}
-  .issue-context{font-size:0.71rem;color:var(--text-muted);margin-top:3px;line-height:1.5;}
-  .q-mark{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--amber);font-weight:700;margin-top:1px;}
+      /* Cyber issues */
+      .issues-list {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .issue {
+        display: grid;
+        grid-template-columns: 18px 1fr;
+        gap: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        padding: 11px 14px;
+      }
+      .issue-q {
+        font-size: 0.73rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .issue-context {
+        font-size: 0.71rem;
+        color: var(--text-muted);
+        margin-top: 3px;
+        line-height: 1.5;
+      }
+      .q-mark {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.75rem;
+        color: var(--amber);
+        font-weight: 700;
+        margin-top: 1px;
+      }
 
-  /* Best practices */
-  .bp-list{display:flex;flex-direction:column;gap:7px;}
-  .bp{display:grid;grid-template-columns:24px 1fr;gap:10px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--green);border-radius:7px;padding:11px 14px;}
-  .bp-num{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--green);font-weight:600;margin-top:1px;}
-  .bp-text{font-size:0.74rem;color:var(--text-muted);line-height:1.55;}
-  .bp-text strong{color:var(--text);}
+      /* Best practices */
+      .bp-list {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .bp {
+        display: grid;
+        grid-template-columns: 24px 1fr;
+        gap: 10px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--green);
+        border-radius: 7px;
+        padding: 11px 14px;
+      }
+      .bp-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        color: var(--green);
+        font-weight: 600;
+        margin-top: 1px;
+      }
+      .bp-text {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+      .bp-text strong {
+        color: var(--text);
+      }
 
-  .principle{background:rgba(99,102,241,0.04);border:1px solid rgba(99,102,241,0.2);border-radius:8px;padding:14px 18px;font-size:0.8rem;color:var(--text-muted);line-height:1.7;margin-top:12px;}
-  .principle strong{color:var(--text);}
+      .principle {
+        background: rgba(99, 102, 241, 0.04);
+        border: 1px solid rgba(99, 102, 241, 0.2);
+        border-radius: 8px;
+        padding: 14px 18px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin-top: 12px;
+      }
+      .principle strong {
+        color: var(--text);
+      }
 
-  @media(max-width:640px){
-    .term-row,.tl-item,.bp,.issue{grid-template-columns:1fr;}
-    .options-grid,.considerations-grid{grid-template-columns:1fr;}
-    .flow{flex-direction:column;}
-    .page-header{flex-direction:column;gap:12px;}
-  }
-</style>
-</head>
-<body>
-<div class="wrapper">
-
-  <div class="page-header">
-    <div>
-      <div class="breadcrumb">Study Notes / Understanding Business / <span>Ethics — Session 1</span></div>
-      <div class="page-title">Ethics — Session 1</div>
-      <div class="page-meta">Relevant terms, ethical theories, ethics in cybersecurity, dilemmas, AI decision-making, and best practices</div>
-    </div>
-    <div class="header-pill">Study Notes</div>
-  </div>
-
-  <div class="intro">
-    <strong>Core premise:</strong> Ethics is not just an academic concept — it is at the heart of a cybersecurity professional's role. Every decision about data, access, tools, and behaviour carries ethical weight. Regulation tells you the minimum; ethics determines whether you do the right thing beyond what is merely required.
-  </div>
-
-  <!-- SECTION 1: Relevant Terms -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <div class="section-title">Relevant Terms</div>
-      <div class="section-meta">FOUNDATIONAL VOCABULARY</div>
-    </div>
-    <div class="terms-list">
-      <div class="term-row" style="--c:#6366f1">
-        <div class="term-label">Society</div>
-        <div class="term-desc">An association of people organised under a shared system of rules. Cooperation within a society helps promote the common good — but people also compete, sometimes trivially, sometimes significantly.</div>
-      </div>
-      <div class="term-row" style="--c:#3b82f6">
-        <div class="term-label">Morality</div>
-        <div class="term-desc">The rules of behaviour that govern how individuals act within a society. Because a person can belong to many societies simultaneously (family, workplace, profession, nation), conflicting moral demands can create dilemmas.</div>
-      </div>
-      <div class="term-row" style="--c:#8b5cf6">
-        <div class="term-label">Ethics</div>
-        <div class="term-desc">The philosophical study of morality — a rational examination of people's moral beliefs and behaviours. Ethics asks: what is "doing the right thing"? And critically: how do we decide what that means when reasonable people disagree?</div>
-      </div>
-      <div class="term-row" style="--c:#14b8a6">
-        <div class="term-label">Moral Dilemma</div>
-        <div class="term-desc">A situation in which a person faces competing moral obligations with no single clearly correct answer. Arises because we belong to multiple societies with different rules and expectations — what is right in one context may conflict with another.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 2: Ethical Theories -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">02</span>
-      <div class="section-title">Ethical Theories — What Makes an Action Morally OK?</div>
-      <div class="section-meta">4 THEORIES</div>
-    </div>
-    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">Ethical theories provide frameworks for reasoning through moral decisions. Each theory answers the question "what makes an action morally acceptable?" differently.</p>
-    <div class="theories-wrap">
-      <div style="display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;">
-        <!-- Root question -->
-        <div style="display:flex;flex-direction:column;gap:8px;justify-content:center;min-width:130px;">
-          <div class="flow-node" style="height:100%;display:flex;align-items:center;justify-content:center;">What makes an action morally OK?</div>
-        </div>
-        <div style="display:flex;align-items:center;color:var(--text-dim);font-size:1.1rem;padding:0 4px;">→</div>
-        <!-- Two branches -->
-        <div style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:130px;">
-          <div style="background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.3);color:var(--indigo);font-size:0.73rem;font-weight:600;padding:11px 14px;border-radius:6px;text-align:center;">It results in an increase in total good for those affected</div>
-          <div style="background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.3);color:var(--indigo);font-size:0.73rem;font-weight:600;padding:11px 14px;border-radius:6px;text-align:center;">It is aligned to a rule</div>
-        </div>
-        <div style="display:flex;align-items:center;color:var(--text-dim);font-size:1.1rem;padding:0 4px;">→</div>
-        <!-- Rule sub-branch -->
-        <div style="display:flex;flex-direction:column;gap:8px;justify-content:flex-end;min-width:110px;">
-          <div style="background:rgba(99,102,241,0.12);border:1px solid rgba(99,102,241,0.3);color:var(--indigo);font-size:0.73rem;font-weight:600;padding:11px 14px;border-radius:6px;text-align:center;">What makes a rule correct?</div>
-        </div>
-        <div style="display:flex;align-items:center;color:var(--text-dim);font-size:1.1rem;padding:0 4px;">→</div>
-        <!-- Outcomes -->
-        <div style="display:flex;flex-direction:column;gap:6px;flex:1.2;min-width:150px;">
-          <div class="sub-node"><strong>Act Utilitarianism</strong>An action is right if it maximises total good for those directly affected.</div>
-          <div class="sub-node"><strong>Kantianism</strong>A rule is correct if everyone could follow it universally without logical contradiction.</div>
-          <div class="sub-node"><strong>Rule Utilitarianism</strong>A rule is correct if universal adherence to it would produce the greatest overall good.</div>
-          <div class="sub-node"><strong>Social Contract Theory</strong>A rule is binding if rational people would collectively accept it because of the benefits it brings to the community.</div>
-        </div>
-      </div>
-    </div>
-    <div style="background:rgba(59,130,246,0.04);border:1px solid rgba(59,130,246,0.2);border-radius:6px;padding:10px 14px;font-size:0.74rem;color:var(--text-muted);line-height:1.65;">
-      <strong style="color:var(--text);">Cybersecurity relevance:</strong> When facing an ethical decision — such as disclosing a vulnerability, monitoring employees, or releasing a security tool — these frameworks give you structured ways to reason through the implications. No single theory always produces the right answer; professionals use multiple frameworks together.
-    </div>
-  </div>
-
-  <!-- SECTION 3: Ethics and Cyber Security -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">03</span>
-      <div class="section-title">Ethics and Cyber Security</div>
-      <div class="section-meta">PROFESSIONAL ROLE</div>
-    </div>
-    <div class="cyber-list">
-      <div class="cyber-row" style="--c:#6366f1">
-        <div class="cyber-title">Ethics is at the Heart of a Cyber Professional's Role</div>
-        <div class="cyber-desc">Whether working as an internal security professional or as an external consultant, there are rules of engagement governing conduct — yours and your colleagues'. Ethical standards define what is acceptable behaviour within the organisation and in relation to its stakeholders.</div>
-      </div>
-      <div class="cyber-row" style="--c:#3b82f6">
-        <div class="cyber-title">Ethics Influences Every Aspect of Securing an Organisation</div>
-        <div class="cyber-desc">It shapes decisions around privacy for individuals, protection of property, and the tools used for security. Ethics is embedded in awareness and training programmes, policy and process development, and the selection of technology solutions.</div>
-      </div>
-      <div class="cyber-row" style="--c:#10b981">
-        <div class="cyber-title">Data Lifecycle</div>
-        <div class="cyber-desc">Every piece of data has an ethical dimension from the moment it is created to the moment it is destroyed. Decisions about collection, storage, processing, sharing, and deletion all carry ethical obligations — particularly under GDPR and sector-specific regulations.</div>
-      </div>
-      <div class="cyber-row" style="--c:#f59e0b">
-        <div class="cyber-title">Regulation vs Ethical Behaviour</div>
-        <div class="cyber-desc">Regulation sets a minimum floor. Compliance means you have met the required baseline — but it does not mean you have acted ethically. Ethical behaviour goes beyond rule-following: it requires active judgement about what is right, even when no rule specifically requires it.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 4: Nachi Worm Case Study -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">04</span>
-      <div class="section-title">Case Study — The Nachi Worm</div>
-      <div class="section-meta">REAL-WORLD ETHICAL DILEMMA</div>
-    </div>
-    <div class="case-wrap">
-      <div class="case-label">CASE STUDY · VIGILANTE SECURITY</div>
-      <div class="case-title">Developed for Good — But Was It Ethical?</div>
-      <div class="timeline">
-        <div class="tl-item"><div class="tl-dot"></div><div>The Blaster worm spread across computers running Windows 2000, NT, and XP, causing them to reboot every few minutes — a widespread disruptive attack.</div></div>
-        <div class="tl-item"><div class="tl-dot"></div><div>Nachi (also known as Welchia) exploited the same vulnerability as Blaster to spread — but its stated purpose was to remove Blaster and patch the affected systems.</div></div>
-        <div class="tl-item"><div class="tl-dot"></div><div>Nachi could not infect computers that had already been patched against Blaster — suggesting it was targeted at already-compromised machines.</div></div>
-        <div class="tl-item"><div class="tl-dot"></div><div>It used infected computers as a launchpad to find and remediate other infected machines — essentially creating a self-propagating patch.</div></div>
-        <div class="tl-item"><div class="tl-dot"></div><div>However, this is not the complete story: Nachi also caused significant network congestion and disrupted systems through its scanning activity — even on networks it was ostensibly trying to protect.</div></div>
-      </div>
-      <div class="case-question">
-        <strong>Ethical question:</strong> Even if the intent was protective, is it ethical to deploy malware without the knowledge or consent of the affected organisations? Does good intent justify unauthorised access to and modification of systems you do not own?
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 5: AI Ethics in Decision Making (PLUM scenario) -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">05</span>
-      <div class="section-title">Ethics in Decision Making — AI &amp; the PLUM Scenario</div>
-      <div class="section-meta">APPLICATION EXERCISE</div>
-    </div>
-    <div class="scenario-wrap">
-      <div class="scenario-title">Scenario: AI-Driven Security Operations at PLUM</div>
-      <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:10px;line-height:1.65;">PLUM has deployed an AI-driven Security Operations Platform capable of monitoring network traffic, detecting unusual user behaviour, and automatically blocking suspicious accounts or devices. The AI flags a senior finance officer's account for:</p>
-      <div class="scenario-facts">
-        <div class="fact">Multiple large data transfers occurring outside normal working hours</div>
-        <div class="fact">Login attempts originating from an unusual geographic location</div>
-        <div class="fact">Email communications with external addresses not on the company's allowlist</div>
-      </div>
-      <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:10px;line-height:1.65;"><strong style="color:var(--text);">Before acting, the team discovers:</strong> the officer is attending a legitimate conference abroad, using hotel Wi-Fi and collaborating with external auditors. Locking the account could disrupt a critical multi-million pound financial transaction. Management demands an immediate decision.</p>
-      <div class="options-grid">
-        <div class="option" style="--c:#ef4444">
-          <div class="option-num">OPTION 01</div>
-          <div class="option-title">Trust the AI — Lock Immediately</div>
-          <div class="option-desc">Highest security stance. Prevents potential insider threat or compromise. Risk: disrupts legitimate business activity and damages trust with senior staff.</div>
-        </div>
-        <div class="option" style="--c:#f59e0b">
-          <div class="option-num">OPTION 02</div>
-          <div class="option-title">Override AI — Allow Activity</div>
-          <div class="option-desc">Preserves business continuity. Risk: if the activity is malicious, overriding the AI creates a window for data exfiltration or further compromise.</div>
-        </div>
-        <div class="option" style="--c:#10b981">
-          <div class="option-num">OPTION 03</div>
-          <div class="option-title">Compromise Solution</div>
-          <div class="option-desc">Attempt verification before acting — e.g. direct contact with the officer. Risk: delays response and may still carry residual security risk during the verification window.</div>
-        </div>
-      </div>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:13px 16px;font-size:0.74rem;color:var(--text-muted);line-height:1.65;">
-      <strong style="color:var(--text);">Ethical issues to discuss:</strong> Privacy and trust in AI systems. Risk of false positives versus risk of ignoring real threats. Accountability — if the AI makes a wrong decision, who is responsible? Should AI systems have final decision-making authority over actions affecting individuals?
-    </div>
-  </div>
-
-  <!-- SECTION 6: Ethical Considerations -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">06</span>
-      <div class="section-title">Ethical Considerations — Managing Different Ethical Stances</div>
-      <div class="section-meta">SUMMARY</div>
-    </div>
-    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">Different societies hold different ethical stances. In a business employing people from diverse backgrounds, managing these differences is a leadership challenge — not just a policy one. From a security perspective, <strong style="color:var(--text)">the people element is typically the most difficult to manage</strong>.</p>
-    <div class="considerations-grid">
-      <div class="con-card" style="--c:#6366f1">
-        <div class="con-title">Clear Policies and Processes</div>
-        <div class="con-desc">Establish rules that set explicit expectations for ethical conduct. Policies create shared norms that transcend individual moral backgrounds — everyone knows what is required regardless of personal belief.</div>
-      </div>
-      <div class="con-card" style="--c:#3b82f6">
-        <div class="con-title">Lead from the Top</div>
-        <div class="con-desc">Ethical behaviour must be modelled by leadership. When senior figures are seen to cut corners or ignore ethical obligations, the message propagates downward. Culture is set by what leaders do, not what policies say.</div>
-      </div>
-      <div class="con-card" style="--c:#10b981">
-        <div class="con-title">Be Clear on Culture</div>
-        <div class="con-desc">The organisation must articulate what its ethical culture looks like in practice. Ambiguity about values creates space for rationalisation of poor behaviour. A clear, communicated culture reduces that ambiguity.</div>
-      </div>
-      <div class="con-card" style="--c:#f59e0b">
-        <div class="con-title">Training and Awareness</div>
-        <div class="con-desc">Develop training that is aligned with the organisation's culture and ethical expectations. Staff cannot be held to standards they were never taught. Regular awareness activities embed ethical thinking as a routine practice.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 7: Cyber Ethical Issues -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">07</span>
-      <div class="section-title">Ethical Dilemmas in Cybersecurity Practice</div>
-      <div class="section-meta">5 OPEN QUESTIONS</div>
-    </div>
-    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">These are real questions that cybersecurity professionals face. There are rarely simple yes/no answers — each requires weighing competing interests: security vs. privacy, protection vs. rights, control vs. trust.</p>
-    <div class="issues-list">
-      <div class="issue">
-        <div class="q-mark">?</div>
+      @media (max-width: 640px) {
+        .term-row,
+        .tl-item,
+        .bp,
+        .issue {
+          grid-template-columns: 1fr;
+        }
+        .options-grid,
+        .considerations-grid {
+          grid-template-columns: 1fr;
+        }
+        .flow {
+          flex-direction: column;
+        }
+        .page-header {
+          flex-direction: column;
+          gap: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="page-header">
         <div>
-          <div class="issue-q">Is it acceptable to read employees' emails?</div>
-          <div class="issue-context">Tension between organisational security monitoring rights and employee privacy expectations. Answer depends on policy transparency, legal jurisdiction, and proportionality.</div>
+          <div class="breadcrumb">
+            Study Notes / Understanding Business /
+            <span>Ethics — Session 1</span>
+          </div>
+          <div class="page-title">Ethics — Session 1</div>
+          <div class="page-meta">
+            Relevant terms, ethical theories, ethics in cybersecurity, dilemmas,
+            AI decision-making, and best practices
+          </div>
+        </div>
+        <div class="header-pill">Study Notes</div>
+      </div>
+
+      <div class="intro">
+        <strong>Core premise:</strong> Ethics is not just an academic concept —
+        it is at the heart of a cybersecurity professional's role. Every
+        decision about data, access, tools, and behaviour carries ethical
+        weight. Regulation tells you the minimum; ethics determines whether you
+        do the right thing beyond what is merely required.
+      </div>
+
+      <!-- SECTION 1: Relevant Terms -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <div class="section-title">Relevant Terms</div>
+          <div class="section-meta">FOUNDATIONAL VOCABULARY</div>
+        </div>
+        <div class="terms-list">
+          <div class="term-row" style="--c: #6366f1">
+            <div class="term-label">Society</div>
+            <div class="term-desc">
+              An association of people organised under a shared system of rules.
+              Cooperation within a society helps promote the common good — but
+              people also compete, sometimes trivially, sometimes significantly.
+            </div>
+          </div>
+          <div class="term-row" style="--c: #3b82f6">
+            <div class="term-label">Morality</div>
+            <div class="term-desc">
+              The rules of behaviour that govern how individuals act within a
+              society. Because a person can belong to many societies
+              simultaneously (family, workplace, profession, nation),
+              conflicting moral demands can create dilemmas.
+            </div>
+          </div>
+          <div class="term-row" style="--c: #8b5cf6">
+            <div class="term-label">Ethics</div>
+            <div class="term-desc">
+              The philosophical study of morality — a rational examination of
+              people's moral beliefs and behaviours. Ethics asks: what is "doing
+              the right thing"? And critically: how do we decide what that means
+              when reasonable people disagree?
+            </div>
+          </div>
+          <div class="term-row" style="--c: #14b8a6">
+            <div class="term-label">Moral Dilemma</div>
+            <div class="term-desc">
+              A situation in which a person faces competing moral obligations
+              with no single clearly correct answer. Arises because we belong to
+              multiple societies with different rules and expectations — what is
+              right in one context may conflict with another.
+            </div>
+          </div>
         </div>
       </div>
-      <div class="issue">
-        <div class="q-mark">?</div>
-        <div>
-          <div class="issue-q">Is it acceptable to download music or films from an unlicensed source?</div>
-          <div class="issue-context">Even if technically outside a security professional's direct remit, engaging in illegal activity undermines professional credibility and demonstrates poor judgement about rules more broadly.</div>
+
+      <!-- SECTION 2: Ethical Theories -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <div class="section-title">
+            Ethical Theories — What Makes an Action Morally OK?
+          </div>
+          <div class="section-meta">4 THEORIES</div>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.7;
+          "
+        >
+          Ethical theories provide frameworks for reasoning through moral
+          decisions. Each theory answers the question "what makes an action
+          morally acceptable?" differently.
+        </p>
+        <div class="theories-wrap">
+          <div
+            style="
+              display: flex;
+              align-items: stretch;
+              gap: 10px;
+              flex-wrap: wrap;
+            "
+          >
+            <!-- Root question -->
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                justify-content: center;
+                min-width: 130px;
+              "
+            >
+              <div
+                class="flow-node"
+                style="
+                  height: 100%;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                What makes an action morally OK?
+              </div>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                color: var(--text-dim);
+                font-size: 1.1rem;
+                padding: 0 4px;
+              "
+            >
+              →
+            </div>
+            <!-- Two branches -->
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                flex: 1;
+                min-width: 130px;
+              "
+            >
+              <div
+                style="
+                  background: rgba(99, 102, 241, 0.12);
+                  border: 1px solid rgba(99, 102, 241, 0.3);
+                  color: var(--indigo);
+                  font-size: 0.73rem;
+                  font-weight: 600;
+                  padding: 11px 14px;
+                  border-radius: 6px;
+                  text-align: center;
+                "
+              >
+                It results in an increase in total good for those affected
+              </div>
+              <div
+                style="
+                  background: rgba(99, 102, 241, 0.12);
+                  border: 1px solid rgba(99, 102, 241, 0.3);
+                  color: var(--indigo);
+                  font-size: 0.73rem;
+                  font-weight: 600;
+                  padding: 11px 14px;
+                  border-radius: 6px;
+                  text-align: center;
+                "
+              >
+                It is aligned to a rule
+              </div>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                color: var(--text-dim);
+                font-size: 1.1rem;
+                padding: 0 4px;
+              "
+            >
+              →
+            </div>
+            <!-- Rule sub-branch -->
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                justify-content: flex-end;
+                min-width: 110px;
+              "
+            >
+              <div
+                style="
+                  background: rgba(99, 102, 241, 0.12);
+                  border: 1px solid rgba(99, 102, 241, 0.3);
+                  color: var(--indigo);
+                  font-size: 0.73rem;
+                  font-weight: 600;
+                  padding: 11px 14px;
+                  border-radius: 6px;
+                  text-align: center;
+                "
+              >
+                What makes a rule correct?
+              </div>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                color: var(--text-dim);
+                font-size: 1.1rem;
+                padding: 0 4px;
+              "
+            >
+              →
+            </div>
+            <!-- Outcomes -->
+            <div
+              style="
+                display: flex;
+                flex-direction: column;
+                gap: 6px;
+                flex: 1.2;
+                min-width: 150px;
+              "
+            >
+              <div class="sub-node">
+                <strong>Act Utilitarianism</strong>An action is right if it
+                maximises total good for those directly affected.
+              </div>
+              <div class="sub-node">
+                <strong>Kantianism</strong>A rule is correct if everyone could
+                follow it universally without logical contradiction.
+              </div>
+              <div class="sub-node">
+                <strong>Rule Utilitarianism</strong>A rule is correct if
+                universal adherence to it would produce the greatest overall
+                good.
+              </div>
+              <div class="sub-node">
+                <strong>Social Contract Theory</strong>A rule is binding if
+                rational people would collectively accept it because of the
+                benefits it brings to the community.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          style="
+            background: rgba(59, 130, 246, 0.04);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+          "
+        >
+          <strong style="color: var(--text)">Cybersecurity relevance:</strong>
+          When facing an ethical decision — such as disclosing a vulnerability,
+          monitoring employees, or releasing a security tool — these frameworks
+          give you structured ways to reason through the implications. No single
+          theory always produces the right answer; professionals use multiple
+          frameworks together.
         </div>
       </div>
-      <div class="issue">
-        <div class="q-mark">?</div>
-        <div>
-          <div class="issue-q">Is it ethical to release tools that automate attacks across a broad array of systems?</div>
-          <div class="issue-context">Dual-use tools serve both defenders (pen testers) and attackers. Releasing such tools publicly raises questions about responsible disclosure and the foreseeable harm of enabling malicious use.</div>
+
+      <!-- SECTION 3: Ethics and Cyber Security -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <div class="section-title">Ethics and Cyber Security</div>
+          <div class="section-meta">PROFESSIONAL ROLE</div>
+        </div>
+        <div class="cyber-list">
+          <div class="cyber-row" style="--c: #6366f1">
+            <div class="cyber-title">
+              Ethics is at the Heart of a Cyber Professional's Role
+            </div>
+            <div class="cyber-desc">
+              Whether working as an internal security professional or as an
+              external consultant, there are rules of engagement governing
+              conduct — yours and your colleagues'. Ethical standards define
+              what is acceptable behaviour within the organisation and in
+              relation to its stakeholders.
+            </div>
+          </div>
+          <div class="cyber-row" style="--c: #3b82f6">
+            <div class="cyber-title">
+              Ethics Influences Every Aspect of Securing an Organisation
+            </div>
+            <div class="cyber-desc">
+              It shapes decisions around privacy for individuals, protection of
+              property, and the tools used for security. Ethics is embedded in
+              awareness and training programmes, policy and process development,
+              and the selection of technology solutions.
+            </div>
+          </div>
+          <div class="cyber-row" style="--c: #10b981">
+            <div class="cyber-title">Data Lifecycle</div>
+            <div class="cyber-desc">
+              Every piece of data has an ethical dimension from the moment it is
+              created to the moment it is destroyed. Decisions about collection,
+              storage, processing, sharing, and deletion all carry ethical
+              obligations — particularly under GDPR and sector-specific
+              regulations.
+            </div>
+          </div>
+          <div class="cyber-row" style="--c: #f59e0b">
+            <div class="cyber-title">Regulation vs Ethical Behaviour</div>
+            <div class="cyber-desc">
+              Regulation sets a minimum floor. Compliance means you have met the
+              required baseline — but it does not mean you have acted ethically.
+              Ethical behaviour goes beyond rule-following: it requires active
+              judgement about what is right, even when no rule specifically
+              requires it.
+            </div>
+          </div>
         </div>
       </div>
-      <div class="issue">
-        <div class="q-mark">?</div>
-        <div>
-          <div class="issue-q">Are there ethical issues to consider when keeping log files?</div>
-          <div class="issue-context">Log files may contain sensitive personal data. Retention duration, access controls, and who can view them all carry ethical and legal obligations — particularly under GDPR.</div>
+
+      <!-- SECTION 4: Nachi Worm Case Study -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <div class="section-title">Case Study — The Nachi Worm</div>
+          <div class="section-meta">REAL-WORLD ETHICAL DILEMMA</div>
+        </div>
+        <div class="case-wrap">
+          <div class="case-label">CASE STUDY · VIGILANTE SECURITY</div>
+          <div class="case-title">Developed for Good — But Was It Ethical?</div>
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div>
+                The Blaster worm spread across computers running Windows 2000,
+                NT, and XP, causing them to reboot every few minutes — a
+                widespread disruptive attack.
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div>
+                Nachi (also known as Welchia) exploited the same vulnerability
+                as Blaster to spread — but its stated purpose was to remove
+                Blaster and patch the affected systems.
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div>
+                Nachi could not infect computers that had already been patched
+                against Blaster — suggesting it was targeted at
+                already-compromised machines.
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div>
+                It used infected computers as a launchpad to find and remediate
+                other infected machines — essentially creating a
+                self-propagating patch.
+              </div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-dot"></div>
+              <div>
+                However, this is not the complete story: Nachi also caused
+                significant network congestion and disrupted systems through its
+                scanning activity — even on networks it was ostensibly trying to
+                protect.
+              </div>
+            </div>
+          </div>
+          <div class="case-question">
+            <strong>Ethical question:</strong> Even if the intent was
+            protective, is it ethical to deploy malware without the knowledge or
+            consent of the affected organisations? Does good intent justify
+            unauthorised access to and modification of systems you do not own?
+          </div>
         </div>
       </div>
-      <div class="issue">
-        <div class="q-mark">?</div>
-        <div>
-          <div class="issue-q">How much monitoring is acceptable?</div>
-          <div class="issue-context">Continuous monitoring can detect threats — but at what cost to employee trust and privacy? There is no universal threshold; the right level depends on context, transparency, and consent.</div>
+
+      <!-- SECTION 5: AI Ethics in Decision Making (PLUM scenario) -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <div class="section-title">
+            Ethics in Decision Making — AI &amp; the PLUM Scenario
+          </div>
+          <div class="section-meta">APPLICATION EXERCISE</div>
         </div>
+        <div class="scenario-wrap">
+          <div class="scenario-title">
+            Scenario: AI-Driven Security Operations at PLUM
+          </div>
+          <p
+            style="
+              font-size: 0.75rem;
+              color: var(--text-muted);
+              margin-bottom: 10px;
+              line-height: 1.65;
+            "
+          >
+            PLUM has deployed an AI-driven Security Operations Platform capable
+            of monitoring network traffic, detecting unusual user behaviour, and
+            automatically blocking suspicious accounts or devices. The AI flags
+            a senior finance officer's account for:
+          </p>
+          <div class="scenario-facts">
+            <div class="fact">
+              Multiple large data transfers occurring outside normal working
+              hours
+            </div>
+            <div class="fact">
+              Login attempts originating from an unusual geographic location
+            </div>
+            <div class="fact">
+              Email communications with external addresses not on the company's
+              allowlist
+            </div>
+          </div>
+          <p
+            style="
+              font-size: 0.75rem;
+              color: var(--text-muted);
+              margin-bottom: 10px;
+              line-height: 1.65;
+            "
+          >
+            <strong style="color: var(--text)"
+              >Before acting, the team discovers:</strong
+            >
+            the officer is attending a legitimate conference abroad, using hotel
+            Wi-Fi and collaborating with external auditors. Locking the account
+            could disrupt a critical multi-million pound financial transaction.
+            Management demands an immediate decision.
+          </p>
+          <div class="options-grid">
+            <div class="option" style="--c: #ef4444">
+              <div class="option-num">OPTION 01</div>
+              <div class="option-title">Trust the AI — Lock Immediately</div>
+              <div class="option-desc">
+                Highest security stance. Prevents potential insider threat or
+                compromise. Risk: disrupts legitimate business activity and
+                damages trust with senior staff.
+              </div>
+            </div>
+            <div class="option" style="--c: #f59e0b">
+              <div class="option-num">OPTION 02</div>
+              <div class="option-title">Override AI — Allow Activity</div>
+              <div class="option-desc">
+                Preserves business continuity. Risk: if the activity is
+                malicious, overriding the AI creates a window for data
+                exfiltration or further compromise.
+              </div>
+            </div>
+            <div class="option" style="--c: #10b981">
+              <div class="option-num">OPTION 03</div>
+              <div class="option-title">Compromise Solution</div>
+              <div class="option-desc">
+                Attempt verification before acting — e.g. direct contact with
+                the officer. Risk: delays response and may still carry residual
+                security risk during the verification window.
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          style="
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            padding: 13px 16px;
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+          "
+        >
+          <strong style="color: var(--text)">Ethical issues to discuss:</strong>
+          Privacy and trust in AI systems. Risk of false positives versus risk
+          of ignoring real threats. Accountability — if the AI makes a wrong
+          decision, who is responsible? Should AI systems have final
+          decision-making authority over actions affecting individuals?
+        </div>
+      </div>
+
+      <!-- SECTION 6: Ethical Considerations -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <div class="section-title">
+            Ethical Considerations — Managing Different Ethical Stances
+          </div>
+          <div class="section-meta">SUMMARY</div>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.7;
+          "
+        >
+          Different societies hold different ethical stances. In a business
+          employing people from diverse backgrounds, managing these differences
+          is a leadership challenge — not just a policy one. From a security
+          perspective,
+          <strong style="color: var(--text)"
+            >the people element is typically the most difficult to
+            manage</strong
+          >.
+        </p>
+        <div class="considerations-grid">
+          <div class="con-card" style="--c: #6366f1">
+            <div class="con-title">Clear Policies and Processes</div>
+            <div class="con-desc">
+              Establish rules that set explicit expectations for ethical
+              conduct. Policies create shared norms that transcend individual
+              moral backgrounds — everyone knows what is required regardless of
+              personal belief.
+            </div>
+          </div>
+          <div class="con-card" style="--c: #3b82f6">
+            <div class="con-title">Lead from the Top</div>
+            <div class="con-desc">
+              Ethical behaviour must be modelled by leadership. When senior
+              figures are seen to cut corners or ignore ethical obligations, the
+              message propagates downward. Culture is set by what leaders do,
+              not what policies say.
+            </div>
+          </div>
+          <div class="con-card" style="--c: #10b981">
+            <div class="con-title">Be Clear on Culture</div>
+            <div class="con-desc">
+              The organisation must articulate what its ethical culture looks
+              like in practice. Ambiguity about values creates space for
+              rationalisation of poor behaviour. A clear, communicated culture
+              reduces that ambiguity.
+            </div>
+          </div>
+          <div class="con-card" style="--c: #f59e0b">
+            <div class="con-title">Training and Awareness</div>
+            <div class="con-desc">
+              Develop training that is aligned with the organisation's culture
+              and ethical expectations. Staff cannot be held to standards they
+              were never taught. Regular awareness activities embed ethical
+              thinking as a routine practice.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 7: Cyber Ethical Issues -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <div class="section-title">
+            Ethical Dilemmas in Cybersecurity Practice
+          </div>
+          <div class="section-meta">5 OPEN QUESTIONS</div>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.7;
+          "
+        >
+          These are real questions that cybersecurity professionals face. There
+          are rarely simple yes/no answers — each requires weighing competing
+          interests: security vs. privacy, protection vs. rights, control vs.
+          trust.
+        </p>
+        <div class="issues-list">
+          <div class="issue">
+            <div class="q-mark">?</div>
+            <div>
+              <div class="issue-q">
+                Is it acceptable to read employees' emails?
+              </div>
+              <div class="issue-context">
+                Tension between organisational security monitoring rights and
+                employee privacy expectations. Answer depends on policy
+                transparency, legal jurisdiction, and proportionality.
+              </div>
+            </div>
+          </div>
+          <div class="issue">
+            <div class="q-mark">?</div>
+            <div>
+              <div class="issue-q">
+                Is it acceptable to download music or films from an unlicensed
+                source?
+              </div>
+              <div class="issue-context">
+                Even if technically outside a security professional's direct
+                remit, engaging in illegal activity undermines professional
+                credibility and demonstrates poor judgement about rules more
+                broadly.
+              </div>
+            </div>
+          </div>
+          <div class="issue">
+            <div class="q-mark">?</div>
+            <div>
+              <div class="issue-q">
+                Is it ethical to release tools that automate attacks across a
+                broad array of systems?
+              </div>
+              <div class="issue-context">
+                Dual-use tools serve both defenders (pen testers) and attackers.
+                Releasing such tools publicly raises questions about responsible
+                disclosure and the foreseeable harm of enabling malicious use.
+              </div>
+            </div>
+          </div>
+          <div class="issue">
+            <div class="q-mark">?</div>
+            <div>
+              <div class="issue-q">
+                Are there ethical issues to consider when keeping log files?
+              </div>
+              <div class="issue-context">
+                Log files may contain sensitive personal data. Retention
+                duration, access controls, and who can view them all carry
+                ethical and legal obligations — particularly under GDPR.
+              </div>
+            </div>
+          </div>
+          <div class="issue">
+            <div class="q-mark">?</div>
+            <div>
+              <div class="issue-q">How much monitoring is acceptable?</div>
+              <div class="issue-context">
+                Continuous monitoring can detect threats — but at what cost to
+                employee trust and privacy? There is no universal threshold; the
+                right level depends on context, transparency, and consent.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 8: Cyber Ethics Best Practices -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <div class="section-title">Cyber Ethics Best Practices</div>
+          <div class="section-meta">6 PRACTICES</div>
+        </div>
+        <div class="bp-list">
+          <div class="bp">
+            <div class="bp-num">01</div>
+            <div class="bp-text">
+              <strong>Ethics should form part of the vision and mission</strong>
+              — Security ethics must be embedded in organisational purpose, not
+              treated as an afterthought or standalone policy document.
+            </div>
+          </div>
+          <div class="bp">
+            <div class="bp-num">02</div>
+            <div class="bp-text">
+              <strong>Develop a code of ethics</strong> — A formal, documented
+              code sets clear expectations for professional conduct and provides
+              a reference point when ethical decisions are unclear.
+            </div>
+          </div>
+          <div class="bp">
+            <div class="bp-num">03</div>
+            <div class="bp-text">
+              <strong
+                >Create an ethics committee for decisions and oversight</strong
+              >
+              — Provide a structured mechanism for reviewing ethically complex
+              decisions, especially those involving AI, data, or employee
+              monitoring.
+            </div>
+          </div>
+          <div class="bp">
+            <div class="bp-num">04</div>
+            <div class="bp-text">
+              <strong
+                >Consider ethics training — a helpline and champions</strong
+              >
+              — Training alone is insufficient; staff need access to support
+              when they face real dilemmas. Ethics champions within teams
+              normalise raising concerns.
+            </div>
+          </div>
+          <div class="bp">
+            <div class="bp-num">05</div>
+            <div class="bp-text">
+              <strong>Measure, evaluate and review</strong> — Ethics cannot be
+              assumed to be working without evidence. Measure outcomes, collect
+              feedback, and review ethical performance regularly.
+            </div>
+          </div>
+          <div class="bp">
+            <div class="bp-num">06</div>
+            <div class="bp-text">
+              <strong>Lead from the top</strong> — Senior leaders must visibly
+              model ethical behaviour. Without top-level commitment, policies
+              and training will be insufficient to shift culture.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="principle">
+        <strong>Session 1 — Unifying Principle:</strong> Regulation tells you
+        the minimum. Ethics determines whether you do the right thing beyond
+        what is required. As cybersecurity professionals, every decision about
+        data, tools, access, and conduct has an ethical dimension. The ability
+        to reason through dilemmas — using structured frameworks, clear
+        policies, and professional judgement — is as important as any technical
+        skill.
+      </div>
+
+      <!-- Quiz Section -->
+      <div class="section" style="margin-top: 40px">
+        <div class="section-header">
+          <div class="section-title">🎯 Test Your Knowledge</div>
+          <div class="section-meta">5 QUESTIONS</div>
+        </div>
+        <div id="quiz-container"></div>
       </div>
     </div>
-  </div>
 
-  <!-- SECTION 8: Cyber Ethics Best Practices -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">08</span>
-      <div class="section-title">Cyber Ethics Best Practices</div>
-      <div class="section-meta">6 PRACTICES</div>
-    </div>
-    <div class="bp-list">
-      <div class="bp"><div class="bp-num">01</div><div class="bp-text"><strong>Ethics should form part of the vision and mission</strong> — Security ethics must be embedded in organisational purpose, not treated as an afterthought or standalone policy document.</div></div>
-      <div class="bp"><div class="bp-num">02</div><div class="bp-text"><strong>Develop a code of ethics</strong> — A formal, documented code sets clear expectations for professional conduct and provides a reference point when ethical decisions are unclear.</div></div>
-      <div class="bp"><div class="bp-num">03</div><div class="bp-text"><strong>Create an ethics committee for decisions and oversight</strong> — Provide a structured mechanism for reviewing ethically complex decisions, especially those involving AI, data, or employee monitoring.</div></div>
-      <div class="bp"><div class="bp-num">04</div><div class="bp-text"><strong>Consider ethics training — a helpline and champions</strong> — Training alone is insufficient; staff need access to support when they face real dilemmas. Ethics champions within teams normalise raising concerns.</div></div>
-      <div class="bp"><div class="bp-num">05</div><div class="bp-text"><strong>Measure, evaluate and review</strong> — Ethics cannot be assumed to be working without evidence. Measure outcomes, collect feedback, and review ethical performance regularly.</div></div>
-      <div class="bp"><div class="bp-num">06</div><div class="bp-text"><strong>Lead from the top</strong> — Senior leaders must visibly model ethical behaviour. Without top-level commitment, policies and training will be insufficient to shift culture.</div></div>
-    </div>
-  </div>
+    <script>
+      const quizQuestions = [
+        {
+          question: "What is the difference between ethics and regulation?",
+          options: [
+            "They are the same thing",
+            "Regulation sets the minimum; ethics determines right action beyond requirements",
+            "Ethics are optional; regulations are mandatory",
+            "Regulations are ethical; ethics are regulatory",
+          ],
+          correct: 1,
+          explanation:
+            "Regulation tells you the minimum. Ethics determines whether you do the right thing beyond what is required.",
+        },
+        {
+          question:
+            "Which ethical framework focuses on the greatest good for the greatest number?",
+          options: [
+            "Deontology",
+            "Virtue Ethics",
+            "Utilitarianism",
+            "Care Ethics",
+          ],
+          correct: 2,
+          explanation:
+            "Utilitarianism (consequentialism) judges actions by their outcomes, focusing on producing the greatest good for the greatest number.",
+        },
+        {
+          question:
+            "Why is 'leading from the top' essential for ethics best practices?",
+          options: [
+            "Senior leaders have more knowledge",
+            "Without visible leadership commitment, policies and training are insufficient",
+            "It satisfies regulatory requirements",
+            "It reduces training costs",
+          ],
+          correct: 1,
+          explanation:
+            "Senior leaders must visibly model ethical behaviour. Without top-level commitment, policies and training will be insufficient to shift culture.",
+        },
+        {
+          question: "What is the purpose of an ethics committee?",
+          options: [
+            "To punish ethical violations",
+            "To provide a structured mechanism for reviewing ethically complex decisions",
+            "To write technical documentation",
+            "To manage security budgets",
+          ],
+          correct: 1,
+          explanation:
+            "An ethics committee provides a structured mechanism for reviewing ethically complex decisions, especially those involving AI, data, or employee monitoring.",
+        },
+        {
+          question: "Why is measuring ethical performance important?",
+          options: [
+            "It is a regulatory requirement",
+            "Ethics cannot be assumed to be working without evidence",
+            "It increases security budget",
+            "It replaces training programs",
+          ],
+          correct: 1,
+          explanation:
+            "Ethics cannot be assumed to be working without evidence. Organizations must measure outcomes, collect feedback, and review ethical performance regularly.",
+        },
+      ];
 
-  <div class="principle">
-    <strong>Session 1 — Unifying Principle:</strong> Regulation tells you the minimum. Ethics determines whether you do the right thing beyond what is required. As cybersecurity professionals, every decision about data, tools, access, and conduct has an ethical dimension. The ability to reason through dilemmas — using structured frameworks, clear policies, and professional judgement — is as important as any technical skill.
-  </div>
+      function createQuiz() {
+        const container = document.getElementById("quiz-container");
+        let html = '<div style="display:flex;flex-direction:column;gap:16px;">';
+        quizQuestions.forEach((q, i) => {
+          html += `<div class="quiz-card" id="q${i}" style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;"><div style="font-weight:600;color:var(--text);margin-bottom:14px;font-size:0.9rem;"><span style="color:var(--blue);font-family:'JetBrains Mono',monospace;font-size:0.75rem;">Q${i + 1}</span> ${q.question}</div><div style="display:flex;flex-direction:column;gap:8px;">${q.options.map((opt, j) => `<label style="display:flex;align-items:center;gap:10px;padding:12px 14px;background:white;border:1px solid var(--border);border-radius:8px;cursor:pointer;font-size:0.84rem;"><input type="radio" name="q${i}" value="${j}" style="accent-color:var(--blue);"><span>${opt}</span></label>`).join("")}</div><div id="result${i}" style="margin-top:14px;display:none;"></div></div>`;
+        });
+        html +=
+          '</div><button onclick="checkAnswers()" style="margin-top:20px;padding:14px 28px;background:linear-gradient(135deg,var(--blue),var(--purple));color:white;border:none;border-radius:10px;font-weight:600;cursor:pointer;font-size:0.95rem;">Check Answers</button><div id="score" style="margin-top:16px;display:none;"></div>';
+        container.innerHTML = html;
+      }
 
-</div>
-</body>
+      function checkAnswers() {
+        let score = 0;
+        quizQuestions.forEach((q, i) => {
+          const selected = document.querySelector(
+            `input[name="q${i}"]:checked`,
+          );
+          const resultDiv = document.getElementById(`result${i}`);
+          const card = document.getElementById(`q${i}`);
+          if (selected) {
+            if (parseInt(selected.value) === q.correct) {
+              score++;
+              card.style.borderColor = "var(--green)";
+              card.style.background = "rgba(16,185,129,0.05)";
+              resultDiv.innerHTML = `<div style="color:var(--green);font-size:0.85rem;font-weight:500;">✓ Correct!</div><div style="color:var(--text-muted);font-size:0.8rem;margin-top:4px;">${q.explanation}</div>`;
+            } else {
+              card.style.borderColor = "var(--red)";
+              card.style.background = "rgba(239,68,68,0.05)";
+              resultDiv.innerHTML = `<div style="color:var(--red);font-size:0.85rem;font-weight:500;">✗ Incorrect</div><div style="color:var(--text-muted);font-size:0.8rem;margin-top:4px;">${q.explanation}</div>`;
+            }
+            resultDiv.style.display = "block";
+          }
+        });
+        const scoreDiv = document.getElementById("score");
+        const pct = Math.round((score / quizQuestions.length) * 100);
+        scoreDiv.innerHTML = `<div style="padding:16px 20px;background:var(--surface);border-radius:10px;border:1px solid var(--border);"><span style="font-size:1.1rem;font-weight:700;color:${pct >= 70 ? "var(--green)" : "var(--red)"};">${score}/${quizQuestions.length}</span> <span style="color:var(--text-muted);font-size:0.9rem;">(${pct}%) ${pct >= 70 ? "🎉 Great job!" : "Keep studying!"}</span></div>`;
+        scoreDiv.style.display = "block";
+      }
+
+      document.addEventListener("DOMContentLoaded", createQuiz);
+    </script>
+  </body>
 </html>

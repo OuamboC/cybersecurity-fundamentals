@@ -755,6 +755,136 @@
       </div>
 
       <a href="../index.html" class="back-link">&#8592; Back to Index</a>
+
+      <!-- Quiz Section -->
+      <div class="section" style="margin-top: 40px">
+        <div class="section-header">
+          <div class="section-title">🎯 Test Your Knowledge</div>
+          <div class="section-meta">5 QUESTIONS</div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+
+      <script>
+        const quizQuestions = [
+          {
+            question: "What is the purpose of risk registers?",
+            options: [
+              "To track employee attendance",
+              "To document, track, and manage identified risks",
+              "To register new security software",
+              "To record financial transactions",
+            ],
+            correct: 1,
+            explanation:
+              "Risk registers provide a centralized record of identified risks, their assessment, treatment plans, and monitoring status.",
+          },
+          {
+            question: "Why is risk management considered an ongoing process?",
+            options: [
+              "Because regulations require annual updates",
+              "Because threats, assets, and business context constantly evolve",
+              "Because auditors demand continuous documentation",
+              "Because insurance policies require monthly reviews",
+            ],
+            correct: 1,
+            explanation:
+              "Risk landscapes change continuously — new threats emerge, business priorities shift, and controls may become less effective over time.",
+          },
+          {
+            question:
+              "What role does senior management play in risk management?",
+            options: [
+              "They perform all technical risk assessments",
+              "They define risk appetite and ensure adequate resources",
+              "They only review reports at year-end",
+              "They delegate all risk decisions to IT",
+            ],
+            correct: 1,
+            explanation:
+              "Senior management sets the tone, defines acceptable risk levels, allocates resources, and ensures risk management aligns with strategy.",
+          },
+          {
+            question:
+              "What is the relationship between OCTAVE Allegro and other risk frameworks?",
+            options: [
+              "OCTAVE Allegro replaces all other frameworks",
+              "It is one methodology among many that can complement other frameworks",
+              "It is only for government organizations",
+              "It cannot be used with ISO 27001",
+            ],
+            correct: 1,
+            explanation:
+              "OCTAVE Allegro is one of many methodologies and can work alongside frameworks like ISO 27001, NIST, or COBIT.",
+          },
+          {
+            question:
+              "What should happen when a significant change occurs in the organization?",
+            options: [
+              "Wait until the annual risk review",
+              "Reassess affected risks and update treatments",
+              "Archive the current risk register",
+              "Notify external auditors only",
+            ],
+            correct: 1,
+            explanation:
+              "Significant changes (new systems, processes, threats, or business changes) should trigger reassessment of affected risks.",
+          },
+        ];
+
+        function createQuiz() {
+          const container = document.getElementById("quiz-container");
+          let html =
+            '<div style="display:flex;flex-direction:column;gap:20px;">';
+          quizQuestions.forEach((q, i) => {
+            html += `<div class="quiz-question" style="background:rgba(99,102,241,0.03);border:1px solid rgba(99,102,241,0.15);border-radius:8px;padding:20px;">
+              <div style="font-weight:600;color:var(--text);margin-bottom:15px;">${i + 1}. ${q.question}</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">`;
+            q.options.forEach((opt, j) => {
+              html += `<label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;border-radius:6px;border:1px solid rgba(99,102,241,0.1);transition:all 0.2s;">
+                <input type="radio" name="q${i}" value="${j}" style="accent-color:var(--purple);">
+                <span style="color:var(--text-muted);">${opt}</span>
+              </label>`;
+            });
+            html += `</div><div class="feedback" style="display:none;margin-top:15px;padding:12px;border-radius:6px;"></div></div>`;
+          });
+          html +=
+            '</div><button onclick="checkAnswers()" style="margin-top:25px;padding:15px 30px;background:linear-gradient(135deg,var(--purple),var(--blue));color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;width:100%;">Check Answers</button>';
+          html +=
+            '<div id="quiz-result" style="display:none;margin-top:20px;padding:20px;border-radius:8px;text-align:center;"></div>';
+          container.innerHTML = html;
+        }
+
+        function checkAnswers() {
+          let score = 0;
+          quizQuestions.forEach((q, i) => {
+            const selected = document.querySelector(
+              `input[name="q${i}"]:checked`,
+            );
+            const feedback = document.querySelectorAll(".feedback")[i];
+            const questionDiv = document.querySelectorAll(".quiz-question")[i];
+            if (selected && parseInt(selected.value) === q.correct) {
+              score++;
+              feedback.innerHTML = `<span style="color:#10b981;">✓ Correct!</span> ${q.explanation}`;
+              feedback.style.background = "rgba(16,185,129,0.1)";
+              questionDiv.style.borderColor = "#10b981";
+            } else {
+              feedback.innerHTML = `<span style="color:#ef4444;">✗ Incorrect.</span> ${q.explanation}`;
+              feedback.style.background = "rgba(239,68,68,0.1)";
+              questionDiv.style.borderColor = "#ef4444";
+            }
+            feedback.style.display = "block";
+          });
+          const result = document.getElementById("quiz-result");
+          const percentage = (score / quizQuestions.length) * 100;
+          result.style.display = "block";
+          result.style.background =
+            percentage >= 70 ? "rgba(16,185,129,0.1)" : "rgba(239,68,68,0.1)";
+          result.innerHTML = `<div style="font-size:1.5rem;font-weight:700;color:${percentage >= 70 ? "#10b981" : "#ef4444"};">${score}/${quizQuestions.length}</div><div style="color:var(--text-muted);">You scored ${percentage}%</div>`;
+        }
+
+        createQuiz();
+      </script>
     </div>
   </body>
 </html>

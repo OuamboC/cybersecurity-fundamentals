@@ -997,6 +997,129 @@
           </div>
         </div>
       </section>
+
+      <!-- Quiz Section -->
+      <div class="section" style="margin-top: 40px">
+        <div class="section-header">
+          <div class="section-title">🎯 Test Your Knowledge</div>
+          <div class="section-meta">5 QUESTIONS</div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+
+      <script>
+        const quizQuestions = [
+          {
+            question: "What does SSDLC stand for?",
+            options: [
+              "Software Security Development Lifecycle",
+              "Secure Software Development Life Cycle",
+              "System Security Design Lifecycle",
+              "Secure System Deployment Lifecycle",
+            ],
+            correct: 1,
+            explanation:
+              "SSDLC is Secure Software Development Life Cycle - adding security to each SDLC phase.",
+          },
+          {
+            question: "What four questions does threat modelling ask?",
+            options: [
+              "Who, What, When, Where",
+              "What are we working on? What can go wrong? What do we do? Did we succeed?",
+              "Why, How, Who, When",
+              "Plan, Do, Check, Act",
+            ],
+            correct: 1,
+            explanation:
+              "Threat modelling asks: What are we working on? What can go wrong? What do we do? Did we succeed?",
+          },
+          {
+            question: "What does OWASP provide for application security?",
+            options: [
+              "Hardware standards",
+              "Top 10 vulnerabilities and SAMM maturity model",
+              "Networking protocols",
+              "Operating system guidelines",
+            ],
+            correct: 1,
+            explanation:
+              "OWASP provides the Top 10 vulnerabilities list and SAMM maturity model for SSDLC implementation.",
+          },
+          {
+            question:
+              "Which SSDLC phase involves security requirements gathering?",
+            options: ["Deployment", "Requirements", "Testing", "Maintenance"],
+            correct: 1,
+            explanation:
+              "Security requirements should be gathered in the Requirements phase - security from the start.",
+          },
+          {
+            question: "What is the main difference between SDLC and SSDLC?",
+            options: [
+              "SSDLC is faster",
+              "SSDLC integrates security activities into each phase",
+              "SDLC is outdated",
+              "SSDLC removes testing",
+            ],
+            correct: 1,
+            explanation:
+              "SSDLC adds security considerations to each phase: Requirements, Development, Testing, Deployment, Maintenance.",
+          },
+        ];
+
+        function createQuiz() {
+          const container = document.getElementById("quiz-container");
+          let html =
+            '<div style="display:flex;flex-direction:column;gap:20px;">';
+          quizQuestions.forEach((q, i) => {
+            html += `<div class="quiz-question" style="background:rgba(99,102,241,0.03);border:1px solid rgba(99,102,241,0.15);border-radius:8px;padding:20px;">
+              <div style="font-weight:600;color:var(--text);margin-bottom:15px;">${i + 1}. ${q.question}</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">`;
+            q.options.forEach((opt, j) => {
+              html += `<label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;border-radius:6px;border:1px solid rgba(99,102,241,0.1);transition:all 0.2s;">
+                <input type="radio" name="q${i}" value="${j}" style="accent-color:var(--purple);">
+                <span style="color:var(--text-muted);">${opt}</span>
+              </label>`;
+            });
+            html += `</div><div class="feedback" style="display:none;margin-top:15px;padding:12px;border-radius:6px;"></div></div>`;
+          });
+          html +=
+            '</div><button onclick="checkAnswers()" style="margin-top:25px;padding:15px 30px;background:linear-gradient(135deg,var(--purple),var(--blue));color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;width:100%;">Check Answers</button>';
+          html +=
+            '<div id="quiz-result" style="display:none;margin-top:20px;padding:20px;border-radius:8px;text-align:center;"></div>';
+          container.innerHTML = html;
+        }
+
+        function checkAnswers() {
+          let score = 0;
+          quizQuestions.forEach((q, i) => {
+            const selected = document.querySelector(
+              `input[name="q${i}"]:checked`,
+            );
+            const feedback = document.querySelectorAll(".feedback")[i];
+            const questionDiv = document.querySelectorAll(".quiz-question")[i];
+            if (selected && parseInt(selected.value) === q.correct) {
+              score++;
+              feedback.innerHTML = `<span style="color:#10b981;">✓ Correct!</span> ${q.explanation}`;
+              feedback.style.background = "rgba(16,185,129,0.1)";
+              questionDiv.style.borderColor = "#10b981";
+            } else {
+              feedback.innerHTML = `<span style="color:#ef4444;">✗ Incorrect.</span> ${q.explanation}`;
+              feedback.style.background = "rgba(239,68,68,0.1)";
+              questionDiv.style.borderColor = "#ef4444";
+            }
+            feedback.style.display = "block";
+          });
+          const result = document.getElementById("quiz-result");
+          const percentage = (score / quizQuestions.length) * 100;
+          result.style.display = "block";
+          result.style.background =
+            percentage >= 70 ? "rgba(16,185,129,0.1)" : "rgba(239,68,68,0.1)";
+          result.innerHTML = `<div style="font-size:1.5rem;font-weight:700;color:${percentage >= 70 ? "#10b981" : "#ef4444"};">${score}/${quizQuestions.length}</div><div style="color:var(--text-muted);">You scored ${percentage}%</div>`;
+        }
+
+        createQuiz();
+      </script>
     </div>
   </body>
 </html>

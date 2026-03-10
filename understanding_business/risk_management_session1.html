@@ -1,685 +1,2059 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Risk Management — Session 1</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-  :root {
-    --bg:#ffffff;--surface:#f8f9fc;--surface2:#f1f4f8;--border:#e2e8f0;
-    --text:#0f172a;--text-muted:#475569;--text-dim:#94a3b8;
-    --blue:#3b82f6;--green:#10b981;--red:#ef4444;--amber:#f59e0b;
-    --purple:#8b5cf6;--teal:#14b8a6;--orange:#f97316;--indigo:#6366f1;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  body{background:var(--bg);font-family:'Inter',sans-serif;color:var(--text);min-height:100vh;padding:40px 24px;font-size:14px;line-height:1.6;}
-  .wrapper{max-width:1000px;margin:0 auto;}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Risk Management — Session 1</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
 
-  .page-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:36px;padding-bottom:24px;border-bottom:1px solid var(--border);}
-  .breadcrumb{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--text-dim);letter-spacing:0.05em;margin-bottom:8px;}
-  .breadcrumb span{color:var(--blue);}
-  .page-title{font-size:1.4rem;font-weight:700;color:var(--text);letter-spacing:-0.02em;}
-  .page-meta{font-size:0.78rem;color:var(--text-muted);margin-top:4px;}
-  .header-pill{font-family:'JetBrains Mono',monospace;font-size:0.7rem;padding:4px 12px;background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.3);color:var(--blue);border-radius:4px;white-space:nowrap;margin-top:4px;}
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--blue);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
 
-  .section{margin-bottom:32px;}
-  .section-header{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);}
-  .section-title{font-size:0.88rem;font-weight:600;color:var(--text);}
-  .section-num{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);padding:2px 7px;background:var(--surface2);border:1px solid var(--border);border-radius:3px;}
-  .section-meta{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);margin-left:auto;}
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
 
-  .intro{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:8px;padding:16px 20px;margin-bottom:32px;font-size:0.81rem;color:var(--text-muted);line-height:1.75;}
-  .intro strong{color:var(--text);}
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
 
-  /* Definition cards */
-  .def-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
-  .def-card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--c,var(--blue));border-radius:8px;padding:12px 14px;}
-  .def-term{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;color:var(--text);margin-bottom:4px;}
-  .def-text{font-size:0.73rem;color:var(--text-muted);line-height:1.6;}
+      /* Definition cards */
+      .def-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+      .def-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 12px 14px;
+      }
+      .def-term {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .def-text {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
 
-  /* Uncertainty gears */
-  .unc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-  .unc-card{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--c,var(--teal));border-radius:8px;padding:13px 15px;text-align:center;}
-  .unc-icon{font-size:1.3rem;margin-bottom:6px;}
-  .unc-title{font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:4px;}
-  .unc-desc{font-size:0.71rem;color:var(--text-muted);line-height:1.55;}
+      /* Uncertainty gears */
+      .unc-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      .unc-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--c, var(--teal));
+        border-radius: 8px;
+        padding: 13px 15px;
+        text-align: center;
+      }
+      .unc-icon {
+        font-size: 1.3rem;
+        margin-bottom: 6px;
+      }
+      .unc-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .unc-desc {
+        font-size: 0.71rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
 
-  /* Cyber risk cycle — rendered as 4-part horizontal strip */
-  .risk-cycle{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
-  .rc-segment{padding:14px 14px;border-right:1px solid var(--border);position:relative;}
-  .rc-segment:last-child{border-right:none;}
-  .rc-label{font-family:'JetBrains Mono',monospace;font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--c,var(--blue));margin-bottom:5px;}
-  .rc-title{font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:4px;}
-  .rc-desc{font-size:0.7rem;color:var(--text-muted);line-height:1.5;}
-  .rc-centre{grid-column:1/-1;background:rgba(59,130,246,0.04);border-top:1px solid var(--border);padding:10px 14px;text-align:center;font-size:0.8rem;font-weight:700;color:var(--blue);}
+      /* Cyber risk cycle — rendered as 4-part horizontal strip */
+      .risk-cycle {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .rc-segment {
+        padding: 14px 14px;
+        border-right: 1px solid var(--border);
+        position: relative;
+      }
+      .rc-segment:last-child {
+        border-right: none;
+      }
+      .rc-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.6rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--c, var(--blue));
+        margin-bottom: 5px;
+      }
+      .rc-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .rc-desc {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .rc-centre {
+        grid-column: 1/-1;
+        background: rgba(59, 130, 246, 0.04);
+        border-top: 1px solid var(--border);
+        padding: 10px 14px;
+        text-align: center;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--blue);
+      }
 
-  /* Managing risk cycle — 5 steps */
-  .mgmt-flow{display:flex;gap:0;background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
-  .mgmt-step{flex:1;padding:13px 11px;border-right:1px solid var(--border);text-align:center;position:relative;}
-  .mgmt-step:last-child{border-right:none;}
-  .mgmt-num{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--text-dim);margin-bottom:4px;}
-  .mgmt-title{font-size:0.76rem;font-weight:700;color:var(--text);margin-bottom:4px;}
-  .mgmt-desc{font-size:0.68rem;color:var(--text-muted);line-height:1.45;}
-  .mgmt-step.highlight{background:rgba(59,130,246,0.04);}
+      /* Managing risk cycle — 5 steps */
+      .mgmt-flow {
+        display: flex;
+        gap: 0;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .mgmt-step {
+        flex: 1;
+        padding: 13px 11px;
+        border-right: 1px solid var(--border);
+        text-align: center;
+        position: relative;
+      }
+      .mgmt-step:last-child {
+        border-right: none;
+      }
+      .mgmt-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-bottom: 4px;
+      }
+      .mgmt-title {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .mgmt-desc {
+        font-size: 0.68rem;
+        color: var(--text-muted);
+        line-height: 1.45;
+      }
+      .mgmt-step.highlight {
+        background: rgba(59, 130, 246, 0.04);
+      }
 
-  /* Risk terms table */
-  .terms-table{width:100%;border-collapse:collapse;font-size:0.74rem;}
-  .terms-table th{background:var(--surface2);color:var(--text-muted);font-size:0.65rem;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;padding:8px 12px;text-align:left;border-bottom:2px solid var(--border);}
-  .terms-table td{padding:9px 12px;border-bottom:1px solid var(--border);vertical-align:top;line-height:1.55;}
-  .terms-table tr:last-child td{border-bottom:none;}
-  .terms-table td:first-child{font-weight:700;color:var(--text);width:140px;white-space:nowrap;}
-  .terms-table td:nth-child(2){color:var(--text-muted);}
-  .terms-table tr:nth-child(even){background:var(--surface);}
+      /* Risk terms table */
+      .terms-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.74rem;
+      }
+      .terms-table th {
+        background: var(--surface2);
+        color: var(--text-muted);
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        padding: 8px 12px;
+        text-align: left;
+        border-bottom: 2px solid var(--border);
+      }
+      .terms-table td {
+        padding: 9px 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        line-height: 1.55;
+      }
+      .terms-table tr:last-child td {
+        border-bottom: none;
+      }
+      .terms-table td:first-child {
+        font-weight: 700;
+        color: var(--text);
+        width: 140px;
+        white-space: nowrap;
+      }
+      .terms-table td:nth-child(2) {
+        color: var(--text-muted);
+      }
+      .terms-table tr:nth-child(even) {
+        background: var(--surface);
+      }
 
-  /* Probability / Impact matrix */
-  .matrix-wrap{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;}
-  .matrix-label-y{writing-mode:vertical-lr;transform:rotate(180deg);font-size:0.72rem;font-weight:700;color:var(--text-muted);text-align:center;padding:8px 0;}
-  .matrix-inner{display:flex;flex-direction:column;gap:0;}
-  .matrix-row{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:2px;}
-  .matrix-cell{padding:10px 8px;border-radius:4px;text-align:center;font-size:0.72rem;font-weight:600;}
-  .cell-low{background:#dcfce7;color:#166534;}
-  .cell-med{background:#fef9c3;color:#854d0e;}
-  .cell-high{background:#fee2e2;color:#991b1b;}
-  .matrix-x-label{text-align:center;font-size:0.72rem;font-weight:700;color:var(--text-muted);margin-top:6px;letter-spacing:0.04em;}
-  .matrix-note{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--amber);border-radius:8px;padding:12px 14px;font-size:0.73rem;color:var(--text-muted);line-height:1.6;margin-top:10px;}
-  .matrix-note strong{color:var(--text);}
+      /* Probability / Impact matrix */
+      .matrix-wrap {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 10px;
+        align-items: start;
+      }
+      .matrix-label-y {
+        writing-mode: vertical-lr;
+        transform: rotate(180deg);
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-align: center;
+        padding: 8px 0;
+      }
+      .matrix-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+      }
+      .matrix-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+        margin-bottom: 2px;
+      }
+      .matrix-cell {
+        padding: 10px 8px;
+        border-radius: 4px;
+        text-align: center;
+        font-size: 0.72rem;
+        font-weight: 600;
+      }
+      .cell-low {
+        background: #dcfce7;
+        color: #166534;
+      }
+      .cell-med {
+        background: #fef9c3;
+        color: #854d0e;
+      }
+      .cell-high {
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .matrix-x-label {
+        text-align: center;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-top: 6px;
+        letter-spacing: 0.04em;
+      }
+      .matrix-note {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--amber);
+        border-radius: 8px;
+        padding: 12px 14px;
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-top: 10px;
+      }
+      .matrix-note strong {
+        color: var(--text);
+      }
 
-  /* Risk calculation formulae */
-  .formula-chain{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 18px;margin-bottom:12px;flex-wrap:wrap;}
-  .formula-box{background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.3);border-radius:6px;padding:10px 14px;text-align:center;min-width:110px;}
-  .formula-box-title{font-size:0.7rem;font-weight:700;color:var(--blue);}
-  .formula-box-sub{font-size:0.62rem;color:var(--text-muted);margin-top:2px;}
-  .formula-op{font-size:1.1rem;font-weight:700;color:var(--text-dim);}
-  .formulae-detail{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 18px;}
-  .formula-row{display:grid;grid-template-columns:220px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--border);align-items:start;}
-  .formula-row:last-child{border-bottom:none;}
-  .formula-abbr{font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:700;color:var(--blue);}
-  .formula-name{font-size:0.73rem;color:var(--text-muted);}
-  .formula-eg{font-family:'JetBrains Mono',monospace;font-size:0.68rem;color:var(--green);margin-top:3px;}
+      /* Risk calculation formulae */
+      .formula-chain {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 16px 18px;
+        margin-bottom: 12px;
+        flex-wrap: wrap;
+      }
+      .formula-box {
+        background: rgba(59, 130, 246, 0.08);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        border-radius: 6px;
+        padding: 10px 14px;
+        text-align: center;
+        min-width: 110px;
+      }
+      .formula-box-title {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--blue);
+      }
+      .formula-box-sub {
+        font-size: 0.62rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+      .formula-op {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text-dim);
+      }
+      .formulae-detail {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 14px 18px;
+      }
+      .formula-row {
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        gap: 12px;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+        align-items: start;
+      }
+      .formula-row:last-child {
+        border-bottom: none;
+      }
+      .formula-abbr {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--blue);
+      }
+      .formula-name {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+      }
+      .formula-eg {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        color: var(--green);
+        margin-top: 3px;
+      }
 
-  /* Risk appetite 4-segment */
-  .appetite-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
-  .app-card{background:var(--surface);border:1px solid var(--border);border-top:2px solid var(--c,var(--blue));border-radius:8px;padding:14px 16px;}
-  .app-num{font-family:'JetBrains Mono',monospace;font-size:0.62rem;color:var(--text-dim);margin-bottom:4px;}
-  .app-title{font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:5px;}
-  .app-desc{font-size:0.73rem;color:var(--text-muted);line-height:1.6;}
+      /* Risk appetite 4-segment */
+      .appetite-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .app-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 2px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 14px 16px;
+      }
+      .app-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        color: var(--text-dim);
+        margin-bottom: 4px;
+      }
+      .app-title {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 5px;
+      }
+      .app-desc {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
 
-  /* OCTAVE Allegro — 8 step roadmap */
-  .oa-phases{display:flex;flex-direction:column;gap:8px;}
-  .oa-phase{background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
-  .oa-phase-header{background:var(--c,rgba(59,130,246,0.08));border-bottom:1px solid var(--border);padding:8px 14px;display:flex;align-items:center;gap:10px;}
-  .oa-phase-label{font-family:'JetBrains Mono',monospace;font-size:0.7rem;font-weight:700;color:var(--text);}
-  .oa-phase-sub{font-size:0.7rem;color:var(--text-muted);font-style:italic;}
-  .oa-steps{display:grid;gap:0;}
-  .oa-step{display:grid;grid-template-columns:90px 1fr;gap:0;border-bottom:1px solid var(--border);}
-  .oa-step:last-child{border-bottom:none;}
-  .oa-step-label{padding:10px 12px;background:rgba(0,0,0,0.02);border-right:1px solid var(--border);font-family:'JetBrains Mono',monospace;font-size:0.65rem;font-weight:700;color:var(--text-dim);display:flex;align-items:center;}
-  .oa-step-content{padding:10px 14px;}
-  .oa-step-title{font-size:0.76rem;font-weight:700;color:var(--text);margin-bottom:3px;}
-  .oa-step-desc{font-size:0.71rem;color:var(--text-muted);line-height:1.55;}
-  .oa-step-ws{font-family:'JetBrains Mono',monospace;font-size:0.6rem;color:var(--blue);margin-top:3px;}
+      /* OCTAVE Allegro — 8 step roadmap */
+      .oa-phases {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .oa-phase {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .oa-phase-header {
+        background: var(--c, rgba(59, 130, 246, 0.08));
+        border-bottom: 1px solid var(--border);
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .oa-phase-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .oa-phase-sub {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        font-style: italic;
+      }
+      .oa-steps {
+        display: grid;
+        gap: 0;
+      }
+      .oa-step {
+        display: grid;
+        grid-template-columns: 90px 1fr;
+        gap: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .oa-step:last-child {
+        border-bottom: none;
+      }
+      .oa-step-label {
+        padding: 10px 12px;
+        background: rgba(0, 0, 0, 0.02);
+        border-right: 1px solid var(--border);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        font-weight: 700;
+        color: var(--text-dim);
+        display: flex;
+        align-items: center;
+      }
+      .oa-step-content {
+        padding: 10px 14px;
+      }
+      .oa-step-title {
+        font-size: 0.76rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 3px;
+      }
+      .oa-step-desc {
+        font-size: 0.71rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+      .oa-step-ws {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.6rem;
+        color: var(--blue);
+        margin-top: 3px;
+      }
 
-  /* Worksheet 1 table */
-  .ws-table{width:100%;border-collapse:collapse;font-size:0.72rem;}
-  .ws-table th{background:var(--surface2);color:var(--text-muted);font-size:0.63rem;font-weight:600;text-transform:uppercase;letter-spacing:0.05em;padding:7px 10px;text-align:left;border:1px solid var(--border);}
-  .ws-table td{padding:8px 10px;border:1px solid var(--border);vertical-align:top;line-height:1.5;color:var(--text-muted);}
-  .ws-table td:first-child{font-weight:600;color:var(--text);}
-  .ws-impact-low{background:#f0fdf4;}
-  .ws-impact-mod{background:#fffbeb;}
-  .ws-impact-high{background:#fef2f2;}
+      /* Worksheet 1 table */
+      .ws-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.72rem;
+      }
+      .ws-table th {
+        background: var(--surface2);
+        color: var(--text-muted);
+        font-size: 0.63rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        padding: 7px 10px;
+        text-align: left;
+        border: 1px solid var(--border);
+      }
+      .ws-table td {
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        vertical-align: top;
+        line-height: 1.5;
+        color: var(--text-muted);
+      }
+      .ws-table td:first-child {
+        font-weight: 600;
+        color: var(--text);
+      }
+      .ws-impact-low {
+        background: #f0fdf4;
+      }
+      .ws-impact-mod {
+        background: #fffbeb;
+      }
+      .ws-impact-high {
+        background: #fef2f2;
+      }
 
-  /* Impact areas */
-  .impact-pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
-  .impact-pill{font-size:0.7rem;padding:3px 10px;border-radius:12px;font-weight:600;}
-  .ip-1{background:rgba(59,130,246,0.1);color:var(--blue);border:1px solid rgba(59,130,246,0.25);}
-  .ip-2{background:rgba(16,185,129,0.1);color:var(--green);border:1px solid rgba(16,185,129,0.25);}
-  .ip-3{background:rgba(245,158,11,0.1);color:var(--amber);border:1px solid rgba(245,158,11,0.25);}
-  .ip-4{background:rgba(239,68,68,0.1);color:var(--red);border:1px solid rgba(239,68,68,0.25);}
-  .ip-5{background:rgba(139,92,246,0.1);color:var(--purple);border:1px solid rgba(139,92,246,0.25);}
-  .ip-6{background:rgba(20,184,166,0.1);color:var(--teal);border:1px solid rgba(20,184,166,0.25);}
+      /* Impact areas */
+      .impact-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 8px;
+      }
+      .impact-pill {
+        font-size: 0.7rem;
+        padding: 3px 10px;
+        border-radius: 12px;
+        font-weight: 600;
+      }
+      .ip-1 {
+        background: rgba(59, 130, 246, 0.1);
+        color: var(--blue);
+        border: 1px solid rgba(59, 130, 246, 0.25);
+      }
+      .ip-2 {
+        background: rgba(16, 185, 129, 0.1);
+        color: var(--green);
+        border: 1px solid rgba(16, 185, 129, 0.25);
+      }
+      .ip-3 {
+        background: rgba(245, 158, 11, 0.1);
+        color: var(--amber);
+        border: 1px solid rgba(245, 158, 11, 0.25);
+      }
+      .ip-4 {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--red);
+        border: 1px solid rgba(239, 68, 68, 0.25);
+      }
+      .ip-5 {
+        background: rgba(139, 92, 246, 0.1);
+        color: var(--purple);
+        border: 1px solid rgba(139, 92, 246, 0.25);
+      }
+      .ip-6 {
+        background: rgba(20, 184, 166, 0.1);
+        color: var(--teal);
+        border: 1px solid rgba(20, 184, 166, 0.25);
+      }
 
-  /* PLUM app ex */
-  .plum-box{background:rgba(59,130,246,0.04);border:1px solid rgba(59,130,246,0.2);border-left:3px solid var(--blue);border-radius:8px;padding:14px 18px;margin-bottom:10px;}
-  .plum-scenario{font-size:0.78rem;font-weight:700;color:var(--text);margin-bottom:6px;}
-  .plum-text{font-size:0.75rem;color:var(--text-muted);line-height:1.65;}
-  .plum-tasks{margin-top:8px;padding-left:16px;display:flex;flex-direction:column;gap:4px;}
-  .plum-tasks li{font-size:0.74rem;color:var(--text-muted);line-height:1.55;}
-  .plum-tasks li strong{color:var(--text);}
+      /* PLUM app ex */
+      .plum-box {
+        background: rgba(59, 130, 246, 0.04);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 14px 18px;
+        margin-bottom: 10px;
+      }
+      .plum-scenario {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .plum-text {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        line-height: 1.65;
+      }
+      .plum-tasks {
+        margin-top: 8px;
+        padding-left: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .plum-tasks li {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.55;
+      }
+      .plum-tasks li strong {
+        color: var(--text);
+      }
 
-  .principle{background:rgba(59,130,246,0.04);border:1px solid rgba(59,130,246,0.2);border-radius:8px;padding:14px 18px;font-size:0.8rem;color:var(--text-muted);line-height:1.7;margin-top:12px;}
-  .principle strong{color:var(--text);}
+      .principle {
+        background: rgba(59, 130, 246, 0.04);
+        border: 1px solid rgba(59, 130, 246, 0.2);
+        border-radius: 8px;
+        padding: 14px 18px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin-top: 12px;
+      }
+      .principle strong {
+        color: var(--text);
+      }
 
-  @media(max-width:640px){
-    .def-grid,.unc-grid,.appetite-grid{grid-template-columns:1fr;}
-    .risk-cycle,.mgmt-flow{grid-template-columns:1fr;flex-direction:column;}
-    .mgmt-step{border-right:none;border-bottom:1px solid var(--border);}
-    .oa-step{grid-template-columns:1fr;}
-    .page-header{flex-direction:column;gap:12px;}
-    .formula-chain{justify-content:center;}
-    .matrix-wrap{grid-template-columns:1fr;}
-  }
-</style>
-</head>
-<body>
-<div class="wrapper">
-
-  <div class="page-header">
-    <div>
-      <div class="breadcrumb">Study Notes / Understanding Business / <span>Risk Management — Session 1</span></div>
-      <div class="page-title">Risk Management — Session 1</div>
-      <div class="page-meta">Definitions, uncertainty and risk, cyber risk model, probability and impact, risk calculation formulae, risk appetite, OCTAVE Allegro framework, Worksheet 1, and PLUM application exercise</div>
-    </div>
-    <div class="header-pill">Study Notes</div>
-  </div>
-
-  <div class="intro">
-    <strong>Core premise:</strong> Risk is the product of uncertainty — and every decision involves risk. In a cybersecurity context, risk management is not about eliminating risk (impossible) but about understanding, quantifying, prioritising, and treating it in a way that is proportionate to the organisation's mission, resources, and risk appetite.
-  </div>
-
-  <!-- SECTION 1: What is Risk? -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">01</span>
-      <div class="section-title">What is Risk? — Definitions</div>
-      <div class="section-meta">DEFINITIONS</div>
-    </div>
-    <div class="def-grid">
-      <div class="def-card" style="--c:#3b82f6">
-        <div class="def-term">Risk (Oxford English)</div>
-        <div class="def-text">A situation involving exposure to danger. Synonyms: possibility, chance, probability, likelihood, danger, peril, threat.</div>
+      @media (max-width: 640px) {
+        .def-grid,
+        .unc-grid,
+        .appetite-grid {
+          grid-template-columns: 1fr;
+        }
+        .risk-cycle,
+        .mgmt-flow {
+          grid-template-columns: 1fr;
+          flex-direction: column;
+        }
+        .mgmt-step {
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+        }
+        .oa-step {
+          grid-template-columns: 1fr;
+        }
+        .page-header {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .formula-chain {
+          justify-content: center;
+        }
+        .matrix-wrap {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="page-header">
+        <div>
+          <div class="breadcrumb">
+            Study Notes / Understanding Business /
+            <span>Risk Management — Session 1</span>
+          </div>
+          <div class="page-title">Risk Management — Session 1</div>
+          <div class="page-meta">
+            Definitions, uncertainty and risk, cyber risk model, probability and
+            impact, risk calculation formulae, risk appetite, OCTAVE Allegro
+            framework, Worksheet 1, and PLUM application exercise
+          </div>
+        </div>
+        <div class="header-pill">Study Notes</div>
       </div>
-      <div class="def-card" style="--c:#8b5cf6">
-        <div class="def-term">Risk (Merriam-Webster)</div>
-        <div class="def-text">1. Possibility of loss or injury (peril). 2. Something that creates or suggests a hazard. 3. The chance of loss or the degree of probability of such loss. 4. The chance that an investment will lose value.</div>
-      </div>
-      <div class="def-card" style="--c:#14b8a6">
-        <div class="def-term">Risk (Cybersecurity Context)</div>
-        <div class="def-text">The exposure to danger or harm arising from a threat exploiting a vulnerability in an information asset. Risk = probability of exploitation × impact of that exploitation.</div>
-      </div>
-      <div class="def-card" style="--c:#f59e0b">
-        <div class="def-term">Risk (Management Perspective)</div>
-        <div class="def-text">A function of assets, vulnerabilities, threats, probability, and impact. Risk is not inherently bad — it is the basis of every decision. Risk management is the structured process of understanding and responding to it.</div>
-      </div>
-    </div>
-  </div>
 
-  <!-- SECTION 2: Uncertainty Leads to Risk -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">02</span>
-      <div class="section-title">Uncertainty Leads to Risk — Decisions Under Incomplete Information</div>
-      <div class="section-meta">FOUNDATIONAL CONCEPT</div>
-    </div>
-    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">Risks arise in everyday decisions precisely because outcomes cannot be guaranteed. Every organisational and personal decision involves selecting between alternatives under conditions of incomplete information. Risk is the name we give to the gap between our expectations and possible outcomes.</p>
-    <div class="unc-grid">
-      <div class="unc-card" style="--c:#14b8a6">
-        <div class="unc-title">Decisions Involve Choices Between Alternatives</div>
-        <div class="unc-desc">Every risk-relevant decision requires choosing between at least two courses of action — each with different risk profiles. The absence of a decision is itself a decision (and often the highest-risk option).</div>
+      <div class="intro">
+        <strong>Core premise:</strong> Risk is the product of uncertainty — and
+        every decision involves risk. In a cybersecurity context, risk
+        management is not about eliminating risk (impossible) but about
+        understanding, quantifying, prioritising, and treating it in a way that
+        is proportionate to the organisation's mission, resources, and risk
+        appetite.
       </div>
-      <div class="unc-card" style="--c:#3b82f6">
-        <div class="unc-title">Decisions Are Used to Solve Problems</div>
-        <div class="unc-desc">Risk-based decisions serve a purpose — they are responses to a situation requiring resolution. Understanding the problem clearly is essential before risk can be correctly assessed (e.g. crossing a road, changing jobs, selecting a training course, choosing a holiday destination).</div>
-      </div>
-      <div class="unc-card" style="--c:#ef4444">
-        <div class="unc-title">Risks Occur Because Outcomes Cannot Always Be Predicted</div>
-        <div class="unc-desc">Incomplete information is the root cause of risk. Decisions are made with the information available at the time — and the world is uncertain. This is why risk management is a continuous process, not a one-time assessment.</div>
-      </div>
-    </div>
-  </div>
 
-  <!-- SECTION 3: Understanding Risk (Cyber Risk Model) -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">03</span>
-      <div class="section-title">Understanding Risk — The Cyber Risk Model</div>
-      <div class="section-meta">CORE MODEL</div>
-    </div>
-    <div style="text-align:center;font-size:0.72rem;font-weight:700;color:var(--blue);font-family:'JetBrains Mono',monospace;letter-spacing:0.05em;margin-bottom:10px;">Risk is the exposure to danger or harm</div>
-    <div class="risk-cycle">
-      <div class="rc-segment" style="--c:#3b82f6">
-        <div class="rc-label">Probability</div>
-        <div class="rc-title">Likelihood</div>
-        <div class="rc-desc">The chance of a risk event occurring — always below 100%. Probability can be assessed qualitatively (Low/Medium/High) or quantitatively (ARO, percentage).</div>
+      <!-- SECTION 1: What is Risk? -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <div class="section-title">What is Risk? — Definitions</div>
+          <div class="section-meta">DEFINITIONS</div>
+        </div>
+        <div class="def-grid">
+          <div class="def-card" style="--c: #3b82f6">
+            <div class="def-term">Risk (Oxford English)</div>
+            <div class="def-text">
+              A situation involving exposure to danger. Synonyms: possibility,
+              chance, probability, likelihood, danger, peril, threat.
+            </div>
+          </div>
+          <div class="def-card" style="--c: #8b5cf6">
+            <div class="def-term">Risk (Merriam-Webster)</div>
+            <div class="def-text">
+              1. Possibility of loss or injury (peril). 2. Something that
+              creates or suggests a hazard. 3. The chance of loss or the degree
+              of probability of such loss. 4. The chance that an investment will
+              lose value.
+            </div>
+          </div>
+          <div class="def-card" style="--c: #14b8a6">
+            <div class="def-term">Risk (Cybersecurity Context)</div>
+            <div class="def-text">
+              The exposure to danger or harm arising from a threat exploiting a
+              vulnerability in an information asset. Risk = probability of
+              exploitation × impact of that exploitation.
+            </div>
+          </div>
+          <div class="def-card" style="--c: #f59e0b">
+            <div class="def-term">Risk (Management Perspective)</div>
+            <div class="def-text">
+              A function of assets, vulnerabilities, threats, probability, and
+              impact. Risk is not inherently bad — it is the basis of every
+              decision. Risk management is the structured process of
+              understanding and responding to it.
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="rc-segment" style="--c:#ef4444">
-        <div class="rc-label">Risk Event</div>
-        <div class="rc-title">Threat</div>
-        <div class="rc-desc">Internal or external events that can cause harm — insider attacks, external hackers, natural disasters (flood), hardware failure, or human error.</div>
-      </div>
-      <div class="rc-segment" style="--c:#f97316">
-        <div class="rc-label">System Failure</div>
-        <div class="rc-title">Impact on Systems</div>
-        <div class="rc-desc">Risks can cause loss, disruption, or damage to systems — availability impact. System failure can cascade into broader operational and reputational consequences.</div>
-      </div>
-      <div class="rc-segment" style="--c:#8b5cf6">
-        <div class="rc-label">Consequences</div>
-        <div class="rc-title">Business Impact</div>
-        <div class="rc-desc">Financial loss, regulatory fines, disruption to productivity, damage to reputation, and loss of customer trust. Consequences must be quantified to prioritise treatment.</div>
-      </div>
-      <div class="rc-segment" style="--c:#14b8a6;grid-column:1/-1;border-right:none;border-top:1px solid var(--border);">
-        <div class="rc-label">Treatment</div>
-        <div class="rc-title">Response Strategy</div>
-        <div class="rc-desc" style="max-width:600px;">Avoidance — eliminate the risk source entirely. Reduction — implement controls to reduce probability or impact. Transference — shift risk to a third party (insurance, outsourcing). Acceptance — document and accept residual risk within appetite.</div>
-      </div>
-    </div>
-  </div>
 
-  <!-- SECTION 4: Managing Risk -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">04</span>
-      <div class="section-title">Managing Risk — The 5-Step Cycle (Internal and External Risks)</div>
-      <div class="section-meta">PROCESS CYCLE</div>
-    </div>
-    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">Risk management is a continuous cycle applied to both internal risks (insider threats, process failures, human error) and external risks (hackers, natural disasters, supply chain). The cycle repeats — new risks emerge and existing risks evolve.</p>
-    <div class="mgmt-flow">
-      <div class="mgmt-step">
-        <div class="mgmt-num">01</div>
-        <div class="mgmt-title">Identify</div>
-        <div class="mgmt-desc">Enumerate all potential risks to assets across internal and external sources</div>
+      <!-- SECTION 2: Uncertainty Leads to Risk -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <div class="section-title">
+            Uncertainty Leads to Risk — Decisions Under Incomplete Information
+          </div>
+          <div class="section-meta">FOUNDATIONAL CONCEPT</div>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.7;
+          "
+        >
+          Risks arise in everyday decisions precisely because outcomes cannot be
+          guaranteed. Every organisational and personal decision involves
+          selecting between alternatives under conditions of incomplete
+          information. Risk is the name we give to the gap between our
+          expectations and possible outcomes.
+        </p>
+        <div class="unc-grid">
+          <div class="unc-card" style="--c: #14b8a6">
+            <div class="unc-title">
+              Decisions Involve Choices Between Alternatives
+            </div>
+            <div class="unc-desc">
+              Every risk-relevant decision requires choosing between at least
+              two courses of action — each with different risk profiles. The
+              absence of a decision is itself a decision (and often the
+              highest-risk option).
+            </div>
+          </div>
+          <div class="unc-card" style="--c: #3b82f6">
+            <div class="unc-title">Decisions Are Used to Solve Problems</div>
+            <div class="unc-desc">
+              Risk-based decisions serve a purpose — they are responses to a
+              situation requiring resolution. Understanding the problem clearly
+              is essential before risk can be correctly assessed (e.g. crossing
+              a road, changing jobs, selecting a training course, choosing a
+              holiday destination).
+            </div>
+          </div>
+          <div class="unc-card" style="--c: #ef4444">
+            <div class="unc-title">
+              Risks Occur Because Outcomes Cannot Always Be Predicted
+            </div>
+            <div class="unc-desc">
+              Incomplete information is the root cause of risk. Decisions are
+              made with the information available at the time — and the world is
+              uncertain. This is why risk management is a continuous process,
+              not a one-time assessment.
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="mgmt-step highlight">
-        <div class="mgmt-num">02</div>
-        <div class="mgmt-title">Analyse & Evaluate</div>
-        <div class="mgmt-desc">Assess probability and impact for each identified risk; score and classify</div>
-      </div>
-      <div class="mgmt-step">
-        <div class="mgmt-num">03</div>
-        <div class="mgmt-title">Prioritise</div>
-        <div class="mgmt-desc">Rank risks by score and organisational significance; focus resources on highest priority</div>
-      </div>
-      <div class="mgmt-step highlight">
-        <div class="mgmt-num">04</div>
-        <div class="mgmt-title">Treat</div>
-        <div class="mgmt-desc">Apply the appropriate response: avoid, reduce, transfer, or accept</div>
-      </div>
-      <div class="mgmt-step">
-        <div class="mgmt-num">05</div>
-        <div class="mgmt-title">Monitor</div>
-        <div class="mgmt-desc">Continuously review — risks change, new threats emerge, controls degrade</div>
-      </div>
-    </div>
-  </div>
 
-  <!-- SECTION 5: Summary of Risk Terms -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">05</span>
-      <div class="section-title">Summary of Risk Terms — Assets, Vulnerabilities, Threats, and Risk</div>
-      <div class="section-meta">KEY TERMS</div>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;">
-      <table class="terms-table">
-        <thead><tr><th>Term</th><th>Definition and Relationship</th></tr></thead>
-        <tbody>
-          <tr><td>Asset</td><td>Something of value that the organisation needs to protect — data, systems, people, processes, reputation. Assets are the starting point of risk assessment.</td></tr>
-          <tr><td>Vulnerability</td><td>A weakness in an asset that could be exploited by a threat — an unpatched system, a misconfigured firewall, an untrained employee. Vulnerabilities enable threats to cause harm.</td></tr>
-          <tr><td>Threat</td><td>Something that could exploit a vulnerability to harm an asset — fire, a hacker, theft, human error, a flood. Threats can be internal or external, intentional or accidental.</td></tr>
-          <tr><td>Probability</td><td>The likelihood that a threat will exploit a specific vulnerability. Not all vulnerabilities will be exploited — probability quantifies how likely exploitation is. Always expressed as below 100%.</td></tr>
-          <tr><td>Impact</td><td>The harm caused when a vulnerability is successfully exploited — financial loss, data breach, reputational damage, operational disruption. Impact must be assessed to understand severity.</td></tr>
-          <tr><td>Risk</td><td>The product of probability and impact. Risk = the likelihood that a vulnerability is exploited, multiplied by the harm that would result. Risk management balances the cost of treatment against the risk of inaction.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+      <!-- SECTION 3: Understanding Risk (Cyber Risk Model) -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <div class="section-title">
+            Understanding Risk — The Cyber Risk Model
+          </div>
+          <div class="section-meta">CORE MODEL</div>
+        </div>
+        <div
+          style="
+            text-align: center;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--blue);
+            font-family: &quot;JetBrains Mono&quot;, monospace;
+            letter-spacing: 0.05em;
+            margin-bottom: 10px;
+          "
+        >
+          Risk is the exposure to danger or harm
+        </div>
+        <div class="risk-cycle">
+          <div class="rc-segment" style="--c: #3b82f6">
+            <div class="rc-label">Probability</div>
+            <div class="rc-title">Likelihood</div>
+            <div class="rc-desc">
+              The chance of a risk event occurring — always below 100%.
+              Probability can be assessed qualitatively (Low/Medium/High) or
+              quantitatively (ARO, percentage).
+            </div>
+          </div>
+          <div class="rc-segment" style="--c: #ef4444">
+            <div class="rc-label">Risk Event</div>
+            <div class="rc-title">Threat</div>
+            <div class="rc-desc">
+              Internal or external events that can cause harm — insider attacks,
+              external hackers, natural disasters (flood), hardware failure, or
+              human error.
+            </div>
+          </div>
+          <div class="rc-segment" style="--c: #f97316">
+            <div class="rc-label">System Failure</div>
+            <div class="rc-title">Impact on Systems</div>
+            <div class="rc-desc">
+              Risks can cause loss, disruption, or damage to systems —
+              availability impact. System failure can cascade into broader
+              operational and reputational consequences.
+            </div>
+          </div>
+          <div class="rc-segment" style="--c: #8b5cf6">
+            <div class="rc-label">Consequences</div>
+            <div class="rc-title">Business Impact</div>
+            <div class="rc-desc">
+              Financial loss, regulatory fines, disruption to productivity,
+              damage to reputation, and loss of customer trust. Consequences
+              must be quantified to prioritise treatment.
+            </div>
+          </div>
+          <div
+            class="rc-segment"
+            style="
+              --c: #14b8a6;
+              grid-column: 1/-1;
+              border-right: none;
+              border-top: 1px solid var(--border);
+            "
+          >
+            <div class="rc-label">Treatment</div>
+            <div class="rc-title">Response Strategy</div>
+            <div class="rc-desc" style="max-width: 600px">
+              Avoidance — eliminate the risk source entirely. Reduction —
+              implement controls to reduce probability or impact. Transference —
+              shift risk to a third party (insurance, outsourcing). Acceptance —
+              document and accept residual risk within appetite.
+            </div>
+          </div>
+        </div>
+      </div>
 
-  <!-- SECTION 6: Probability and Impact Matrix -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">06</span>
-      <div class="section-title">Probability and Impact — The Risk Matrix</div>
-      <div class="section-meta">RISK = PROBABILITY × IMPACT</div>
-    </div>
-    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:14px;line-height:1.7;">Risk can be assessed qualitatively (descriptive ratings) or quantitatively (numerical scores). The 3×3 matrix maps probability against impact to produce a risk rating. Risk is a product of both dimensions — a high-impact, low-probability risk may still demand treatment, and a low-impact, high-probability risk should not be ignored.</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;">
-      <div>
-        <div class="matrix-wrap">
-          <div class="matrix-label-y">PROBABILITY →</div>
+      <!-- SECTION 4: Managing Risk -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <div class="section-title">
+            Managing Risk — The 5-Step Cycle (Internal and External Risks)
+          </div>
+          <div class="section-meta">PROCESS CYCLE</div>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.7;
+          "
+        >
+          Risk management is a continuous cycle applied to both internal risks
+          (insider threats, process failures, human error) and external risks
+          (hackers, natural disasters, supply chain). The cycle repeats — new
+          risks emerge and existing risks evolve.
+        </p>
+        <div class="mgmt-flow">
+          <div class="mgmt-step">
+            <div class="mgmt-num">01</div>
+            <div class="mgmt-title">Identify</div>
+            <div class="mgmt-desc">
+              Enumerate all potential risks to assets across internal and
+              external sources
+            </div>
+          </div>
+          <div class="mgmt-step highlight">
+            <div class="mgmt-num">02</div>
+            <div class="mgmt-title">Analyse & Evaluate</div>
+            <div class="mgmt-desc">
+              Assess probability and impact for each identified risk; score and
+              classify
+            </div>
+          </div>
+          <div class="mgmt-step">
+            <div class="mgmt-num">03</div>
+            <div class="mgmt-title">Prioritise</div>
+            <div class="mgmt-desc">
+              Rank risks by score and organisational significance; focus
+              resources on highest priority
+            </div>
+          </div>
+          <div class="mgmt-step highlight">
+            <div class="mgmt-num">04</div>
+            <div class="mgmt-title">Treat</div>
+            <div class="mgmt-desc">
+              Apply the appropriate response: avoid, reduce, transfer, or accept
+            </div>
+          </div>
+          <div class="mgmt-step">
+            <div class="mgmt-num">05</div>
+            <div class="mgmt-title">Monitor</div>
+            <div class="mgmt-desc">
+              Continuously review — risks change, new threats emerge, controls
+              degrade
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 5: Summary of Risk Terms -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <div class="section-title">
+            Summary of Risk Terms — Assets, Vulnerabilities, Threats, and Risk
+          </div>
+          <div class="section-meta">KEY TERMS</div>
+        </div>
+        <div
+          style="
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+          "
+        >
+          <table class="terms-table">
+            <thead>
+              <tr>
+                <th>Term</th>
+                <th>Definition and Relationship</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Asset</td>
+                <td>
+                  Something of value that the organisation needs to protect —
+                  data, systems, people, processes, reputation. Assets are the
+                  starting point of risk assessment.
+                </td>
+              </tr>
+              <tr>
+                <td>Vulnerability</td>
+                <td>
+                  A weakness in an asset that could be exploited by a threat —
+                  an unpatched system, a misconfigured firewall, an untrained
+                  employee. Vulnerabilities enable threats to cause harm.
+                </td>
+              </tr>
+              <tr>
+                <td>Threat</td>
+                <td>
+                  Something that could exploit a vulnerability to harm an asset
+                  — fire, a hacker, theft, human error, a flood. Threats can be
+                  internal or external, intentional or accidental.
+                </td>
+              </tr>
+              <tr>
+                <td>Probability</td>
+                <td>
+                  The likelihood that a threat will exploit a specific
+                  vulnerability. Not all vulnerabilities will be exploited —
+                  probability quantifies how likely exploitation is. Always
+                  expressed as below 100%.
+                </td>
+              </tr>
+              <tr>
+                <td>Impact</td>
+                <td>
+                  The harm caused when a vulnerability is successfully exploited
+                  — financial loss, data breach, reputational damage,
+                  operational disruption. Impact must be assessed to understand
+                  severity.
+                </td>
+              </tr>
+              <tr>
+                <td>Risk</td>
+                <td>
+                  The product of probability and impact. Risk = the likelihood
+                  that a vulnerability is exploited, multiplied by the harm that
+                  would result. Risk management balances the cost of treatment
+                  against the risk of inaction.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- SECTION 6: Probability and Impact Matrix -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <div class="section-title">
+            Probability and Impact — The Risk Matrix
+          </div>
+          <div class="section-meta">RISK = PROBABILITY × IMPACT</div>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 14px;
+            line-height: 1.7;
+          "
+        >
+          Risk can be assessed qualitatively (descriptive ratings) or
+          quantitatively (numerical scores). The 3×3 matrix maps probability
+          against impact to produce a risk rating. Risk is a product of both
+          dimensions — a high-impact, low-probability risk may still demand
+          treatment, and a low-impact, high-probability risk should not be
+          ignored.
+        </p>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: start;
+          "
+        >
           <div>
-            <div style="font-size:0.68rem;font-weight:700;color:var(--text-muted);text-align:center;margin-bottom:5px;letter-spacing:0.04em;">IMPACT →</div>
-            <div class="matrix-inner">
-              <div class="matrix-row">
-                <div class="matrix-cell cell-low">Low Risk</div>
-                <div class="matrix-cell cell-low">Low Risk</div>
-                <div class="matrix-cell cell-med">Medium Risk</div>
+            <div class="matrix-wrap">
+              <div class="matrix-label-y">PROBABILITY →</div>
+              <div>
+                <div
+                  style="
+                    font-size: 0.68rem;
+                    font-weight: 700;
+                    color: var(--text-muted);
+                    text-align: center;
+                    margin-bottom: 5px;
+                    letter-spacing: 0.04em;
+                  "
+                >
+                  IMPACT →
+                </div>
+                <div class="matrix-inner">
+                  <div class="matrix-row">
+                    <div class="matrix-cell cell-low">Low Risk</div>
+                    <div class="matrix-cell cell-low">Low Risk</div>
+                    <div class="matrix-cell cell-med">Medium Risk</div>
+                  </div>
+                  <div class="matrix-row">
+                    <div class="matrix-cell cell-low">Low Risk</div>
+                    <div class="matrix-cell cell-med">Medium Risk</div>
+                    <div class="matrix-cell cell-high">High Risk</div>
+                  </div>
+                  <div class="matrix-row">
+                    <div class="matrix-cell cell-med">Medium Risk</div>
+                    <div class="matrix-cell cell-high">High Risk</div>
+                    <div class="matrix-cell cell-high">High Risk</div>
+                  </div>
+                </div>
               </div>
-              <div class="matrix-row">
-                <div class="matrix-cell cell-low">Low Risk</div>
-                <div class="matrix-cell cell-med">Medium Risk</div>
-                <div class="matrix-cell cell-high">High Risk</div>
+            </div>
+          </div>
+          <div
+            style="
+              display: flex;
+              flex-direction: column;
+              gap: 8px;
+              padding-top: 20px;
+            "
+          >
+            <div
+              style="
+                font-size: 0.77rem;
+                font-weight: 700;
+                color: var(--text);
+                margin-bottom: 4px;
+              "
+            >
+              The Four Scenarios — Risk is a Product of Both
+            </div>
+            <div
+              style="
+                font-size: 0.72rem;
+                color: var(--text-muted);
+                line-height: 1.55;
+                padding: 8px 12px;
+                background: rgba(239, 68, 68, 0.04);
+                border: 1px solid rgba(239, 68, 68, 0.2);
+                border-radius: 6px;
+              "
+            >
+              <strong style="color: var(--red)"
+                >High probability, high impact</strong
+              >
+              — Top priority. Immediate treatment required. Represents the
+              greatest threat to organisational continuity.
+            </div>
+            <div
+              style="
+                font-size: 0.72rem;
+                color: var(--text-muted);
+                line-height: 1.55;
+                padding: 8px 12px;
+                background: rgba(245, 158, 11, 0.04);
+                border: 1px solid rgba(245, 158, 11, 0.2);
+                border-radius: 6px;
+              "
+            >
+              <strong style="color: var(--amber)"
+                >High probability, low impact</strong
+              >
+              — Frequent nuisance events. Cost of treatment must be weighed
+              against cumulative impact.
+            </div>
+            <div
+              style="
+                font-size: 0.72rem;
+                color: var(--text-muted);
+                line-height: 1.55;
+                padding: 8px 12px;
+                background: rgba(245, 158, 11, 0.04);
+                border: 1px solid rgba(245, 158, 11, 0.2);
+                border-radius: 6px;
+              "
+            >
+              <strong style="color: var(--amber)"
+                >Low probability, high impact</strong
+              >
+              — Low frequency but potentially catastrophic. Cannot be ignored —
+              requires contingency planning.
+            </div>
+            <div
+              style="
+                font-size: 0.72rem;
+                color: var(--text-muted);
+                line-height: 1.55;
+                padding: 8px 12px;
+                background: rgba(16, 185, 129, 0.04);
+                border: 1px solid rgba(16, 185, 129, 0.2);
+                border-radius: 6px;
+              "
+            >
+              <strong style="color: var(--green)"
+                >Low probability, low impact</strong
+              >
+              — Monitor and accept. Cost of treatment exceeds likely impact.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 7: Risk Calculation Formulae -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <div class="section-title">
+            Risk Calculation — Quantitative Formulae
+          </div>
+          <div class="section-meta">EF · SLE · ARO · ALE</div>
+        </div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.7;
+          "
+        >
+          Quantitative risk assessment assigns financial values to risk,
+          enabling cost-benefit analysis of controls. These four formulae build
+          on each other to produce the Annualised Loss Expectancy — the expected
+          financial cost of a risk event on an annual basis.
+        </p>
+        <div class="formula-chain">
+          <div class="formula-box">
+            <div class="formula-box-title">EF</div>
+            <div class="formula-box-sub">Exposure Factor</div>
+          </div>
+          <div class="formula-op">×</div>
+          <div class="formula-box">
+            <div class="formula-box-title">Asset Value</div>
+            <div class="formula-box-sub">£ value of asset</div>
+          </div>
+          <div class="formula-op">=</div>
+          <div class="formula-box">
+            <div class="formula-box-title">SLE</div>
+            <div class="formula-box-sub">Single Loss Expectancy</div>
+          </div>
+          <div class="formula-op">×</div>
+          <div class="formula-box">
+            <div class="formula-box-title">ARO</div>
+            <div class="formula-box-sub">Annualised Rate of Occurrence</div>
+          </div>
+          <div class="formula-op">=</div>
+          <div
+            class="formula-box"
+            style="
+              background: rgba(239, 68, 68, 0.08);
+              border-color: rgba(239, 68, 68, 0.3);
+            "
+          >
+            <div class="formula-box-title" style="color: var(--red)">ALE</div>
+            <div class="formula-box-sub">Annualised Loss Expectancy</div>
+          </div>
+        </div>
+        <div class="formulae-detail">
+          <div class="formula-row">
+            <div>
+              <div class="formula-abbr">EF — Exposure Factor</div>
+              <div class="formula-name">
+                The percentage of an asset's value that would be lost in a
+                single risk event
               </div>
-              <div class="matrix-row">
-                <div class="matrix-cell cell-med">Medium Risk</div>
-                <div class="matrix-cell cell-high">High Risk</div>
-                <div class="matrix-cell cell-high">High Risk</div>
+            </div>
+            <div class="formula-eg">
+              Example: A fire destroys 30% of a data centre → EF = 30% (0.3)
+            </div>
+          </div>
+          <div class="formula-row">
+            <div>
+              <div class="formula-abbr">SLE — Single Loss Expectancy</div>
+              <div class="formula-name">
+                The financial loss from a single occurrence of the risk event:
+                EF × Asset Value
+              </div>
+            </div>
+            <div class="formula-eg">0.3 × £100,000 = £30,000 per event</div>
+          </div>
+          <div class="formula-row">
+            <div>
+              <div class="formula-abbr">
+                ARO — Annualised Rate of Occurrence
+              </div>
+              <div class="formula-name">
+                How frequently the event occurs per year: never = 0, once/year =
+                1, once/10 years = 0.1
+              </div>
+            </div>
+            <div class="formula-eg">Occurs once every 2 years → ARO = 0.5</div>
+          </div>
+          <div class="formula-row">
+            <div>
+              <div class="formula-abbr">ALE — Annualised Loss Expectancy</div>
+              <div class="formula-name">
+                Expected annual cost of the risk: SLE × ARO. This is the key
+                figure for cost-benefit analysis of controls.
+              </div>
+            </div>
+            <div class="formula-eg">
+              £30,000 × 0.5 = £15,000/year → A control costing &lt;£15k/year is
+              cost-justified
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 8: Risk Appetite and Modelling -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">08</span>
+          <div class="section-title">
+            Risk Appetite and Modelling — High-Level Considerations
+          </div>
+          <div class="section-meta">4 CONSIDERATIONS</div>
+        </div>
+        <div class="appetite-grid">
+          <div class="app-card" style="--c: #3b82f6">
+            <div class="app-num">01</div>
+            <div class="app-title">Risk Appetite</div>
+            <div class="app-desc">
+              The amount and type of risk an organisation is willing to accept
+              in pursuit of its objectives. Risk appetite is set at board level
+              and determines which risks require treatment and which can be
+              accepted. PLUM's MoD client base means risk appetite is typically
+              very low for data confidentiality and integrity risks.
+            </div>
+          </div>
+          <div class="app-card" style="--c: #14b8a6">
+            <div class="app-num">02</div>
+            <div class="app-title">Organisational Complexity</div>
+            <div class="app-desc">
+              The real world is complex — managing all elements of cyber risk is
+              difficult. Risk management methods model this complexity to make
+              it tractable. No model is perfect; all models involve
+              simplification. The value is in the structured thinking, not just
+              the output numbers.
+            </div>
+          </div>
+          <div class="app-card" style="--c: #8b5cf6">
+            <div class="app-num">03</div>
+            <div class="app-title">Decision Making</div>
+            <div class="app-desc">
+              Risk management helps organisations see alternatives and evaluate
+              trade-offs — it is fundamentally a decision-support tool, not just
+              a compliance exercise. Better risk visibility leads to better
+              decisions about resource allocation, control investment, and
+              strategic direction.
+            </div>
+          </div>
+          <div class="app-card" style="--c: #f59e0b">
+            <div class="app-num">04</div>
+            <div class="app-title">Resource Management</div>
+            <div class="app-desc">
+              Organisations must manage limited resources. Risk management
+              provides the framework for prioritising where to invest security
+              resources for maximum impact — not all risks can be fully treated,
+              and resource allocation decisions require explicit risk
+              trade-offs.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 9: OCTAVE Allegro Overview -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">09</span>
+          <div class="section-title">
+            OCTAVE Allegro — Risk Methodology Overview
+          </div>
+          <div class="section-meta">FRAMEWORK</div>
+        </div>
+        <div
+          style="
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 12px;
+          "
+        >
+          <div
+            style="
+              background: var(--surface);
+              border: 1px solid var(--border);
+              border-left: 3px solid var(--blue);
+              border-radius: 8px;
+              padding: 13px 16px;
+            "
+          >
+            <div
+              style="
+                font-size: 0.8rem;
+                font-weight: 700;
+                color: var(--text);
+                margin-bottom: 6px;
+              "
+            >
+              What is OCTAVE Allegro?
+            </div>
+            <div
+              style="
+                font-size: 0.73rem;
+                color: var(--text-muted);
+                line-height: 1.6;
+              "
+            >
+              A structured risk methodology developed by CERT/CMU, designed for
+              use in small to medium-sized organisations. It provides a
+              comprehensive, step-by-step framework for assessing and managing
+              information security risks based on real business scenarios — not
+              just technical vulnerabilities.
+            </div>
+          </div>
+          <div
+            style="
+              background: var(--surface);
+              border: 1px solid var(--border);
+              border-left: 3px solid var(--teal);
+              border-radius: 8px;
+              padding: 13px 16px;
+            "
+          >
+            <div
+              style="
+                font-size: 0.8rem;
+                font-weight: 700;
+                color: var(--text);
+                margin-bottom: 6px;
+              "
+            >
+              Key Characteristics
+            </div>
+            <div
+              style="
+                font-size: 0.73rem;
+                color: var(--text-muted);
+                line-height: 1.6;
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+              "
+            >
+              <span
+                >→ Not a "finger in the air" estimation — component parts of
+                risk are explicitly calculated</span
+              >
+              <span
+                >→ Based on real business scenarios, not abstract threat
+                categories</span
+              >
+              <span
+                >→ All outputs captured in a series of standardised
+                worksheets</span
+              >
+              <span
+                >→ Shows all elements of how risk is measured and managed</span
+              >
+              <span
+                >→ Walks through each element of the framework
+                systematically</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 10: OCTAVE Allegro Roadmap — 8 Steps -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">10</span>
+          <div class="section-title">
+            OCTAVE Allegro Roadmap — 4 Phases, 8 Steps
+          </div>
+          <div class="section-meta">FULL ROADMAP</div>
+        </div>
+        <div class="oa-phases">
+          <div class="oa-phase">
+            <div
+              class="oa-phase-header"
+              style="background: rgba(59, 130, 246, 0.06)"
+            >
+              <div class="oa-phase-label">Phase 1 — Establish Drivers</div>
+              <div class="oa-phase-sub">
+                Develop organisational risk measurement criteria
+              </div>
+            </div>
+            <div class="oa-steps">
+              <div class="oa-step">
+                <div class="oa-step-label">Step 1</div>
+                <div class="oa-step-content">
+                  <div class="oa-step-title">
+                    Establish Risk Measurement Criteria
+                  </div>
+                  <div class="oa-step-desc">
+                    Define the qualitative impact criteria that will be used
+                    throughout the assessment — across all six impact areas.
+                    This step MUST be completed first as it calibrates all
+                    subsequent risk scoring. The criteria must reflect the
+                    organisation's actual risk appetite and mission priorities.
+                  </div>
+                  <div class="oa-step-ws">
+                    Worksheets 1–7 (one per impact area)
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="oa-phase">
+            <div
+              class="oa-phase-header"
+              style="background: rgba(20, 184, 166, 0.06)"
+            >
+              <div class="oa-phase-label">Phase 2 — Profile Assets</div>
+              <div class="oa-phase-sub">
+                Understand information assets and their environment
+              </div>
+            </div>
+            <div class="oa-steps">
+              <div class="oa-step">
+                <div class="oa-step-label">Step 2</div>
+                <div class="oa-step-content">
+                  <div class="oa-step-title">
+                    Develop Information Asset Profile
+                  </div>
+                  <div class="oa-step-desc">
+                    Identify and describe the critical information assets to be
+                    assessed. Document what the asset is, why it is important,
+                    who owns it, and what security requirements apply
+                    (confidentiality, integrity, availability priorities).
+                  </div>
+                </div>
+              </div>
+              <div class="oa-step">
+                <div class="oa-step-label">Step 3</div>
+                <div class="oa-step-content">
+                  <div class="oa-step-title">
+                    Identify Information Asset Containers
+                  </div>
+                  <div class="oa-step-desc">
+                    Map where the asset is stored, transported, and processed —
+                    physical and digital locations. Containers include servers,
+                    laptops, networks, people, and third-party systems. Each
+                    container represents a potential exposure point.
+                  </div>
+                  <div class="oa-step-ws">Worksheets 8, 9a, 9b, 9c</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="oa-phase">
+            <div
+              class="oa-phase-header"
+              style="background: rgba(245, 158, 11, 0.06)"
+            >
+              <div class="oa-phase-label">
+                Phase 3 — Identify and Analyse Threats
+              </div>
+              <div class="oa-phase-sub">
+                Document threat scenarios and identify risks
+              </div>
+            </div>
+            <div class="oa-steps">
+              <div class="oa-step">
+                <div class="oa-step-label">Step 4</div>
+                <div class="oa-step-content">
+                  <div class="oa-step-title">Identify Areas of Concern</div>
+                  <div class="oa-step-desc">
+                    For each container identified in Step 3, identify the
+                    conditions or situations that could lead to harm. These are
+                    not yet full threat scenarios — they are the "seeds" from
+                    which threat scenarios will be developed.
+                  </div>
+                </div>
+              </div>
+              <div class="oa-step">
+                <div class="oa-step-label">Step 5</div>
+                <div class="oa-step-content">
+                  <div class="oa-step-title">Identify Threat Scenarios</div>
+                  <div class="oa-step-desc">
+                    Develop detailed threat scenarios for each area of concern —
+                    describing the actor, means, motive, and likely outcome.
+                    Scenarios are the core analysis unit of OCTAVE Allegro.
+                  </div>
+                  <div class="oa-step-ws">
+                    Worksheet 10 — Threat Scenario Questionnaire 1, 2 & 3
+                  </div>
+                </div>
+              </div>
+              <div class="oa-step">
+                <div class="oa-step-label">Step 6</div>
+                <div class="oa-step-content">
+                  <div class="oa-step-title">Identify Risks</div>
+                  <div class="oa-step-desc">
+                    For each threat scenario, identify the specific risks to the
+                    information asset — mapping scenario to consequence across
+                    all relevant impact areas.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="oa-phase">
+            <div
+              class="oa-phase-header"
+              style="background: rgba(239, 68, 68, 0.06)"
+            >
+              <div class="oa-phase-label">Phase 4 — Mitigate Risks</div>
+              <div class="oa-phase-sub">
+                Analyse, prioritise, and select mitigation approaches
+              </div>
+            </div>
+            <div class="oa-steps">
+              <div class="oa-step">
+                <div class="oa-step-label">Step 7</div>
+                <div class="oa-step-content">
+                  <div class="oa-step-title">Analyse Risks</div>
+                  <div class="oa-step-desc">
+                    Score each risk against the impact criteria established in
+                    Step 1. Calculate a relative risk score using the
+                    qualitative measurement criteria. Assign a probability
+                    rating. This produces a risk profile that can be compared
+                    and prioritised.
+                  </div>
+                </div>
+              </div>
+              <div class="oa-step">
+                <div class="oa-step-label">Step 8</div>
+                <div class="oa-step-content">
+                  <div class="oa-step-title">Select Mitigation Approach</div>
+                  <div class="oa-step-desc">
+                    For each risk, select the appropriate response: mitigate
+                    (reduce probability or impact), defer (accept for now,
+                    revisit), accept (document and accept within appetite).
+                    Document rationale for each decision.
+                  </div>
+                  <div class="oa-step-ws">
+                    Worksheet 10 — Information Asset Risks
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-      <div style="display:flex;flex-direction:column;gap:8px;padding-top:20px;">
-        <div style="font-size:0.77rem;font-weight:700;color:var(--text);margin-bottom:4px;">The Four Scenarios — Risk is a Product of Both</div>
-        <div style="font-size:0.72rem;color:var(--text-muted);line-height:1.55;padding:8px 12px;background:rgba(239,68,68,0.04);border:1px solid rgba(239,68,68,0.2);border-radius:6px;"><strong style="color:var(--red);">High probability, high impact</strong> — Top priority. Immediate treatment required. Represents the greatest threat to organisational continuity.</div>
-        <div style="font-size:0.72rem;color:var(--text-muted);line-height:1.55;padding:8px 12px;background:rgba(245,158,11,0.04);border:1px solid rgba(245,158,11,0.2);border-radius:6px;"><strong style="color:var(--amber);">High probability, low impact</strong> — Frequent nuisance events. Cost of treatment must be weighed against cumulative impact.</div>
-        <div style="font-size:0.72rem;color:var(--text-muted);line-height:1.55;padding:8px 12px;background:rgba(245,158,11,0.04);border:1px solid rgba(245,158,11,0.2);border-radius:6px;"><strong style="color:var(--amber);">Low probability, high impact</strong> — Low frequency but potentially catastrophic. Cannot be ignored — requires contingency planning.</div>
-        <div style="font-size:0.72rem;color:var(--text-muted);line-height:1.55;padding:8px 12px;background:rgba(16,185,129,0.04);border:1px solid rgba(16,185,129,0.2);border-radius:6px;"><strong style="color:var(--green);">Low probability, low impact</strong> — Monitor and accept. Cost of treatment exceeds likely impact.</div>
-      </div>
-    </div>
-  </div>
 
-  <!-- SECTION 7: Risk Calculation Formulae -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">07</span>
-      <div class="section-title">Risk Calculation — Quantitative Formulae</div>
-      <div class="section-meta">EF · SLE · ARO · ALE</div>
-    </div>
-    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">Quantitative risk assessment assigns financial values to risk, enabling cost-benefit analysis of controls. These four formulae build on each other to produce the Annualised Loss Expectancy — the expected financial cost of a risk event on an annual basis.</p>
-    <div class="formula-chain">
-      <div class="formula-box">
-        <div class="formula-box-title">EF</div>
-        <div class="formula-box-sub">Exposure Factor</div>
-      </div>
-      <div class="formula-op">×</div>
-      <div class="formula-box">
-        <div class="formula-box-title">Asset Value</div>
-        <div class="formula-box-sub">£ value of asset</div>
-      </div>
-      <div class="formula-op">=</div>
-      <div class="formula-box">
-        <div class="formula-box-title">SLE</div>
-        <div class="formula-box-sub">Single Loss Expectancy</div>
-      </div>
-      <div class="formula-op">×</div>
-      <div class="formula-box">
-        <div class="formula-box-title">ARO</div>
-        <div class="formula-box-sub">Annualised Rate of Occurrence</div>
-      </div>
-      <div class="formula-op">=</div>
-      <div class="formula-box" style="background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.3);">
-        <div class="formula-box-title" style="color:var(--red);">ALE</div>
-        <div class="formula-box-sub">Annualised Loss Expectancy</div>
-      </div>
-    </div>
-    <div class="formulae-detail">
-      <div class="formula-row">
-        <div>
-          <div class="formula-abbr">EF — Exposure Factor</div>
-          <div class="formula-name">The percentage of an asset's value that would be lost in a single risk event</div>
+      <!-- SECTION 11: OCTAVE Allegro Worksheets 1–6 -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">11</span>
+          <div class="section-title">
+            OCTAVE Allegro — Worksheets 1 to 6 (Step 1: Risk Measurement
+            Criteria)
+          </div>
+          <div class="section-meta">6 IMPACT AREAS</div>
         </div>
-        <div class="formula-eg">Example: A fire destroys 30% of a data centre → EF = 30% (0.3)</div>
-      </div>
-      <div class="formula-row">
-        <div>
-          <div class="formula-abbr">SLE — Single Loss Expectancy</div>
-          <div class="formula-name">The financial loss from a single occurrence of the risk event: EF × Asset Value</div>
+        <p
+          style="
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            line-height: 1.7;
+          "
+        >
+          Worksheets 1 to 6 (plus an optional 7th) each address one impact area.
+          For each area, the organisation defines what constitutes Low,
+          Moderate, and High impact — calibrated to their specific mission,
+          client base, and risk appetite. These definitions are used to score
+          all risks throughout the assessment.
+        </p>
+        <div
+          style="
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 8px;
+          "
+        >
+          The Six Standard Impact Areas
         </div>
-        <div class="formula-eg">0.3 × £100,000 = £30,000 per event</div>
-      </div>
-      <div class="formula-row">
-        <div>
-          <div class="formula-abbr">ARO — Annualised Rate of Occurrence</div>
-          <div class="formula-name">How frequently the event occurs per year: never = 0, once/year = 1, once/10 years = 0.1</div>
+        <div class="impact-pills">
+          <span class="impact-pill ip-1"
+            >1 · Reputation & Customer Confidence</span
+          >
+          <span class="impact-pill ip-2">2 · Financial</span>
+          <span class="impact-pill ip-3">3 · Productivity</span>
+          <span class="impact-pill ip-4">4 · Health & Safety</span>
+          <span class="impact-pill ip-5">5 · Fines & Legal Penalties</span>
+          <span class="impact-pill ip-6"
+            >6 · Other (Organisation-Specific)</span
+          >
         </div>
-        <div class="formula-eg">Occurs once every 2 years → ARO = 0.5</div>
-      </div>
-      <div class="formula-row">
-        <div>
-          <div class="formula-abbr">ALE — Annualised Loss Expectancy</div>
-          <div class="formula-name">Expected annual cost of the risk: SLE × ARO. This is the key figure for cost-benefit analysis of controls.</div>
+        <div style="margin-top: 14px">
+          <div
+            style="
+              font-size: 0.76rem;
+              font-weight: 600;
+              color: var(--text);
+              margin-bottom: 10px;
+            "
+          >
+            Example: Worksheet 1 — Reputation and Customer Confidence
+          </div>
+          <div
+            style="
+              background: var(--surface);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              overflow: hidden;
+            "
+          >
+            <table class="ws-table">
+              <thead>
+                <tr>
+                  <th style="width: 180px">Impact Area</th>
+                  <th class="ws-impact-low">Low</th>
+                  <th class="ws-impact-mod">Moderate</th>
+                  <th class="ws-impact-high">High</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Reputation</td>
+                  <td class="ws-impact-low">
+                    Minimally affected; little or no effort or expense required
+                    to recover.
+                  </td>
+                  <td class="ws-impact-mod">
+                    Damaged, with some effort and expense required to recover.
+                  </td>
+                  <td class="ws-impact-high">
+                    Irrevocably destroyed or permanently damaged.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Customer Loss</td>
+                  <td class="ws-impact-low">
+                    Less than ___% reduction in customers due to loss of
+                    confidence
+                  </td>
+                  <td class="ws-impact-mod">
+                    ___% to ___% reduction in customers due to loss of
+                    confidence
+                  </td>
+                  <td class="ws-impact-high">
+                    More than ___% reduction in customers due to loss of
+                    confidence
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div
+            style="
+              margin-top: 8px;
+              font-size: 0.73rem;
+              color: var(--text-muted);
+              line-height: 1.6;
+              background: rgba(59, 130, 246, 0.04);
+              border: 1px solid rgba(59, 130, 246, 0.2);
+              border-radius: 6px;
+              padding: 10px 14px;
+            "
+          >
+            <strong style="color: var(--text)">PLUM note:</strong> The
+            percentage thresholds for customer loss are deliberately left blank
+            — each organisation must set their own thresholds based on their
+            client base and financial model. For PLUM, with zero-tolerance MoD
+            and CNI clients, the threshold for "High" customer loss impact would
+            be set significantly lower than for a consumer-facing business.
+          </div>
         </div>
-        <div class="formula-eg">£30,000 × 0.5 = £15,000/year → A control costing &lt;£15k/year is cost-justified</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 8: Risk Appetite and Modelling -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">08</span>
-      <div class="section-title">Risk Appetite and Modelling — High-Level Considerations</div>
-      <div class="section-meta">4 CONSIDERATIONS</div>
-    </div>
-    <div class="appetite-grid">
-      <div class="app-card" style="--c:#3b82f6">
-        <div class="app-num">01</div>
-        <div class="app-title">Risk Appetite</div>
-        <div class="app-desc">The amount and type of risk an organisation is willing to accept in pursuit of its objectives. Risk appetite is set at board level and determines which risks require treatment and which can be accepted. PLUM's MoD client base means risk appetite is typically very low for data confidentiality and integrity risks.</div>
-      </div>
-      <div class="app-card" style="--c:#14b8a6">
-        <div class="app-num">02</div>
-        <div class="app-title">Organisational Complexity</div>
-        <div class="app-desc">The real world is complex — managing all elements of cyber risk is difficult. Risk management methods model this complexity to make it tractable. No model is perfect; all models involve simplification. The value is in the structured thinking, not just the output numbers.</div>
-      </div>
-      <div class="app-card" style="--c:#8b5cf6">
-        <div class="app-num">03</div>
-        <div class="app-title">Decision Making</div>
-        <div class="app-desc">Risk management helps organisations see alternatives and evaluate trade-offs — it is fundamentally a decision-support tool, not just a compliance exercise. Better risk visibility leads to better decisions about resource allocation, control investment, and strategic direction.</div>
-      </div>
-      <div class="app-card" style="--c:#f59e0b">
-        <div class="app-num">04</div>
-        <div class="app-title">Resource Management</div>
-        <div class="app-desc">Organisations must manage limited resources. Risk management provides the framework for prioritising where to invest security resources for maximum impact — not all risks can be fully treated, and resource allocation decisions require explicit risk trade-offs.</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 9: OCTAVE Allegro Overview -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">09</span>
-      <div class="section-title">OCTAVE Allegro — Risk Methodology Overview</div>
-      <div class="section-meta">FRAMEWORK</div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
-      <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--blue);border-radius:8px;padding:13px 16px;">
-        <div style="font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:6px;">What is OCTAVE Allegro?</div>
-        <div style="font-size:0.73rem;color:var(--text-muted);line-height:1.6;">A structured risk methodology developed by CERT/CMU, designed for use in small to medium-sized organisations. It provides a comprehensive, step-by-step framework for assessing and managing information security risks based on real business scenarios — not just technical vulnerabilities.</div>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--teal);border-radius:8px;padding:13px 16px;">
-        <div style="font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:6px;">Key Characteristics</div>
-        <div style="font-size:0.73rem;color:var(--text-muted);line-height:1.6;display:flex;flex-direction:column;gap:3px;">
-          <span>→ Not a "finger in the air" estimation — component parts of risk are explicitly calculated</span>
-          <span>→ Based on real business scenarios, not abstract threat categories</span>
-          <span>→ All outputs captured in a series of standardised worksheets</span>
-          <span>→ Shows all elements of how risk is measured and managed</span>
-          <span>→ Walks through each element of the framework systematically</span>
+        <div
+          style="
+            margin-top: 12px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 6px;
+          "
+        >
+          Additional Principles for Worksheets 1–6
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SECTION 10: OCTAVE Allegro Roadmap — 8 Steps -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">10</span>
-      <div class="section-title">OCTAVE Allegro Roadmap — 4 Phases, 8 Steps</div>
-      <div class="section-meta">FULL ROADMAP</div>
-    </div>
-    <div class="oa-phases">
-
-      <div class="oa-phase">
-        <div class="oa-phase-header" style="background:rgba(59,130,246,0.06);">
-          <div class="oa-phase-label">Phase 1 — Establish Drivers</div>
-          <div class="oa-phase-sub">Develop organisational risk measurement criteria</div>
-        </div>
-        <div class="oa-steps">
-          <div class="oa-step">
-            <div class="oa-step-label">Step 1</div>
-            <div class="oa-step-content">
-              <div class="oa-step-title">Establish Risk Measurement Criteria</div>
-              <div class="oa-step-desc">Define the qualitative impact criteria that will be used throughout the assessment — across all six impact areas. This step MUST be completed first as it calibrates all subsequent risk scoring. The criteria must reflect the organisation's actual risk appetite and mission priorities.</div>
-              <div class="oa-step-ws">Worksheets 1–7 (one per impact area)</div>
-            </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div
+            style="
+              font-size: 0.73rem;
+              color: var(--text-muted);
+              line-height: 1.55;
+              padding: 8px 12px;
+              border-left: 2px solid var(--blue);
+              background: var(--surface);
+              border-radius: 0 6px 6px 0;
+            "
+          >
+            Focus on impact areas most significant to the organisation's
+            business mission and objectives — not all impact areas will carry
+            equal weight for every organisation.
+          </div>
+          <div
+            style="
+              font-size: 0.73rem;
+              color: var(--text-muted);
+              line-height: 1.55;
+              padding: 8px 12px;
+              border-left: 2px solid var(--teal);
+              background: var(--surface);
+              border-radius: 0 6px 6px 0;
+            "
+          >
+            Organisations should identify industry averages for similar
+            businesses when setting thresholds — this provides an external
+            benchmark for calibrating what "Low", "Moderate" and "High" mean in
+            practice.
           </div>
         </div>
       </div>
 
-      <div class="oa-phase">
-        <div class="oa-phase-header" style="background:rgba(20,184,166,0.06);">
-          <div class="oa-phase-label">Phase 2 — Profile Assets</div>
-          <div class="oa-phase-sub">Understand information assets and their environment</div>
+      <!-- SECTION 12: PLUM Application Exercise -->
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">12</span>
+          <div class="section-title">
+            PLUM Application Exercise — OCTAVE Allegro Worksheets 1–5
+          </div>
+          <div class="section-meta">APP. EX.</div>
         </div>
-        <div class="oa-steps">
-          <div class="oa-step">
-            <div class="oa-step-label">Step 2</div>
-            <div class="oa-step-content">
-              <div class="oa-step-title">Develop Information Asset Profile</div>
-              <div class="oa-step-desc">Identify and describe the critical information assets to be assessed. Document what the asset is, why it is important, who owns it, and what security requirements apply (confidentiality, integrity, availability priorities).</div>
-            </div>
+        <div class="plum-box">
+          <div class="plum-scenario">Scenario</div>
+          <div class="plum-text">
+            Prior to your arrival at PLUM, Risk Management processes were not
+            being implemented. Recognising your knowledge of risk assessment,
+            PLUM has asked you to begin undertaking a risk assessment using the
+            OCTAVE Allegro methodology.
           </div>
-          <div class="oa-step">
-            <div class="oa-step-label">Step 3</div>
-            <div class="oa-step-content">
-              <div class="oa-step-title">Identify Information Asset Containers</div>
-              <div class="oa-step-desc">Map where the asset is stored, transported, and processed — physical and digital locations. Containers include servers, laptops, networks, people, and third-party systems. Each container represents a potential exposure point.</div>
-              <div class="oa-step-ws">Worksheets 8, 9a, 9b, 9c</div>
-            </div>
-          </div>
+          <ul class="plum-tasks">
+            <li>
+              <strong>Task 1:</strong> Use example sheets 1 to 5 to identify and
+              define the impact criteria for each of the five standard impact
+              areas — calibrated to PLUM's specific client base and risk
+              appetite.
+            </li>
+            <li>
+              <strong>Task 2:</strong> Worked examples are available to guide
+              the completion of each worksheet — use these as a reference, but
+              ensure your criteria reflect PLUM's actual context.
+            </li>
+            <li>
+              <strong>Task 3:</strong> Consider the areas of PLUM where this
+              risk assessment work could have the most impact — which
+              information assets, systems, or processes carry the highest risk?
+            </li>
+            <li>
+              <strong>Task 4:</strong> Document and articulate your rationale
+              for every choice you make — the reasoning behind risk criteria is
+              as important as the criteria themselves, especially when
+              presenting to board or client audiences.
+            </li>
+          </ul>
         </div>
-      </div>
-
-      <div class="oa-phase">
-        <div class="oa-phase-header" style="background:rgba(245,158,11,0.06);">
-          <div class="oa-phase-label">Phase 3 — Identify and Analyse Threats</div>
-          <div class="oa-phase-sub">Document threat scenarios and identify risks</div>
-        </div>
-        <div class="oa-steps">
-          <div class="oa-step">
-            <div class="oa-step-label">Step 4</div>
-            <div class="oa-step-content">
-              <div class="oa-step-title">Identify Areas of Concern</div>
-              <div class="oa-step-desc">For each container identified in Step 3, identify the conditions or situations that could lead to harm. These are not yet full threat scenarios — they are the "seeds" from which threat scenarios will be developed.</div>
-            </div>
-          </div>
-          <div class="oa-step">
-            <div class="oa-step-label">Step 5</div>
-            <div class="oa-step-content">
-              <div class="oa-step-title">Identify Threat Scenarios</div>
-              <div class="oa-step-desc">Develop detailed threat scenarios for each area of concern — describing the actor, means, motive, and likely outcome. Scenarios are the core analysis unit of OCTAVE Allegro.</div>
-              <div class="oa-step-ws">Worksheet 10 — Threat Scenario Questionnaire 1, 2 & 3</div>
-            </div>
-          </div>
-          <div class="oa-step">
-            <div class="oa-step-label">Step 6</div>
-            <div class="oa-step-content">
-              <div class="oa-step-title">Identify Risks</div>
-              <div class="oa-step-desc">For each threat scenario, identify the specific risks to the information asset — mapping scenario to consequence across all relevant impact areas.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="oa-phase">
-        <div class="oa-phase-header" style="background:rgba(239,68,68,0.06);">
-          <div class="oa-phase-label">Phase 4 — Mitigate Risks</div>
-          <div class="oa-phase-sub">Analyse, prioritise, and select mitigation approaches</div>
-        </div>
-        <div class="oa-steps">
-          <div class="oa-step">
-            <div class="oa-step-label">Step 7</div>
-            <div class="oa-step-content">
-              <div class="oa-step-title">Analyse Risks</div>
-              <div class="oa-step-desc">Score each risk against the impact criteria established in Step 1. Calculate a relative risk score using the qualitative measurement criteria. Assign a probability rating. This produces a risk profile that can be compared and prioritised.</div>
-            </div>
-          </div>
-          <div class="oa-step">
-            <div class="oa-step-label">Step 8</div>
-            <div class="oa-step-content">
-              <div class="oa-step-title">Select Mitigation Approach</div>
-              <div class="oa-step-desc">For each risk, select the appropriate response: mitigate (reduce probability or impact), defer (accept for now, revisit), accept (document and accept within appetite). Document rationale for each decision.</div>
-              <div class="oa-step-ws">Worksheet 10 — Information Asset Risks</div>
-            </div>
-          </div>
+        <div
+          style="
+            background: rgba(245, 158, 11, 0.04);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            border-radius: 6px;
+            padding: 10px 14px;
+            font-size: 0.73rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+          "
+        >
+          <strong style="color: var(--text)">Note:</strong> Worksheet 6 is
+          provided for reference only — it shows what the completed worksheet
+          looks like and does not need to be completed as part of this exercise.
         </div>
       </div>
 
-    </div>
-  </div>
-
-  <!-- SECTION 11: OCTAVE Allegro Worksheets 1–6 -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">11</span>
-      <div class="section-title">OCTAVE Allegro — Worksheets 1 to 6 (Step 1: Risk Measurement Criteria)</div>
-      <div class="section-meta">6 IMPACT AREAS</div>
-    </div>
-    <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:12px;line-height:1.7;">Worksheets 1 to 6 (plus an optional 7th) each address one impact area. For each area, the organisation defines what constitutes Low, Moderate, and High impact — calibrated to their specific mission, client base, and risk appetite. These definitions are used to score all risks throughout the assessment.</p>
-    <div style="font-size:0.76rem;font-weight:600;color:var(--text);margin-bottom:8px;">The Six Standard Impact Areas</div>
-    <div class="impact-pills">
-      <span class="impact-pill ip-1">1 · Reputation & Customer Confidence</span>
-      <span class="impact-pill ip-2">2 · Financial</span>
-      <span class="impact-pill ip-3">3 · Productivity</span>
-      <span class="impact-pill ip-4">4 · Health & Safety</span>
-      <span class="impact-pill ip-5">5 · Fines & Legal Penalties</span>
-      <span class="impact-pill ip-6">6 · Other (Organisation-Specific)</span>
-    </div>
-    <div style="margin-top:14px;">
-      <div style="font-size:0.76rem;font-weight:600;color:var(--text);margin-bottom:10px;">Example: Worksheet 1 — Reputation and Customer Confidence</div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;overflow:hidden;">
-        <table class="ws-table">
-          <thead>
-            <tr>
-              <th style="width:180px;">Impact Area</th>
-              <th class="ws-impact-low">Low</th>
-              <th class="ws-impact-mod">Moderate</th>
-              <th class="ws-impact-high">High</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Reputation</td>
-              <td class="ws-impact-low">Minimally affected; little or no effort or expense required to recover.</td>
-              <td class="ws-impact-mod">Damaged, with some effort and expense required to recover.</td>
-              <td class="ws-impact-high">Irrevocably destroyed or permanently damaged.</td>
-            </tr>
-            <tr>
-              <td>Customer Loss</td>
-              <td class="ws-impact-low">Less than ___% reduction in customers due to loss of confidence</td>
-              <td class="ws-impact-mod">___% to ___% reduction in customers due to loss of confidence</td>
-              <td class="ws-impact-high">More than ___% reduction in customers due to loss of confidence</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="principle">
+        <strong>Session 1 — Unifying Principle:</strong> Risk is not the enemy —
+        unmanaged risk is. Every organisation operates in a risk landscape; the
+        question is not whether to accept risk, but which risks to accept, at
+        what level, and with what treatment in place. OCTAVE Allegro provides a
+        structured, systematic framework for answering those questions in a way
+        that is grounded in business reality, proportionate to organisational
+        context, and defensible to clients, regulators, and the board.
       </div>
-      <div style="margin-top:8px;font-size:0.73rem;color:var(--text-muted);line-height:1.6;background:rgba(59,130,246,0.04);border:1px solid rgba(59,130,246,0.2);border-radius:6px;padding:10px 14px;">
-        <strong style="color:var(--text);">PLUM note:</strong> The percentage thresholds for customer loss are deliberately left blank — each organisation must set their own thresholds based on their client base and financial model. For PLUM, with zero-tolerance MoD and CNI clients, the threshold for "High" customer loss impact would be set significantly lower than for a consumer-facing business.
+
+      <!-- Quiz Section -->
+      <div class="section" style="margin-top: 40px">
+        <div class="section-header">
+          <div class="section-title">🎯 Test Your Knowledge</div>
+          <div class="section-meta">5 QUESTIONS</div>
+        </div>
+        <div id="quiz-container"></div>
       </div>
-    </div>
-    <div style="margin-top:12px;font-size:0.76rem;font-weight:600;color:var(--text);margin-bottom:6px;">Additional Principles for Worksheets 1–6</div>
-    <div style="display:flex;flex-direction:column;gap:6px;">
-      <div style="font-size:0.73rem;color:var(--text-muted);line-height:1.55;padding:8px 12px;border-left:2px solid var(--blue);background:var(--surface);border-radius:0 6px 6px 0;">Focus on impact areas most significant to the organisation's business mission and objectives — not all impact areas will carry equal weight for every organisation.</div>
-      <div style="font-size:0.73rem;color:var(--text-muted);line-height:1.55;padding:8px 12px;border-left:2px solid var(--teal);background:var(--surface);border-radius:0 6px 6px 0;">Organisations should identify industry averages for similar businesses when setting thresholds — this provides an external benchmark for calibrating what "Low", "Moderate" and "High" mean in practice.</div>
-    </div>
-  </div>
 
-  <!-- SECTION 12: PLUM Application Exercise -->
-  <div class="section">
-    <div class="section-header">
-      <span class="section-num">12</span>
-      <div class="section-title">PLUM Application Exercise — OCTAVE Allegro Worksheets 1–5</div>
-      <div class="section-meta">APP. EX.</div>
-    </div>
-    <div class="plum-box">
-      <div class="plum-scenario">Scenario</div>
-      <div class="plum-text">Prior to your arrival at PLUM, Risk Management processes were not being implemented. Recognising your knowledge of risk assessment, PLUM has asked you to begin undertaking a risk assessment using the OCTAVE Allegro methodology.</div>
-      <ul class="plum-tasks">
-        <li><strong>Task 1:</strong> Use example sheets 1 to 5 to identify and define the impact criteria for each of the five standard impact areas — calibrated to PLUM's specific client base and risk appetite.</li>
-        <li><strong>Task 2:</strong> Worked examples are available to guide the completion of each worksheet — use these as a reference, but ensure your criteria reflect PLUM's actual context.</li>
-        <li><strong>Task 3:</strong> Consider the areas of PLUM where this risk assessment work could have the most impact — which information assets, systems, or processes carry the highest risk?</li>
-        <li><strong>Task 4:</strong> Document and articulate your rationale for every choice you make — the reasoning behind risk criteria is as important as the criteria themselves, especially when presenting to board or client audiences.</li>
-      </ul>
-    </div>
-    <div style="background:rgba(245,158,11,0.04);border:1px solid rgba(245,158,11,0.2);border-radius:6px;padding:10px 14px;font-size:0.73rem;color:var(--text-muted);line-height:1.6;">
-      <strong style="color:var(--text);">Note:</strong> Worksheet 6 is provided for reference only — it shows what the completed worksheet looks like and does not need to be completed as part of this exercise.
-    </div>
-  </div>
+      <script>
+        const quizQuestions = [
+          {
+            question: "What is OCTAVE Allegro primarily designed for?",
+            options: [
+              "Network penetration testing",
+              "Information asset-focused risk assessment",
+              "Financial auditing",
+              "Employee performance evaluation",
+            ],
+            correct: 1,
+            explanation:
+              "OCTAVE Allegro is a streamlined methodology focused on information asset risk assessment, suitable for organisations of any size.",
+          },
+          {
+            question: "What defines 'risk appetite' in risk management?",
+            options: [
+              "The total number of risks an organisation faces",
+              "The level of risk an organisation is willing to accept",
+              "The cost of implementing security controls",
+              "The frequency of risk assessments",
+            ],
+            correct: 1,
+            explanation:
+              "Risk appetite defines the amount and type of risk that an organisation is prepared to pursue, retain, or take to achieve objectives.",
+          },
+          {
+            question:
+              "What are the five standard impact areas in OCTAVE Allegro?",
+            options: [
+              "Technical, Financial, Legal, Marketing, HR",
+              "Safety, Financial, Reputation, Productivity, Legal",
+              "Infrastructure, Data, Personnel, Processes, Communication",
+              "Hardware, Software, Network, Cloud, Mobile",
+            ],
+            correct: 1,
+            explanation:
+              "OCTAVE Allegro uses Safety & Health, Financial, Reputation, Productivity, and Fines & Legal as the five standard impact areas.",
+          },
+          {
+            question: "What is an 'asset container' in risk assessment?",
+            options: [
+              "A physical safe for storing assets",
+              "A location where information assets are stored, processed, or transported",
+              "A software container for applications",
+              "A budget allocation for asset management",
+            ],
+            correct: 1,
+            explanation:
+              "Asset containers are technical, physical, or people locations where information assets reside, such as servers, filing cabinets, or staff knowledge.",
+          },
+          {
+            question:
+              "How many worksheets does the OCTAVE Allegro process include?",
+            options: [
+              "5 worksheets",
+              "8 worksheets",
+              "10 worksheets",
+              "12 worksheets",
+            ],
+            correct: 2,
+            explanation:
+              "OCTAVE Allegro includes 10 worksheets covering risk criteria, asset profiling, threat scenarios, risk calculation, and treatment planning.",
+          },
+        ];
 
-  <div class="principle">
-    <strong>Session 1 — Unifying Principle:</strong> Risk is not the enemy — unmanaged risk is. Every organisation operates in a risk landscape; the question is not whether to accept risk, but which risks to accept, at what level, and with what treatment in place. OCTAVE Allegro provides a structured, systematic framework for answering those questions in a way that is grounded in business reality, proportionate to organisational context, and defensible to clients, regulators, and the board.
-  </div>
+        function createQuiz() {
+          const container = document.getElementById("quiz-container");
+          let html =
+            '<div style="display:flex;flex-direction:column;gap:20px;">';
+          quizQuestions.forEach((q, i) => {
+            html += `<div class="quiz-question" style="background:rgba(99,102,241,0.03);border:1px solid rgba(99,102,241,0.15);border-radius:8px;padding:20px;">
+          <div style="font-weight:600;color:var(--text);margin-bottom:15px;">${i + 1}. ${q.question}</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">`;
+            q.options.forEach((opt, j) => {
+              html += `<label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;border-radius:6px;border:1px solid rgba(99,102,241,0.1);transition:all 0.2s;">
+            <input type="radio" name="q${i}" value="${j}" style="accent-color:var(--purple);">
+            <span style="color:var(--text-muted);">${opt}</span>
+          </label>`;
+            });
+            html += `</div><div class="feedback" style="display:none;margin-top:15px;padding:12px;border-radius:6px;"></div></div>`;
+          });
+          html +=
+            '</div><button onclick="checkAnswers()" style="margin-top:25px;padding:15px 30px;background:linear-gradient(135deg,var(--purple),var(--blue));color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;width:100%;">Check Answers</button>';
+          html +=
+            '<div id="quiz-result" style="display:none;margin-top:20px;padding:20px;border-radius:8px;text-align:center;"></div>';
+          container.innerHTML = html;
+        }
 
-</div>
-</body>
+        function checkAnswers() {
+          let score = 0;
+          quizQuestions.forEach((q, i) => {
+            const selected = document.querySelector(
+              `input[name="q${i}"]:checked`,
+            );
+            const feedback = document.querySelectorAll(".feedback")[i];
+            const questionDiv = document.querySelectorAll(".quiz-question")[i];
+            if (selected && parseInt(selected.value) === q.correct) {
+              score++;
+              feedback.innerHTML = `<span style="color:#10b981;">✓ Correct!</span> ${q.explanation}`;
+              feedback.style.background = "rgba(16,185,129,0.1)";
+              questionDiv.style.borderColor = "#10b981";
+            } else {
+              feedback.innerHTML = `<span style="color:#ef4444;">✗ Incorrect.</span> ${q.explanation}`;
+              feedback.style.background = "rgba(239,68,68,0.1)";
+              questionDiv.style.borderColor = "#ef4444";
+            }
+            feedback.style.display = "block";
+          });
+          const result = document.getElementById("quiz-result");
+          const percentage = (score / quizQuestions.length) * 100;
+          result.style.display = "block";
+          result.style.background =
+            percentage >= 70 ? "rgba(16,185,129,0.1)" : "rgba(239,68,68,0.1)";
+          result.innerHTML = `<div style="font-size:1.5rem;font-weight:700;color:${percentage >= 70 ? "#10b981" : "#ef4444"};">${score}/${quizQuestions.length}</div><div style="color:var(--text-muted);">You scored ${percentage}%</div>`;
+        }
+
+        createQuiz();
+      </script>
+    </div>
+  </body>
 </html>

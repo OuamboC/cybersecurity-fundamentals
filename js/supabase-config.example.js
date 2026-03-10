@@ -81,7 +81,8 @@ async function getOrCreateProfile(user) {
       .from("user_profiles")
       .insert({
         user_id: user.id,
-        display_name: user.user_metadata?.full_name || user.email?.split("@")[0],
+        display_name:
+          user.user_metadata?.full_name || user.email?.split("@")[0],
         avatar_url: user.user_metadata?.avatar_url,
         total_exercises: 0,
         exercises_correct: 0,
@@ -135,7 +136,9 @@ async function updateUserStats(userId, isCorrect) {
 
   let newStreak = current.streak_count;
   if (lastActivity !== today) {
-    const yesterday = new Date(Date.now() - 86400000).toISOString().split("T")[0];
+    const yesterday = new Date(Date.now() - 86400000)
+      .toISOString()
+      .split("T")[0];
     newStreak = lastActivity === yesterday ? current.streak_count + 1 : 1;
   }
 
@@ -158,7 +161,13 @@ async function updateUserStats(userId, isCorrect) {
 // EXERCISE TRACKING
 // ============================================
 
-async function saveExerciseAttempt(userId, exerciseId, isCorrect, userAnswer, timeTaken = null) {
+async function saveExerciseAttempt(
+  userId,
+  exerciseId,
+  isCorrect,
+  userAnswer,
+  timeTaken = null,
+) {
   const { error } = await supabase.from("exercise_attempts").insert({
     user_id: userId,
     exercise_id: exerciseId,
@@ -200,7 +209,13 @@ async function getExerciseHistory(userId, exerciseId = null) {
 // EXAM TRACKING
 // ============================================
 
-async function saveExamAttempt(userId, score, totalQuestions, timeTaken, passed) {
+async function saveExamAttempt(
+  userId,
+  score,
+  totalQuestions,
+  timeTaken,
+  passed,
+) {
   const { data, error } = await supabase
     .from("exam_attempts")
     .insert({

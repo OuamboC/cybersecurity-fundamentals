@@ -1,0 +1,1209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Security Governance: An Introduction — Session 1</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
+      :root {
+        --bg: #ffffff;
+        --surface: #f8f9fc;
+        --surface2: #f1f4f8;
+        --border: #e2e8f0;
+        --text: #0f172a;
+        --text-muted: #475569;
+        --text-dim: #94a3b8;
+        --blue: #3b82f6;
+        --green: #10b981;
+        --red: #ef4444;
+        --amber: #f59e0b;
+        --purple: #8b5cf6;
+        --teal: #14b8a6;
+        --orange: #f97316;
+        --indigo: #6366f1;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        font-family: "Inter", sans-serif;
+        color: var(--text);
+        min-height: 100vh;
+        padding: 40px 24px;
+        font-size: 14px;
+        line-height: 1.6;
+      }
+      .wrapper {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .page-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        margin-bottom: 36px;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+      }
+      .breadcrumb {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        color: var(--text-dim);
+        letter-spacing: 0.05em;
+        margin-bottom: 8px;
+      }
+      .breadcrumb span {
+        color: var(--blue);
+      }
+      .page-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.02em;
+      }
+      .page-meta {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .header-pill {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        padding: 4px 12px;
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+        border-radius: 4px;
+        white-space: nowrap;
+        margin-top: 4px;
+      }
+
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .section-title {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: var(--text);
+      }
+      .section-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        padding: 2px 7px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 3px;
+      }
+      .section-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        color: var(--text-dim);
+        margin-left: auto;
+      }
+
+      .intro {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 16px 20px;
+        margin-bottom: 32px;
+        font-size: 0.81rem;
+        color: var(--text-muted);
+        line-height: 1.75;
+      }
+      .intro strong {
+        color: var(--text);
+      }
+
+      /* Definition box */
+      .def-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .def-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .def-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .def-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+      .def-item::before {
+        content: "•";
+        color: var(--blue);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .def-sub {
+        margin-left: 20px;
+        margin-top: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .def-sub-item {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .def-sub-item::before {
+        content: "›";
+        color: var(--teal);
+        font-weight: 700;
+      }
+
+      /* Two-col def cards (Governance / Compliance) */
+      .def-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+        margin-bottom: 14px;
+      }
+      .def-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 16px 18px;
+      }
+      .def-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 8px;
+      }
+      .def-card-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+      .def-card-badge {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        padding: 3px 8px;
+        border-radius: 4px;
+      }
+      .def-quote {
+        font-size: 0.75rem;
+        font-style: italic;
+        color: var(--text-muted);
+        margin-bottom: 10px;
+        line-height: 1.6;
+      }
+      .def-sub-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+      }
+      .dash-list {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        list-style: none;
+      }
+      .dash-list li {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        line-height: 1.5;
+      }
+      .dash-list li::before {
+        content: "–";
+        color: var(--teal);
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+
+      /* Info box (left border) */
+      .info-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-bottom: 14px;
+      }
+      .info-title {
+        font-size: 0.88rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .info-icon {
+        font-size: 1.1rem;
+      }
+      .info-content {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.7;
+        margin-bottom: 12px;
+      }
+      .info-points {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .info-point {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .info-point::before {
+        content: "→";
+        color: var(--blue);
+        font-weight: 700;
+      }
+
+      /* Why-style grid (2 col, left border cards) */
+      .why-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+      }
+      .why-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--c, var(--blue));
+        border-radius: 8px;
+        padding: 16px 18px;
+      }
+      .why-card-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .why-card-icon {
+        font-size: 1rem;
+      }
+      .why-card-desc {
+        font-size: 0.74rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+      }
+
+      /* Compare table */
+      .compare-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.74rem;
+        margin-bottom: 14px;
+      }
+      .compare-table th {
+        background: var(--teal);
+        color: #fff;
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 10px 12px;
+        text-align: left;
+      }
+      .compare-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+        line-height: 1.55;
+      }
+      .compare-table tr:nth-child(even) {
+        background: var(--surface);
+      }
+      .compare-table td:first-child {
+        font-weight: 700;
+        color: var(--text);
+        width: 200px;
+      }
+      .neg {
+        color: var(--red);
+        font-weight: 600;
+      }
+      .pos {
+        color: var(--green);
+        font-weight: 600;
+      }
+
+      /* Lines of Defence */
+      .lod-wrap {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 20px;
+        overflow-x: auto;
+        margin-bottom: 14px;
+      }
+      .lod-label {
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+        text-align: center;
+      }
+      .lod-overarch {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 8px 12px;
+        text-align: center;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 10px;
+      }
+      .lod-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 56px 56px;
+        gap: 8px;
+        min-width: 600px;
+        align-items: stretch;
+      }
+      .lod-card {
+        background: var(--teal);
+        border-radius: 6px;
+        padding: 12px 14px;
+        color: #fff;
+      }
+      .lod-card.ext {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        padding: 10px 6px;
+        border-radius: 6px;
+      }
+      .lod-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        font-weight: 700;
+        opacity: 0.9;
+        margin-bottom: 4px;
+      }
+      .lod-card.ext .lod-num {
+        writing-mode: vertical-rl;
+        opacity: 1;
+        margin-bottom: 0;
+        font-size: 0.6rem;
+        letter-spacing: 0.04em;
+      }
+      .lod-title {
+        font-size: 0.76rem;
+        font-weight: 600;
+        line-height: 1.4;
+        margin-bottom: 6px;
+      }
+      .lod-items {
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      .lod-item {
+        font-size: 0.68rem;
+        opacity: 0.88;
+        line-height: 1.4;
+      }
+
+      /* Summary */
+      .summary-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+      }
+      .summary-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 12px;
+      }
+      .summary-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .summary-item {
+        display: flex;
+        gap: 10px;
+        font-size: 0.76rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .summary-item::before {
+        content: "✓";
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      /* Key list */
+      .key-list {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 18px 20px;
+        margin-top: 14px;
+      }
+      .key-item {
+        display: flex;
+        gap: 12px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .key-item:last-child {
+        border-bottom: none;
+      }
+      .key-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        min-width: 24px;
+        height: 24px;
+        background: var(--blue);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .key-text strong {
+        color: var(--text);
+      }
+
+      /* Back link */
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.72rem;
+        color: var(--text-dim);
+        text-decoration: none;
+        margin-top: 32px;
+        padding: 8px 0;
+        border-top: 1px solid var(--border);
+        width: 100%;
+      }
+      .back-link:hover {
+        color: var(--blue);
+      }
+
+      @media (max-width: 768px) {
+        .def-grid,
+        .why-grid {
+          grid-template-columns: 1fr;
+        }
+        .lod-grid {
+          grid-template-columns: 1fr;
+          min-width: auto;
+        }
+        .lod-card.ext {
+          writing-mode: horizontal-tb;
+        }
+      }
+
+      /* Reference document card */
+      .ref-card {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--blue);
+        border-radius: 8px;
+        padding: 16px 18px;
+        text-decoration: none;
+        color: inherit;
+        transition:
+          border-color 0.15s,
+          box-shadow 0.15s;
+        margin-bottom: 14px;
+      }
+      .ref-card:hover {
+        border-left-color: var(--blue);
+        box-shadow: 0 2px 10px rgba(59, 130, 246, 0.12);
+      }
+      .ref-icon {
+        font-size: 2rem;
+        flex-shrink: 0;
+      }
+      .ref-body {
+        flex: 1;
+      }
+      .ref-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.62rem;
+        color: var(--blue);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        margin-bottom: 3px;
+      }
+      .ref-title {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 3px;
+      }
+      .ref-desc {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .ref-action {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .ref-btn {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.65rem;
+        font-weight: 700;
+        padding: 5px 12px;
+        border-radius: 4px;
+        white-space: nowrap;
+      }
+      .ref-btn.view {
+        background: rgba(59, 130, 246, 0.1);
+        border: 1px solid rgba(59, 130, 246, 0.3);
+        color: var(--blue);
+      }
+      .ref-btn.dl {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- Header -->
+      <header class="page-header">
+        <div>
+          <div class="breadcrumb">
+            SECURITY BY DESIGN <span>→</span> GOVERNANCE &amp; COMPLIANCE
+          </div>
+          <h1 class="page-title">
+            Security Governance: An Introduction — Session 1
+          </h1>
+          <p class="page-meta">
+            Governance, Risk &amp; Compliance — definitions, the GRC model, and
+            Three Lines of Defence
+          </p>
+        </div>
+        <span class="header-pill">FT-PA2-T04-S01-GRC</span>
+      </header>
+
+      <!-- Intro -->
+      <div class="intro">
+        <strong>Session Focus:</strong> Understanding the foundations of
+        <strong>Governance, Risk and Compliance (GRC)</strong> — defining each
+        pillar, what an integrated GRC approach achieves, and the
+        <strong>Three Lines of Defence</strong> model for internal consistency
+        and oversight.
+      </div>
+
+      <!-- Section 1: What is Governance? -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <span class="section-title"
+            >Terminology: Governance &amp; Compliance</span
+          >
+          <span class="section-meta">DEFINITIONS</span>
+        </div>
+        <div class="def-grid">
+          <div class="def-card" style="--c: #14b8a6">
+            <div class="def-card-header">
+              <div class="def-card-title">What is Governance?</div>
+              <div
+                class="def-card-badge"
+                style="
+                  background: rgba(20, 184, 166, 0.1);
+                  border: 1px solid rgba(20, 184, 166, 0.3);
+                  color: var(--teal);
+                "
+              >
+                GOVERNANCE
+              </div>
+            </div>
+            <div class="def-quote">
+              "The action of governing a state, organisation, etc."
+            </div>
+            <div class="def-sub-label">
+              In the context of information / cyber security:
+            </div>
+            <ul class="dash-list">
+              <li>
+                Appropriate management and oversight of security activities
+              </li>
+              <li>Standardised approach to practices, communication, etc.</li>
+              <li>Design and implementation of policies, process, etc.</li>
+              <li>Assurance activities</li>
+              <li>And more…</li>
+            </ul>
+          </div>
+          <div class="def-card" style="--c: #8b5cf6">
+            <div class="def-card-header">
+              <div class="def-card-title">What is Compliance?</div>
+              <div
+                class="def-card-badge"
+                style="
+                  background: rgba(139, 92, 246, 0.1);
+                  border: 1px solid rgba(139, 92, 246, 0.3);
+                  color: var(--purple);
+                "
+              >
+                COMPLIANCE
+              </div>
+            </div>
+            <div class="def-quote">"The action of complying with…"</div>
+            <div class="def-sub-label">
+              In the context of information / cyber security:
+            </div>
+            <ul class="dash-list">
+              <li>Laws</li>
+              <li>Regulations</li>
+              <li>Standards</li>
+              <li>Policies</li>
+              <li>Processes</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: What is GRC -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <span class="section-title"
+            >Governance, Risk &amp; Compliance (GRC)</span
+          >
+          <span class="section-meta">INTEGRATED MODEL</span>
+        </div>
+        <div class="info-box" style="--c: var(--blue)">
+          <div class="info-title">
+            <span class="info-icon">🔗</span>What is GRC?
+          </div>
+          <div class="info-content">
+            "GRC is the integrated collection of capabilities that enable an
+            organization to reliably achieve objectives, address uncertainty and
+            act with integrity" — <strong>OCEG</strong>
+          </div>
+          <div class="info-points">
+            <div class="info-point">
+              Consolidates business approach to G, R and C activities
+            </div>
+            <div class="info-point">
+              May be applied to the whole organisation, not just InfoSec
+            </div>
+            <div class="info-point">
+              Done correctly, it should enhance the business' efficiency — not
+              burden it
+            </div>
+          </div>
+        </div>
+        <div class="why-grid">
+          <div class="why-card" style="--c: var(--blue)">
+            <div class="why-card-title">
+              <span class="why-card-icon">🏛️</span>Governance (G)
+            </div>
+            <div class="why-card-desc">
+              Oversight of security activities; policy and process design;
+              standardised communication; assurance activities.
+            </div>
+          </div>
+          <div class="why-card" style="--c: var(--teal)">
+            <div class="why-card-title">
+              <span class="why-card-icon">⚠️</span>Risk (R)
+            </div>
+            <div class="why-card-desc">
+              Identify and assess threats; address uncertainty; define risk
+              appetite and tolerance; mitigation and treatment strategies.
+            </div>
+          </div>
+          <div class="why-card" style="--c: var(--purple)">
+            <div class="why-card-title">
+              <span class="why-card-icon">✅</span>Compliance (C)
+            </div>
+            <div class="why-card-desc">
+              Adherence to laws, regulations, industry standards (ISO, NIST),
+              internal policies and processes, and audit requirements.
+            </div>
+          </div>
+          <div class="why-card" style="--c: var(--green)">
+            <div class="why-card-title">
+              <span class="why-card-icon">📈</span>Business Value
+            </div>
+            <div class="why-card-desc">
+              Improves organisational culture, reduces cost (time and monetary),
+              provides greater oversight and assurance.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Without vs With GRC -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <span class="section-title"
+            >Without a GRC Approach vs. With a GRC Approach</span
+          >
+          <span class="section-meta">CURRENT STATE / FUTURE STATE</span>
+        </div>
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>State</th>
+              <th>Characteristics</th>
+              <th>Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Without GRC — Current State</td>
+              <td>
+                Organisational and functional silos; disjointed strategy; lack
+                of visibility; poor integration; duplication of effort
+              </td>
+              <td>
+                <span class="neg"
+                  >✗ High costs, wasted resources, issues slip through the
+                  cracks, lack of integrity and effective oversight</span
+                >
+              </td>
+            </tr>
+            <tr>
+              <td>With GRC — Future State</td>
+              <td>
+                Integrated GRC strategy; effective oversight; integrated risk
+                and control activities; integrated reporting and analytics;
+                shared technology, services, methods, vocabulary
+              </td>
+              <td>
+                <span class="pos"
+                  >✓ Improves culture, reduces costs, provides greater oversight
+                  and assurance, acts with integrity</span
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Section 4: Three Lines of Defence -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <span class="section-title"
+            >Models for Compliance — Three Lines of Defence</span
+          >
+          <span class="section-meta">INTERNAL OVERSIGHT</span>
+        </div>
+        <div class="def-box" style="margin-bottom: 14px">
+          <div class="def-title">Why Three Lines of Defence?</div>
+          <div class="def-list">
+            <div class="def-item">
+              Organisations need
+              <strong>internal consistency and oversight</strong> to maintain
+              compliance
+            </div>
+            <div class="def-item">
+              The model separates operational controls from oversight and
+              independent assurance
+            </div>
+            <div class="def-item">
+              Each line has distinct responsibilities — preventing confusion and
+              gaps in accountability
+            </div>
+          </div>
+        </div>
+        <div class="lod-wrap">
+          <div class="lod-label">
+            Three Lines of Defence — under Senior Management oversight
+          </div>
+          <div class="lod-overarch">Senior Management</div>
+          <div class="lod-grid">
+            <div class="lod-card">
+              <div class="lod-num">1LoD</div>
+              <div class="lod-title">Operational Controls</div>
+              <div class="lod-items">
+                <div class="lod-item">Management Controls</div>
+                <div class="lod-item">Internal Control Measures</div>
+              </div>
+            </div>
+            <div class="lod-card">
+              <div class="lod-num">2LoD</div>
+              <div class="lod-title">Oversight Functions</div>
+              <div class="lod-items">
+                <div class="lod-item">Risk Management</div>
+                <div class="lod-item">Quality &amp; Compliance</div>
+              </div>
+            </div>
+            <div class="lod-card">
+              <div class="lod-num">3LoD</div>
+              <div class="lod-title">Independent Assurance</div>
+              <div class="lod-items">
+                <div class="lod-item">Internal Audit</div>
+                <div class="lod-item">Certifications</div>
+              </div>
+            </div>
+            <div class="lod-card ext">
+              <div class="lod-num">External Audit</div>
+            </div>
+            <div class="lod-card ext"><div class="lod-num">Regulator</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 5: Summary -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <span class="section-title">Session Summary</span>
+          <span class="section-meta">KEY TAKEAWAYS</span>
+        </div>
+        <div class="summary-box">
+          <div class="summary-title">
+            Governance, Risk and Compliance — So Far:
+          </div>
+          <div class="summary-list">
+            <div class="summary-item">
+              What Governance and Compliance mean in an InfoSec context
+            </div>
+            <div class="summary-item">What GRC is and the OCEG definition</div>
+            <div class="summary-item">
+              The business case for an integrated GRC approach
+            </div>
+            <div class="summary-item">
+              The Three Lines of Defence model for compliance oversight
+            </div>
+          </div>
+        </div>
+        <div class="key-list">
+          <div class="key-item">
+            <span class="key-num">1</span>
+            <span class="key-text"
+              ><strong>Governance</strong> — management and oversight of
+              security activities; policies, processes, assurance</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">2</span>
+            <span class="key-text"
+              ><strong>Compliance</strong> — adherence to laws, regulations,
+              standards, policies, and processes</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">3</span>
+            <span class="key-text"
+              ><strong>GRC</strong> — integrated G, R and C activities;
+              organisation-wide, not just InfoSec; enhances efficiency</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">4</span>
+            <span class="key-text"
+              ><strong>Without GRC:</strong> silos, duplication, high costs,
+              lack of oversight and integrity</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">5</span>
+            <span class="key-text"
+              ><strong>With GRC:</strong> integrated strategy, effective
+              oversight, reduced costs, improved culture and assurance</span
+            >
+          </div>
+          <div class="key-item">
+            <span class="key-num">6</span>
+            <span class="key-text"
+              ><strong>3 Lines of Defence:</strong> 1LoD (operational controls)
+              → 2LoD (risk/compliance oversight) → 3LoD (internal audit) +
+              External Audit + Regulator</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 6: Additional Resources -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <span class="section-title">Additional Resources</span>
+          <span class="section-meta">PRACTICE &amp; FURTHER READING</span>
+        </div>
+        <a
+          href="https://www.ncsc.gov.uk/collection/risk-management/cyber-security-governance"
+          target="_blank"
+          class="ref-card"
+        >
+          <div class="ref-icon">📘</div>
+          <div class="ref-body">
+            <div class="ref-label">NCSC · Reading</div>
+            <div class="ref-title">Introduction to Security Governance</div>
+            <div class="ref-desc">
+              NCSC guidance on cyber security governance — covering how
+              organisations should structure oversight, accountability, and
+              decision-making for security risk.
+            </div>
+          </div>
+          <div class="ref-action">
+            <span class="ref-btn view">Open ↗</span>
+          </div>
+        </a>
+        <a
+          href="https://portal.rangeforce.com/module/60089962857a3051f3a30375"
+          target="_blank"
+          class="ref-card"
+        >
+          <div class="ref-icon">🧪</div>
+          <div class="ref-body">
+            <div class="ref-label">RangeForce · Lab</div>
+            <div class="ref-title">
+              Introduction to Governance, Risk, and Compliance
+            </div>
+            <div class="ref-desc">
+              Hands-on RangeForce module introducing the core concepts of GRC —
+              governance structures, risk management practices, and compliance
+              requirements.
+            </div>
+          </div>
+          <div class="ref-action">
+            <span class="ref-btn view">Open ↗</span>
+          </div>
+        </a>
+        <a
+          href="https://portal.rangeforce.com/module/5fda73f1857a3051cea2fcad"
+          target="_blank"
+          class="ref-card"
+        >
+          <div class="ref-icon">🧪</div>
+          <div class="ref-body">
+            <div class="ref-label">RangeForce · Lab</div>
+            <div class="ref-title">Information Security Governance</div>
+            <div class="ref-desc">
+              Hands-on RangeForce module focused on information security
+              governance — roles, responsibilities, policies, and how governance
+              frameworks are applied in practice.
+            </div>
+          </div>
+          <div class="ref-action">
+            <span class="ref-btn view">Open ↗</span>
+          </div>
+        </a>
+      </section>
+
+      <!-- Section 7: Reference Document -->
+      <section class="section">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <span class="section-title">Reference Document</span>
+          <span class="section-meta">FURTHER READING</span>
+        </div>
+        <a href="Three_Lines_Model.pdf" target="_blank" class="ref-card">
+          <div class="ref-icon">📄</div>
+          <div class="ref-body">
+            <div class="ref-label">IIA · July 2020</div>
+            <div class="ref-title">
+              The IIA's Three Lines Model — An update of the Three Lines of
+              Defense
+            </div>
+            <div class="ref-desc">
+              The Institute of Internal Auditors (IIA) revised publication
+              covering all 6 principles of the Three Lines Model: governance,
+              governing body roles, first &amp; second line roles, third line
+              (internal audit) independence, and creating &amp; protecting
+              value. Includes the official model diagram and key role
+              relationships.
+            </div>
+          </div>
+          <div class="ref-action">
+            <span class="ref-btn view">View PDF ↗</span>
+            <span class="ref-btn dl">Download</span>
+          </div>
+        </a>
+      </section>
+
+      <a href="../index.html" class="back-link">&#8592; Back to Index</a>
+
+      <!-- Quiz Section -->
+      <div class="section" style="margin-top: 40px">
+        <div class="section-header">
+          <div class="section-title">🎯 Test Your Knowledge</div>
+          <div class="section-meta">5 QUESTIONS</div>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+
+      <script>
+        const quizQuestions = [
+          {
+            question: "What is the Three Lines Model designed to address?",
+            options: [
+              "Software development methodology",
+              "Governance structure for risk management and internal control",
+              "Network security architecture",
+              "Employee performance management",
+            ],
+            correct: 1,
+            explanation:
+              "The IIA's Three Lines Model defines governance structures for managing risk and internal control across organizations.",
+          },
+          {
+            question:
+              "What is the role of the First Line in the Three Lines Model?",
+            options: [
+              "Independent assurance",
+              "Setting overall policy",
+              "Owning and managing risks in day-to-day operations",
+              "External audit",
+            ],
+            correct: 2,
+            explanation:
+              "The First Line owns and manages risks through their operational activities and implements controls.",
+          },
+          {
+            question: "What distinguishes the Third Line from other lines?",
+            options: [
+              "It has operational responsibility",
+              "It provides independent assurance directly to the governing body",
+              "It writes security policies",
+              "It manages IT systems",
+            ],
+            correct: 1,
+            explanation:
+              "The Third Line (internal audit) provides independent, objective assurance directly to the governing body.",
+          },
+          {
+            question: "What is security governance primarily concerned with?",
+            options: [
+              "Writing code securely",
+              "Aligning security with business objectives and oversight",
+              "Installing firewalls",
+              "Training end users only",
+            ],
+            correct: 1,
+            explanation:
+              "Security governance ensures security activities align with business objectives and provides appropriate oversight.",
+          },
+          {
+            question:
+              "What is the ultimate responsibility of the Governing Body?",
+            options: [
+              "Daily operations",
+              "Technical implementation",
+              "Overall accountability for governance including risk oversight",
+              "Writing procedures",
+            ],
+            correct: 2,
+            explanation:
+              "The Governing Body is ultimately accountable for governance, including setting direction and ensuring adequate risk management.",
+          },
+        ];
+
+        function createQuiz() {
+          const container = document.getElementById("quiz-container");
+          let html =
+            '<div style="display:flex;flex-direction:column;gap:20px;">';
+          quizQuestions.forEach((q, i) => {
+            html += `<div class="quiz-question" style="background:rgba(99,102,241,0.03);border:1px solid rgba(99,102,241,0.15);border-radius:8px;padding:20px;">
+              <div style="font-weight:600;color:var(--text);margin-bottom:15px;">${i + 1}. ${q.question}</div>
+              <div style="display:flex;flex-direction:column;gap:10px;">`;
+            q.options.forEach((opt, j) => {
+              html += `<label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:10px;border-radius:6px;border:1px solid rgba(99,102,241,0.1);transition:all 0.2s;">
+                <input type="radio" name="q${i}" value="${j}" style="accent-color:var(--purple);">
+                <span style="color:var(--text-muted);">${opt}</span>
+              </label>`;
+            });
+            html += `</div><div class="feedback" style="display:none;margin-top:15px;padding:12px;border-radius:6px;"></div></div>`;
+          });
+          html +=
+            '</div><button onclick="checkAnswers()" style="margin-top:25px;padding:15px 30px;background:linear-gradient(135deg,var(--purple),var(--blue));color:white;border:none;border-radius:8px;font-weight:600;cursor:pointer;width:100%;">Check Answers</button>';
+          html +=
+            '<div id="quiz-result" style="display:none;margin-top:20px;padding:20px;border-radius:8px;text-align:center;"></div>';
+          container.innerHTML = html;
+        }
+
+        function checkAnswers() {
+          let score = 0;
+          quizQuestions.forEach((q, i) => {
+            const selected = document.querySelector(
+              `input[name="q${i}"]:checked`,
+            );
+            const feedback = document.querySelectorAll(".feedback")[i];
+            const questionDiv = document.querySelectorAll(".quiz-question")[i];
+            if (selected && parseInt(selected.value) === q.correct) {
+              score++;
+              feedback.innerHTML = `<span style="color:#10b981;">✓ Correct!</span> ${q.explanation}`;
+              feedback.style.background = "rgba(16,185,129,0.1)";
+              questionDiv.style.borderColor = "#10b981";
+            } else {
+              feedback.innerHTML = `<span style="color:#ef4444;">✗ Incorrect.</span> ${q.explanation}`;
+              feedback.style.background = "rgba(239,68,68,0.1)";
+              questionDiv.style.borderColor = "#ef4444";
+            }
+            feedback.style.display = "block";
+          });
+          const result = document.getElementById("quiz-result");
+          const percentage = (score / quizQuestions.length) * 100;
+          result.style.display = "block";
+          result.style.background =
+            percentage >= 70 ? "rgba(16,185,129,0.1)" : "rgba(239,68,68,0.1)";
+          result.innerHTML = `<div style="font-size:1.5rem;font-weight:700;color:${percentage >= 70 ? "#10b981" : "#ef4444"};">${score}/${quizQuestions.length}</div><div style="color:var(--text-muted);">You scored ${percentage}%</div>`;
+        }
+
+        createQuiz();
+      </script>
+    </div>
+  </body>
+</html>
